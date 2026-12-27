@@ -1,5 +1,8 @@
 # ShopSight — Multimodal E-Ticaret Arama ve Uyumsuzluk Tespit Motoru
 
+![CI](https://github.com/BatuhanTNK/shopsight-multimodal-search/actions/workflows/ci.yml/badge.svg)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+
 **ShopSight**, `paramaggarwal/fashion-product-images-small` (**44.419 gerçek e-ticaret ürünü**) üzerinde geliştirilen; **SigLIP (`google/siglip-base-patch16-224`)**, **Contrastive Fine-Tuning**, **FAISS** ve **21st.dev tasarım dilinde React + FastAPI web demosu** içeren uçtan uca portföy projesidir. Tüm model eğitimi ve değerlendirme Kaggle bulut **Tesla T4** GPU üzerinde gerçekleştirilmiştir.
 
 ## Doğrulanmış Kaggle GPU Sonuçları (`4.445` test örneği)
@@ -49,6 +52,21 @@ $env:PYTHONPATH = "src;."
 python -m uvicorn api.server:app --host 127.0.0.1 --port 8000
 ```
 Tarayıcıda `http://127.0.0.1:8000` adresini aç.
+
+## Docker & Hugging Face Spaces Canlı Dağıtım
+
+Çok aşamalı `Dockerfile` (React + Vite derlemesi + hafif `python:3.11-slim` FastAPI/FAISS imajı, port `7860`, non-root `UID 1000`) hem yerel Docker hem de **Hugging Face Spaces (Docker SDK)** ile doğrudan uyumludur.
+
+### Docker ile Tek Komutta Çalıştırma
+```bash
+docker compose up --build
+```
+Ardından tarayıcıda `http://127.0.0.1:7860` adresini aç.
+
+### Hugging Face Spaces (Ücretsiz Canlı Demo URL)
+1. [huggingface.co/new-space](https://huggingface.co/new-space) adresinden **SDK: Docker** seçerek yeni bir Space oluştur (ör. `shopsight`).
+2. Bu repo içeriğini Space reposuna gönder ve Space kökündeki `README.md` dosyasını [deploy/hf_space_README.md](deploy/hf_space_README.md) içeriğiyle değiştir.
+3. Hugging Face otomatik olarak `Dockerfile`'ı derleyip `7860` portunda canlıya alır.
 
 ## Yerel Testler
 ```powershell

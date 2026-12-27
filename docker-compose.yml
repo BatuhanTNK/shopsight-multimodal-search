@@ -1,0 +1,9 @@
+services:
+  shopsight:
+    build: .
+    container_name: shopsight-studio
+    ports:
+      - "7860:7860"
+    environment:
+      - PORT=7860
+    restart: unless-stopped

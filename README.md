@@ -1,17 +1,18 @@
 # ShopSight — Multimodal E-Ticaret Arama ve Uyumsuzluk Tespit Motoru
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages%20(209%20HD%20SKUs)-1d7347)](https://batuhantnk.github.io/shopsight-multimodal-search/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages%20(221%20HD%20SKUs)-1d7347)](https://batuhantnk.github.io/shopsight-multimodal-search/)
 ![CI](https://github.com/BatuhanTNK/shopsight-multimodal-search/actions/workflows/ci.yml/badge.svg)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
 **Canlı Demo (Multi-Domain HD Gerçek Kaggle Fotoğrafları):** [batuhantnk.github.io/shopsight-multimodal-search](https://batuhantnk.github.io/shopsight-multimodal-search/) · Hugging Face Space: [huggingface.co/spaces/MaesTo41/shopsight](https://huggingface.co/spaces/MaesTo41/shopsight)
 
 **ShopSight**, uçtan uca portföy **Multi-Domain E-Ticaret Görsel Arama & İlan Uyumsuzluk Denetimi** projesidir. **SigLIP (`google/siglip-base-patch16-224`)**, **Contrastive Fine-Tuning**, **FAISS** ve sadeleştirilmiş **React + Vite + Tailwind CSS + FastAPI** web demosu içerir:
-- **Moda (`Fashion`):** 123 adet crisp `420×560` HD stüdyo fotoğrafı (`paramaggarwal/fashion-product-images-dataset`, `1800×2400` kaynağından optimize edildi; Kaggle GPU eğitim/benchmark seti: 44.419 ürün).
+- **Moda (`Fashion`):** 135 HD ürün (123 `420×560` giyim/ayakkabı/aksesuar stüdyo fotoğrafı + 12 HD **Cüzdan / `Wallets`**).
 - **Elektronik (`Electronics`):** 44 HD ürün — Kulaklık, Hoparlör, Kamera, Akıllı Cihazlar (`lokeshparab/amazon-products-dataset`).
 - **Ev & Yaşam (`Home & Kitchen`):** 22 HD ürün — Mutfak Aletleri, Ev Dekor & Mobilya.
 - **Kozmetik (`Beauty & Care`):** 20 HD ürün — Cilt Bakımı, Makyaj & Parfüm.
-- **Toplam Canlı Katalog:** 4 alan ve 20 ürün tipinden **209 adet doğrulanmış HD ürün fotoğrafı** (~5.2 MB).
+- **Toplam Canlı Katalog:** 4 alan ve 21 ürün tipinden **221 adet doğrulanmış HD ürün fotoğrafı** (~5.6 MB).
+- **Sıfır-GPU Tarayıcı İçi `SigLIP-768` Fotoğraf Yükleme Araması:** Dışarıdan herhangi bir fotoğraf (`.jpg`, `.png`, `.webp`) yüklendiğinde `@huggingface/transformers` + **`Xenova/siglip-base-patch16-224` (`q4`, salt CPU `device: "wasm"`, %0 GPU)** tarayıcıda gerçek 768-boyutlu görsel vektör üretir, 39 kavramlık zero-shot nesne tanıma (`Algılanan: Cüzdan` vb.) ve kalibre edilmiş güven eşiği uygular. Katalog dışı görüntülerde rastgele `%50` alakasız ürün göstermez.
 
 ## Doğrulanmış Kaggle GPU Sonuçları — Aşama 4 Multi-Domain (`9.886` ürün · 4 Alan · `983` test)
 
@@ -95,7 +96,7 @@ Canlı demo, sıfır maliyet ve anlık açılış için `VITE_STATIC_DEMO=true` 
 - Space sayfası: [https://huggingface.co/spaces/MaesTo41/shopsight](https://huggingface.co/spaces/MaesTo41/shopsight)
 - Doğrudan uygulama: [https://maesto41-shopsight.static.hf.space/](https://maesto41-shopsight.static.hf.space/)
 
-*(İstemci tarafı `staticDemoEngine.ts` aynı 209 ürünlük Multi-Domain HD kataloğunu, Türkçe/İngilizce arama motorunu, alanlar arası uyumsuzluk denetimini ve gerçek Kaggle GPU JSON raporlarını tarayıcıda çalıştırır. Tam FastAPI + FAISS Docker sunucusu da yukarıdaki `docker compose up --build` komutuyla ve GitHub Actions CI ile doğrulanmıştır.)*
+*(İstemci tarafı `staticDemoEngine.ts` + `browserSiglip.ts`, 221 ürünlük Multi-Domain HD kataloğunu, Türkçe/İngilizce arama motorunu, salt CPU WASM SigLIP-768 fotoğraf yükleme aramasını, alanlar arası uyumsuzluk denetimini ve gerçek Kaggle GPU JSON raporlarını tarayıcıda çalıştırır. Tam FastAPI + FAISS Docker sunucusu da yukarıdaki `docker compose up --build` komutuyla ve GitHub Actions CI ile doğrulanmıştır.)*
 
 ## Yerel Testler
 ```powershell

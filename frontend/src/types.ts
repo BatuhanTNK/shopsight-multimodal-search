@@ -25,6 +25,9 @@ export interface SearchResponse {
   mode: SearchMode;
   catalog_mode: string;
   detected_colour?: string | null;
+  detected_label?: string | null;
+  detected_in_catalog?: boolean | null;
+  empty_reason?: string | null;
   count: number;
   results: ProductItem[];
 }

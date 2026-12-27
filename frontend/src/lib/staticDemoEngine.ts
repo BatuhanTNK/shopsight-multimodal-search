@@ -4,6 +4,7 @@ import trainingHistory from "../../../outputs/03_finetune_siglip/training_histor
 import multidomainMetrics from "../../../outputs/04_multidomain_siglip/multidomain_metrics.json";
 import rawCatalog from "../../public/catalog/catalog.json";
 import rawSiglipNeighbors from "../../public/catalog/siglip_neighbors.json";
+import rawSiglipBrowserIndex from "../../public/catalog/siglip_browser_index.json";
 import type {
   HealthPayload,
   MetricsPayload,
@@ -19,6 +20,99 @@ interface RealCatalogEntry extends ProductItem {
 
 const CATALOG_ITEMS = rawCatalog as RealCatalogEntry[];
 const SIGLIP_NEIGHBORS = rawSiglipNeighbors as unknown as Record<string, [string, number][]>;
+
+interface SiglipConceptMeta {
+  key: string;
+  labelTr: string;
+  articleType: string | null;
+  domain: string | null;
+  inCatalog: boolean;
+  scale: number;
+}
+
+interface SiglipBrowserIndexRaw {
+  model_id: string;
+  dtype: string;
+  dim: number;
+  count: number;
+  ids: string[];
+  item_scales: number[];
+  item_vectors_i8_b64: string;
+  concepts: SiglipConceptMeta[];
+  concept_vectors_i8_b64: string;
+}
+
+const SIGLIP_INDEX_RAW = rawSiglipBrowserIndex as SiglipBrowserIndexRaw;
+
+const MIN_VISUAL_SIM = 0.56;
+const OUT_OF_CATALOG_SIM_FLOOR = 0.72;
+const CONCEPT_MARGIN_STRICT = 0.015;
+
+const ARTICLE_FAMILY: Record<string, string[]> = {
+  "Sports Shoes": ["Sports Shoes", "Casual Shoes", "Sandals"],
+  "Casual Shoes": ["Casual Shoes", "Sports Shoes", "Sandals"],
+  Sandals: ["Sandals", "Casual Shoes"],
+  Skincare: ["Skincare", "Makeup & Fragrance"],
+  "Makeup & Fragrance": ["Makeup & Fragrance", "Skincare"],
+  Handbags: ["Handbags", "Backpacks"],
+  Backpacks: ["Backpacks", "Handbags"],
+};
+
+let decodedSiglipCache: {
+  itemVecs: Float32Array[];
+  conceptVecs: Float32Array[];
+  idToPos: Record<string, number>;
+} | null = null;
+
+function decodeBase64Int8Matrix(b64: string, scales: number[], dim: number): Float32Array[] {
+  const binary = atob(b64);
+  const u8 = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) u8[i] = binary.charCodeAt(i);
+  const i8 = new Int8Array(u8.buffer);
+  const out: Float32Array[] = [];
+  for (let i = 0; i < scales.length; i++) {
+    const scale = scales[i];
+    const vec = new Float32Array(dim);
+    const off = i * dim;
+    let norm = 0;
+    for (let j = 0; j < dim; j++) {
+      const v = i8[off + j] * scale;
+      vec[j] = v;
+      norm += v * v;
+    }
+    const denom = Math.max(Math.sqrt(norm), 1e-12);
+    for (let j = 0; j < dim; j++) vec[j] /= denom;
+    out.push(vec);
+  }
+  return out;
+}
+
+function getDecodedSiglipIndex() {
+  if (!decodedSiglipCache) {
+    const itemVecs = decodeBase64Int8Matrix(
+      SIGLIP_INDEX_RAW.item_vectors_i8_b64,
+      SIGLIP_INDEX_RAW.item_scales,
+      SIGLIP_INDEX_RAW.dim
+    );
+    const conceptVecs = decodeBase64Int8Matrix(
+      SIGLIP_INDEX_RAW.concept_vectors_i8_b64,
+      SIGLIP_INDEX_RAW.concepts.map((c) => c.scale),
+      SIGLIP_INDEX_RAW.dim
+    );
+    const idToPos: Record<string, number> = {};
+    SIGLIP_INDEX_RAW.ids.forEach((id, i) => {
+      idToPos[String(id)] = i;
+    });
+    decodedSiglipCache = { itemVecs, conceptVecs, idToPos };
+  }
+  return decodedSiglipCache;
+}
+
+function dotF32(a: ArrayLike<number>, b: ArrayLike<number>): number {
+  let s = 0;
+  for (let i = 0; i < a.length; i++) s += a[i] * b[i];
+  return s;
+}
 
 const COLOUR_RGB_REF: Record<string, [number, number, number]> = {
   "navy blue": [29, 45, 80],
@@ -92,6 +186,9 @@ const SYNONYMS: Record<string, string[]> = {
   watch: ["watches"],
   çanta: ["handbags", "backpacks", "bags"],
   canta: ["handbags", "backpacks", "bags"],
+  cüzdan: ["wallets", "wallet", "leather"],
+  cuzdan: ["wallets", "wallet", "leather"],
+  wallet: ["wallets"],
   sırt: ["backpacks", "backpack"],
   sirt: ["backpacks", "backpack"],
   gözlük: ["sunglasses"],
@@ -417,6 +514,7 @@ export async function runStaticSearch(params: {
   query_text: string;
   sample_product_id?: string | null;
   image_base64?: string | null;
+  image_embedding?: number[] | null;
   mode: SearchMode;
   alpha: number;
   top_k?: number;
@@ -426,6 +524,113 @@ export async function runStaticSearch(params: {
   baseColour?: string | null;
 }): Promise<SearchResponse> {
   const t0 = performance.now();
+  // Real 768-dim SigLIP WASM CPU upload search + zero-shot object detection + confidence gate
+  if (
+    params.image_embedding &&
+    params.image_embedding.length === SIGLIP_INDEX_RAW.dim
+  ) {
+    const { itemVecs, conceptVecs, idToPos } = getDecodedSiglipIndex();
+    const qEmb = params.image_embedding;
+
+    const conceptScores = SIGLIP_INDEX_RAW.concepts
+      .map((c, idx) => ({ ...c, score: dotF32(qEmb, conceptVecs[idx]) }))
+      .sort((a, b) => b.score - a.score);
+    const top1 = conceptScores[0];
+    const top2 = conceptScores[1];
+    const margin = top1 && top2 ? top1.score - top2.score : 0;
+
+    // Score all catalog items via genuine 768-d cosine similarity
+    const txtVec = params.query_text.trim() ? encodeTextVec(params.query_text) : null;
+    const rawScored = CATALOG_ITEMS.map((item, idx) => {
+      const pos = idToPos[String(item.id)];
+      const visScore = pos !== undefined ? Math.max(0, Math.min(1, dotF32(qEmb, itemVecs[pos]))) : 0;
+      const txtScore = txtVec ? Math.max(0, Math.min(1, dot(txtVec, CATALOG_VECS[idx]))) : 0;
+      const score =
+        params.mode === "hybrid" && txtVec
+          ? params.alpha * visScore + (1 - params.alpha) * txtScore
+          : visScore;
+      return { item, visScore, txtScore, score };
+    })
+      .filter(({ item }) => {
+        if (params.domain && (item.domain || "Fashion").toLowerCase() !== params.domain.toLowerCase()) return false;
+        if (params.gender && item.gender.toLowerCase() !== params.gender.toLowerCase()) return false;
+        if (params.masterCategory && item.masterCategory.toLowerCase() !== params.masterCategory.toLowerCase()) return false;
+        if (params.baseColour && item.baseColour.toLowerCase() !== params.baseColour.toLowerCase()) return false;
+        return true;
+      })
+      .sort((a, b) => b.score - a.score);
+
+    const maxVis = rawScored.length > 0 ? Math.max(...rawScored.map((r) => r.visScore)) : 0;
+
+    // Out-of-catalog rejection gate
+    if (top1 && !top1.inCatalog && maxVis < OUT_OF_CATALOG_SIM_FLOOR) {
+      return {
+        latency_ms: Math.round((performance.now() - t0) * 100) / 100,
+        backend: "siglip-wasm-cpu",
+        visual_engine: "siglip-768-wasm-cpu",
+        mode: params.mode,
+        catalog_mode: "real_kaggle_catalog",
+        detected_label: top1.labelTr,
+        detected_in_catalog: false,
+        empty_reason: `Görselde "${top1.labelTr}" algılandı; katalogda bu kategoride eşleşen ürün bulunamadı.`,
+        count: 0,
+        results: [],
+      };
+    }
+
+    // Apply visual similarity floor
+    let kept = rawScored.filter((r) => r.visScore >= MIN_VISUAL_SIM);
+
+    // Enforce category-family consistency when top zero-shot concept is clearly confident
+    if (
+      top1 &&
+      top1.inCatalog &&
+      top1.articleType &&
+      (margin >= CONCEPT_MARGIN_STRICT || top1.score >= 0.03)
+    ) {
+      const allowed = new Set(ARTICLE_FAMILY[top1.articleType] ?? [top1.articleType]);
+      const famMatches = kept.filter((r) => allowed.has(r.item.articleType));
+      if (famMatches.length >= 1) {
+        kept = famMatches;
+      }
+    }
+
+    if (kept.length === 0) {
+      return {
+        latency_ms: Math.round((performance.now() - t0) * 100) / 100,
+        backend: "siglip-wasm-cpu",
+        visual_engine: "siglip-768-wasm-cpu",
+        mode: params.mode,
+        catalog_mode: "real_kaggle_catalog",
+        detected_label: top1?.labelTr ?? null,
+        detected_in_catalog: top1?.inCatalog ?? false,
+        empty_reason: top1
+          ? `Görselde "${top1.labelTr}" algılandı ancak katalogda yeterince benzer ürün bulunamadı.`
+          : "Bu görselle yeterince benzer ürün bulunamadı.",
+        count: 0,
+        results: [],
+      };
+    }
+
+    const sliced = kept.slice(0, params.top_k ?? 12).map(({ item, score }, i) => ({
+      ...item,
+      score: Math.round(score * 1000000) / 1000000,
+      rank: i + 1,
+    }));
+
+    return {
+      latency_ms: Math.round((performance.now() - t0) * 100) / 100,
+      backend: "siglip-wasm-cpu",
+      visual_engine: "siglip-768-wasm-cpu",
+      mode: params.mode,
+      catalog_mode: "real_kaggle_catalog",
+      detected_label: top1?.labelTr ?? null,
+      detected_in_catalog: top1?.inCatalog ?? true,
+      count: sliced.length,
+      results: sliced,
+    };
+  }
+
   // Use genuine 768-dim Fine-Tuned Multi-Domain SigLIP neighbors for catalog visual search
   if (
     params.mode === "visual" &&

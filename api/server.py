@@ -114,6 +114,9 @@ SYNONYMS: dict[str, list[str]] = {
     "watch": ["watches"],
     "çanta": ["handbags", "backpacks", "bags"],
     "canta": ["handbags", "backpacks", "bags"],
+    "cüzdan": ["wallets", "wallet", "leather"],
+    "cuzdan": ["wallets", "wallet", "leather"],
+    "wallet": ["wallets"],
     "sırt": ["backpacks", "backpack"],
     "sirt": ["backpacks", "backpack"],
     "gözlük": ["sunglasses"],
@@ -388,6 +391,40 @@ def _resolve_siglip_neighbors_json() -> Path | None:
     return None
 
 
+def _resolve_siglip_browser_index_json() -> Path | None:
+    for candidate in (
+        PUBLIC_CATALOG_DIR / "siglip_browser_index.json",
+        DIST_CATALOG_DIR / "siglip_browser_index.json",
+    ):
+        if candidate.exists():
+            return candidate
+    return None
+
+
+MIN_VISUAL_SIM = 0.56
+OUT_OF_CATALOG_SIM_FLOOR = 0.72
+CONCEPT_MARGIN_STRICT = 0.015
+
+ARTICLE_FAMILY: dict[str, set[str]] = {
+    "Sports Shoes": {"Sports Shoes", "Casual Shoes", "Sandals"},
+    "Casual Shoes": {"Casual Shoes", "Sports Shoes", "Sandals"},
+    "Sandals": {"Sandals", "Casual Shoes"},
+    "Skincare": {"Skincare", "Makeup & Fragrance"},
+    "Makeup & Fragrance": {"Makeup & Fragrance", "Skincare"},
+    "Handbags": {"Handbags", "Backpacks"},
+    "Backpacks": {"Backpacks", "Handbags"},
+}
+
+
+def _decode_i8_matrix(b64: str, scales: list[float], dim: int) -> np.ndarray:
+    raw = base64.b64decode(b64)
+    arr = np.frombuffer(raw, dtype=np.int8).reshape(len(scales), dim).astype(np.float32)
+    scale_arr = np.asarray(scales, dtype=np.float32).reshape(-1, 1)
+    arr *= scale_arr
+    norms = np.linalg.norm(arr, axis=1, keepdims=True)
+    return arr / np.maximum(norms, 1e-12)
+
+
 class ShopSightState:
     def __init__(self) -> None:
         self.engine = VectorSearchEngine()
@@ -398,6 +435,11 @@ class ShopSightState:
         self.training_history: list[dict[str, Any]] | None = None
         self.multidomain_metrics: dict[str, Any] | None = None
         self.siglip_neighbors: dict[str, list[list[Any]]] = {}
+        self.siglip_dim: int = 0
+        self.siglip_item_matrix: np.ndarray | None = None
+        self.siglip_id_to_pos: dict[str, int] = {}
+        self.siglip_concepts: list[dict[str, Any]] = []
+        self.siglip_concept_matrix: np.ndarray | None = None
         self.id_to_idx: dict[str, int] = {}
         self.space: SemanticSpace | None = None
         self._load()
@@ -416,6 +458,20 @@ class ShopSightState:
         neighbors_path = _resolve_siglip_neighbors_json()
         if neighbors_path is not None:
             self.siglip_neighbors = json.loads(neighbors_path.read_text(encoding="utf-8"))
+        bidx_path = _resolve_siglip_browser_index_json()
+        if bidx_path is not None:
+            payload = json.loads(bidx_path.read_text(encoding="utf-8"))
+            self.siglip_dim = int(payload["dim"])
+            self.siglip_item_matrix = _decode_i8_matrix(
+                payload["item_vectors_i8_b64"], payload["item_scales"], self.siglip_dim
+            )
+            self.siglip_id_to_pos = {str(i): p for p, i in enumerate(payload["ids"])}
+            self.siglip_concepts = payload["concepts"]
+            self.siglip_concept_matrix = _decode_i8_matrix(
+                payload["concept_vectors_i8_b64"],
+                [float(c["scale"]) for c in self.siglip_concepts],
+                self.siglip_dim,
+            )
 
         catalog_path = _resolve_catalog_json()
         items: list[dict[str, Any]] = json.loads(catalog_path.read_text(encoding="utf-8"))
@@ -453,6 +509,7 @@ class SearchRequest(BaseModel):
     query_text: str = ""
     sample_product_id: str | None = None
     image_base64: str | None = None
+    image_embedding: list[float] | None = None
     mode: str = Field(default="hybrid", pattern="^(visual|text|hybrid)$")
     alpha: float = Field(default=0.6, ge=0.0, le=1.0)
     top_k: int = Field(default=12, ge=1, le=40)
@@ -523,6 +580,107 @@ def search_products(req: SearchRequest) -> dict[str, Any]:
     t0 = time.perf_counter()
     if STATE.engine.embeddings is None or STATE.space is None:
         raise HTTPException(status_code=503, detail="Search index not initialized.")
+
+    if (
+        req.image_embedding is not None
+        and STATE.siglip_item_matrix is not None
+        and STATE.siglip_concept_matrix is not None
+        and STATE.engine.metadata is not None
+        and len(req.image_embedding) == STATE.siglip_dim
+    ):
+        q_emb = l2_normalize(np.asarray(req.image_embedding, dtype=np.float32))
+        c_scores = STATE.siglip_concept_matrix @ q_emb
+        c_order = np.argsort(-c_scores)
+        top1_idx = int(c_order[0])
+        top2_idx = int(c_order[1]) if len(c_order) > 1 else top1_idx
+        top1 = STATE.siglip_concepts[top1_idx]
+        top1_score = float(c_scores[top1_idx])
+        margin = top1_score - float(c_scores[top2_idx])
+
+        item_scores = np.clip(STATE.siglip_item_matrix @ q_emb, 0.0, 1.0)
+        txt_vec = STATE.space.encode_text(req.query_text) if req.query_text.strip() else None
+        meta_df = STATE.engine.metadata
+
+        raw_rows: list[tuple[dict[str, Any], float, float]] = []
+        for idx in range(len(meta_df)):
+            row = meta_df.iloc[idx].to_dict()
+            if req.domain and str(row.get("domain", "Fashion")).lower() != req.domain.lower():
+                continue
+            if req.gender and str(row.get("gender", "")).lower() != req.gender.lower():
+                continue
+            if req.masterCategory and str(row.get("masterCategory", "")).lower() != req.masterCategory.lower():
+                continue
+            if req.baseColour and str(row.get("baseColour", "")).lower() != req.baseColour.lower():
+                continue
+            pos = STATE.siglip_id_to_pos.get(str(row["id"]))
+            vis_score = float(item_scores[pos]) if pos is not None else 0.0
+            if req.mode == "hybrid" and txt_vec is not None and STATE.engine.embeddings is not None:
+                txt_score = float(np.clip(np.dot(txt_vec, STATE.engine.embeddings[idx]), 0.0, 1.0))
+                final_score = req.alpha * vis_score + (1.0 - req.alpha) * txt_score
+            else:
+                final_score = vis_score
+            raw_rows.append((row, vis_score, final_score))
+
+        raw_rows.sort(key=lambda x: x[2], reverse=True)
+        max_vis = max((x[1] for x in raw_rows), default=0.0)
+        latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+
+        if not top1["inCatalog"] and max_vis < OUT_OF_CATALOG_SIM_FLOOR:
+            return {
+                "latency_ms": latency_ms,
+                "backend": "siglip-wasm-cpu",
+                "visual_engine": "siglip-768-wasm-cpu",
+                "mode": req.mode,
+                "catalog_mode": STATE.mode,
+                "detected_label": top1["labelTr"],
+                "detected_in_catalog": False,
+                "empty_reason": f'Görselde "{top1["labelTr"]}" algılandı; katalogda bu kategoride eşleşen ürün bulunamadı.',
+                "count": 0,
+                "results": [],
+            }
+
+        kept = [x for x in raw_rows if x[1] >= MIN_VISUAL_SIM]
+        if (
+            top1["inCatalog"]
+            and top1.get("articleType")
+            and (margin >= CONCEPT_MARGIN_STRICT or top1_score >= 0.03)
+        ):
+            allowed = ARTICLE_FAMILY.get(top1["articleType"], {top1["articleType"]})
+            fam = [x for x in kept if x[0].get("articleType") in allowed]
+            if fam:
+                kept = fam
+
+        if not kept:
+            return {
+                "latency_ms": latency_ms,
+                "backend": "siglip-wasm-cpu",
+                "visual_engine": "siglip-768-wasm-cpu",
+                "mode": req.mode,
+                "catalog_mode": STATE.mode,
+                "detected_label": top1["labelTr"],
+                "detected_in_catalog": bool(top1["inCatalog"]),
+                "empty_reason": f'Görselde "{top1["labelTr"]}" algılandı ancak katalogda yeterince benzer ürün bulunamadı.',
+                "count": 0,
+                "results": [],
+            }
+
+        out_results = []
+        for rank_i, (row, _vis, score) in enumerate(kept[: req.top_k], start=1):
+            row["score"] = round(float(score), 6)
+            row["rank"] = rank_i
+            out_results.append(row)
+
+        return {
+            "latency_ms": latency_ms,
+            "backend": "siglip-wasm-cpu",
+            "visual_engine": "siglip-768-wasm-cpu",
+            "mode": req.mode,
+            "catalog_mode": STATE.mode,
+            "detected_label": top1["labelTr"],
+            "detected_in_catalog": bool(top1["inCatalog"]),
+            "count": len(out_results),
+            "results": out_results,
+        }
 
     img_vec: np.ndarray | None = None
     detected_colour: str | None = None

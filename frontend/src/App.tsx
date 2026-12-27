@@ -38,9 +38,9 @@ const CATEGORY_CHIPS: { label: string; query?: string; domain?: string }[] = [
   { label: "Ev & Yaşam", domain: "Home & Kitchen" },
   { label: "Kozmetik", domain: "Beauty & Care" },
   { label: "Moda", domain: "Fashion" },
+  { label: "Cüzdan", query: "cüzdan" },
   { label: "Kulaklık", query: "kulaklık" },
   { label: "Ayakkabı", query: "ayakkabı" },
-  { label: "Mutfak", query: "mutfak" },
   { label: "Saat", query: "saat" },
   { label: "Çanta", query: "çanta" },
 ];
@@ -70,6 +70,7 @@ export default function App() {
   const [filterColour, setFilterColour] = useState("");
   const [searchResult, setSearchResult] = useState<SearchResponse | null>(null);
   const [searchLoading, setSearchLoading] = useState(false);
+  const [modelStatus, setModelStatus] = useState<{ pct: number; text: string } | null>(null);
   const [searchError, setSearchError] = useState<string | null>(null);
 
   // Mismatch state
@@ -150,12 +151,37 @@ export default function App() {
     else if (q.trim()) effectiveMode = "text";
     else effectiveMode = "hybrid";
 
+    // Compute real 768-dim SigLIP embedding strictly on CPU (WASM, 0% GPU) for uploaded photos
+    let imageEmbedding: number[] | null = att?.imageEmbedding ?? null;
+    if (att?.imageBase64 && !imageEmbedding) {
+      try {
+        const { encodeUploadedImageWithSigLIP } = await import("./lib/browserSiglip");
+        imageEmbedding = await encodeUploadedImageWithSigLIP(att.imageBase64, (pct, status) => {
+          setModelStatus({ pct, text: status });
+        });
+        const cachedAtt: AttachedMedia = { ...att, imageEmbedding };
+        setAttachment(cachedAtt);
+      } catch (err) {
+        setModelStatus(null);
+        setSearchLoading(false);
+        setSearchError(
+          err instanceof Error
+            ? `Görsel AI modeli yüklenemedi: ${err.message}`
+            : "Görsel AI modeli yüklenemedi."
+        );
+        return;
+      } finally {
+        setModelStatus(null);
+      }
+    }
+
     if (IS_STATIC_DEMO) {
       try {
         const data = await runStaticSearch({
           query_text: q,
           sample_product_id: att?.sampleProductId ?? null,
-          image_base64: att?.imageBase64 ?? null,
+          image_base64: imageEmbedding ? null : att?.imageBase64 ?? null,
+          image_embedding: imageEmbedding,
           mode: effectiveMode,
           alpha,
           top_k: 12,
@@ -179,7 +205,8 @@ export default function App() {
         body: JSON.stringify({
           query_text: q,
           sample_product_id: att?.sampleProductId ?? null,
-          image_base64: att?.imageBase64 ?? null,
+          image_base64: imageEmbedding ? null : att?.imageBase64 ?? null,
+          image_embedding: imageEmbedding,
           mode: effectiveMode,
           alpha,
           top_k: 12,
@@ -552,6 +579,37 @@ export default function App() {
               </div>
             )}
 
+            {modelStatus && (
+              <div className="mx-auto max-w-3xl rounded-2xl border border-[#1d7347]/20 bg-[#eef7f2] px-4 py-3 dark:border-[#2a9d63]/30 dark:bg-[#13261c]">
+                <div className="flex items-center justify-between gap-2 text-xs font-medium text-[#175c39] dark:text-[#6fe0a4]">
+                  <span>{modelStatus.text}</span>
+                  <span className="tabular-nums">%{modelStatus.pct}</span>
+                </div>
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#1d7347]/15">
+                  <div
+                    className="h-full rounded-full bg-[#1d7347] transition-all duration-300"
+                    style={{ width: `${Math.max(4, modelStatus.pct)}%` }}
+                  />
+                </div>
+              </div>
+            )}
+
+            {searchResult?.detected_label && !modelStatus && (
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className={cn(
+                    "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold",
+                    searchResult.detected_in_catalog === false
+                      ? "bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/40 dark:text-amber-200 dark:border-amber-900"
+                      : "bg-[#eef7f2] text-[#175c39] border border-[#1d7347]/20 dark:bg-[#13261c] dark:text-[#6fe0a4] dark:border-[#2a9d63]/30"
+                  )}
+                >
+                  <span>Algılanan: {searchResult.detected_label}</span>
+                  <span className="opacity-60">· SigLIP-768 (CPU)</span>
+                </span>
+              </div>
+            )}
+
             {searchError && (
               <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-200">
                 {searchError}
@@ -571,9 +629,9 @@ export default function App() {
             </div>
 
             {searchResult && searchResult.results.length === 0 && (
-              <div className="rounded-2xl border border-dashed border-zinc-300 bg-white py-12 text-center dark:border-zinc-800 dark:bg-[#141618]">
+              <div className="rounded-2xl border border-dashed border-zinc-300 bg-white py-12 px-4 text-center dark:border-zinc-800 dark:bg-[#141618]">
                 <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                  Bu filtrelerle ürün bulunamadı.
+                  {searchResult.empty_reason || "Bu filtrelerle ürün bulunamadı."}
                 </p>
                 <button
                   type="button"

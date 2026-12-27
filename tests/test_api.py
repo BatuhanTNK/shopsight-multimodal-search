@@ -25,10 +25,11 @@ class TestShopSightAPI(unittest.TestCase):
         self.assertEqual(r.status_code, 200)
         body = r.json()
         self.assertEqual(body["status"], "ok")
-        self.assertGreaterEqual(body["catalog_size"], 180)
+        self.assertGreaterEqual(body["catalog_size"], 220)
         self.assertEqual(body["mode"], "real_kaggle_catalog")
 
         self.assertEqual(len(self.catalog), body["catalog_size"])
+        self.assertGreaterEqual(sum(1 for x in self.catalog if x["articleType"] == "Wallets"), 10)
         self.assertTrue(all(str(i["image_url"]).startswith("./catalog/images/") for i in self.catalog))
 
         # Verify all 4 domains exist and are exposed in filters
@@ -163,6 +164,41 @@ class TestShopSightAPI(unittest.TestCase):
         self.assertEqual(r_mis.status_code, 200)
         self.assertEqual(r_mis.json()["verdict"], "MISMATCH", r_mis.json())
         self.assertLess(r_mis.json()["alignment_score"], 0.55)
+
+    def test_siglip_768_upload_embedding_and_out_of_catalog_gate(self) -> None:
+        from api.server import STATE
+
+        self.assertIsNotNone(STATE.siglip_item_matrix)
+        self.assertIsNotNone(STATE.siglip_concept_matrix)
+
+        # In-catalog Wallet embedding -> must return Wallets and zero Watches/Sports Shoes
+        wallet = next(x for x in self.catalog if x["articleType"] == "Wallets")
+        w_pos = STATE.siglip_id_to_pos[wallet["id"]]
+        w_emb = STATE.siglip_item_matrix[w_pos].tolist()
+        r_w = self.client.post(
+            "/api/search",
+            json={"image_embedding": w_emb, "mode": "visual", "top_k": 8},
+        )
+        self.assertEqual(r_w.status_code, 200)
+        wb = r_w.json()
+        self.assertEqual(wb["visual_engine"], "siglip-768-wasm-cpu")
+        self.assertEqual(wb["detected_label"], "Cüzdan")
+        self.assertTrue(wb["detected_in_catalog"])
+        self.assertGreaterEqual(len(wb["results"]), 1)
+        self.assertTrue(all(x["articleType"] == "Wallets" for x in wb["results"]))
+
+        # Out-of-catalog concept embedding (UI Screenshot) -> must return empty results + reason
+        doc_idx = next(i for i, c in enumerate(STATE.siglip_concepts) if c["key"] == "document")
+        doc_emb = STATE.siglip_concept_matrix[doc_idx].tolist()
+        r_out = self.client.post(
+            "/api/search",
+            json={"image_embedding": doc_emb, "mode": "visual", "top_k": 8},
+        )
+        self.assertEqual(r_out.status_code, 200)
+        ob = r_out.json()
+        self.assertEqual(ob["results"], [])
+        self.assertFalse(ob["detected_in_catalog"])
+        self.assertTrue(bool(ob.get("empty_reason")))
 
 
 if __name__ == "__main__":

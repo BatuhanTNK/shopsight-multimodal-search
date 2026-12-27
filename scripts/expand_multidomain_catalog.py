@@ -213,6 +213,17 @@ CATEGORY_SPECS: list[dict[str, Any]] = [
         ],
         "neg": ["brush", "sponge", "remover", "bag", "pouch", "organizer", "mirror", "sharpener"],
     },
+    {
+        "files": ["Wallets.csv"],
+        "target": 12,
+        "domain": "Fashion",
+        "masterCategory": "Accessories",
+        "subCategory": "Wallets",
+        "articleType": "Wallets",
+        "usage": "Casual",
+        "pos": ["wallet", "card holder", "bifold", "trifold", "leather wallet", "rfid"],
+        "neg": ["phone case", "cover", "chain only", "box only", "combo of 5", "belt only", "watch", "clutch bag", "backpack"],
+    },
 ]
 
 

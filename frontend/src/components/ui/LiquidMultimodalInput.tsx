@@ -8,6 +8,7 @@ export interface AttachedMedia {
   previewUrl: string;
   sampleProductId?: string;
   imageBase64?: string;
+  imageEmbedding?: number[];
 }
 
 interface LiquidMultimodalInputProps {
@@ -36,7 +37,7 @@ export function LiquidMultimodalInput({
   onSubmit,
   onClear,
   loading = false,
-  placeholder = "Ne arıyorsun? Örn: bluetooth kulaklık, kahve makinesi, kırmızı elbise, serum...",
+  placeholder = "Ne arıyorsun? Örn: siyah cüzdan, bluetooth kulaklık, kahve makinesi, kırmızı elbise...",
 }: LiquidMultimodalInputProps) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [dragging, setDragging] = useState(false);

@@ -1,21 +1,21 @@
 [
   {
-    "id": "amz_f1a8012d",
-    "title": "PROCUS Rush 3.0 24MP 4K 60FPS HD Digital Action Camera",
+    "id": "amz_8f8590f4",
+    "title": "Fujifilm Instax Mini Picture Format Film (20 Shots) and Fujifilm",
     "domain": "Electronics",
     "source": "kaggle-amazon",
     "gender": "Unisex",
     "masterCategory": "Electronics",
     "subCategory": "Photography",
     "articleType": "Cameras",
-    "baseColour": "Olive",
+    "baseColour": "Beige",
     "usage": "Tech",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_f1a8012d.jpg",
+    "image_url": "./catalog/images/amz_8f8590f4.jpg",
     "rgb": [
-      82,
-      81,
-      82
+      174,
+      171,
+      156
     ]
   },
   {
@@ -114,22 +114,22 @@
     "source": "kaggle-fashion"
   },
   {
-    "id": "amz_1e54a8de",
-    "title": "Inalsa INOX 1000 1000W Food Processor",
+    "id": "amz_cc1a5e21",
+    "title": "AGARO GRAND Oven Toaster Grill Convection Cake Baking OTG",
     "domain": "Home & Kitchen",
     "source": "kaggle-amazon",
     "gender": "Unisex",
     "masterCategory": "Home & Kitchen",
     "subCategory": "Kitchen Appliances",
     "articleType": "Kitchen Appliances",
-    "baseColour": "Grey",
+    "baseColour": "Black",
     "usage": "Home",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_1e54a8de.jpg",
+    "image_url": "./catalog/images/amz_cc1a5e21.jpg",
     "rgb": [
-      147,
-      148,
-      150
+      126,
+      109,
+      96
     ]
   },
   {
@@ -152,22 +152,22 @@
     ]
   },
   {
-    "id": "amz_37e6a643",
-    "title": "Redragon Kumara K552 Rainbow LED Backlit TKL Ten Key-Less",
+    "id": "amz_50365279",
+    "title": "Wesley Milestone 15.6 inch 25 L Casual Waterproof Laptop",
     "domain": "Electronics",
     "source": "kaggle-amazon",
     "gender": "Unisex",
     "masterCategory": "Electronics",
     "subCategory": "Computers & Smart Tech",
     "articleType": "Smart Devices",
-    "baseColour": "Black",
+    "baseColour": "Olive",
     "usage": "Tech",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_37e6a643.jpg",
+    "image_url": "./catalog/images/amz_50365279.jpg",
     "rgb": [
-      66,
       61,
-      74
+      65,
+      68
     ]
   },
   {
@@ -266,60 +266,60 @@
     "source": "kaggle-fashion"
   },
   {
-    "id": "amz_7f942bd7",
-    "title": "Pigeon by Stovekraft Joy 1.8 Liter Electric Rice Cooker 700 Watt",
+    "id": "amz_1e54a8de",
+    "title": "Inalsa INOX 1000 1000W Food Processor",
     "domain": "Home & Kitchen",
     "source": "kaggle-amazon",
     "gender": "Unisex",
     "masterCategory": "Home & Kitchen",
     "subCategory": "Kitchen Appliances",
     "articleType": "Kitchen Appliances",
-    "baseColour": "White",
+    "baseColour": "Grey",
     "usage": "Home",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_7f942bd7.jpg",
+    "image_url": "./catalog/images/amz_1e54a8de.jpg",
     "rgb": [
-      164,
-      163,
-      163
+      147,
+      148,
+      150
     ]
   },
   {
-    "id": "amz_161c9754",
-    "title": "Lotus Herbals Jojobawash Active Milli Capsules Nourishing Face Wash",
+    "id": "amz_ec3232ce",
+    "title": "NAUTICA Voyage N 83 Eau de Toilette",
     "domain": "Beauty & Care",
     "source": "kaggle-amazon",
-    "gender": "Unisex",
+    "gender": "Men",
     "masterCategory": "Beauty & Care",
     "subCategory": "Skincare",
     "articleType": "Skincare",
-    "baseColour": "Beige",
+    "baseColour": "Silver",
     "usage": "Beauty",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_161c9754.jpg",
+    "image_url": "./catalog/images/amz_ec3232ce.jpg",
     "rgb": [
-      196,
-      185,
-      138
+      165,
+      167,
+      205
     ]
   },
   {
-    "id": "amz_8f8590f4",
-    "title": "Fujifilm Instax Mini Picture Format Film (20 Shots) and Fujifilm",
+    "id": "amz_ee89f011",
+    "title": "KMJSA RC03 PRO Remote Shutter Release Bluetooth Camera Control",
     "domain": "Electronics",
     "source": "kaggle-amazon",
     "gender": "Unisex",
     "masterCategory": "Electronics",
     "subCategory": "Photography",
     "articleType": "Cameras",
-    "baseColour": "Beige",
+    "baseColour": "Black",
     "usage": "Tech",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_8f8590f4.jpg",
+    "image_url": "./catalog/images/amz_ee89f011.jpg",
     "rgb": [
-      174,
-      171,
-      156
+      71,
+      70,
+      79
     ]
   },
   {
@@ -418,60 +418,60 @@
     "source": "kaggle-fashion"
   },
   {
-    "id": "amz_cc1a5e21",
-    "title": "AGARO GRAND Oven Toaster Grill Convection Cake Baking OTG",
+    "id": "amz_2cadf006",
+    "title": "Prestige Electric Kettle PKSS (1350 watts) 1.0Ltr",
     "domain": "Home & Kitchen",
     "source": "kaggle-amazon",
     "gender": "Unisex",
     "masterCategory": "Home & Kitchen",
     "subCategory": "Kitchen Appliances",
     "articleType": "Kitchen Appliances",
-    "baseColour": "Black",
+    "baseColour": "Grey",
     "usage": "Home",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_cc1a5e21.jpg",
+    "image_url": "./catalog/images/amz_2cadf006.jpg",
     "rgb": [
-      126,
-      109,
-      96
+      128,
+      130,
+      133
     ]
   },
   {
-    "id": "amz_1412105f",
-    "title": "Indulekha Bringha Ayurvedic Hair Oil 50 Ml",
+    "id": "amz_161c9754",
+    "title": "Lotus Herbals Jojobawash Active Milli Capsules Nourishing Face Wash",
     "domain": "Beauty & Care",
     "source": "kaggle-amazon",
     "gender": "Unisex",
     "masterCategory": "Beauty & Care",
     "subCategory": "Skincare",
     "articleType": "Skincare",
-    "baseColour": "Tan",
+    "baseColour": "Beige",
     "usage": "Beauty",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_1412105f.jpg",
+    "image_url": "./catalog/images/amz_161c9754.jpg",
     "rgb": [
-      199,
-      167,
-      110
+      196,
+      185,
+      138
     ]
   },
   {
-    "id": "amz_50365279",
-    "title": "Wesley Milestone 15.6 inch 25 L Casual Waterproof Laptop",
+    "id": "amz_37e6a643",
+    "title": "Redragon Kumara K552 Rainbow LED Backlit TKL Ten Key-Less",
     "domain": "Electronics",
     "source": "kaggle-amazon",
     "gender": "Unisex",
     "masterCategory": "Electronics",
     "subCategory": "Computers & Smart Tech",
     "articleType": "Smart Devices",
-    "baseColour": "Olive",
+    "baseColour": "Black",
     "usage": "Tech",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_50365279.jpg",
+    "image_url": "./catalog/images/amz_37e6a643.jpg",
     "rgb": [
+      66,
       61,
-      65,
-      68
+      74
     ]
   },
   {
@@ -513,41 +513,41 @@
     ]
   },
   {
-    "id": "amz_203a427a",
-    "title": "L'Oreal Paris Liquid Foundation",
+    "id": "amz_0eb02db5",
+    "title": "COSMAC Beauty Combo Waterproof Eyeliner",
     "domain": "Beauty & Care",
     "source": "kaggle-amazon",
-    "gender": "Unisex",
+    "gender": "Women",
     "masterCategory": "Beauty & Care",
     "subCategory": "Makeup & Fragrance",
     "articleType": "Makeup & Fragrance",
-    "baseColour": "Tan",
+    "baseColour": "Black",
     "usage": "Beauty",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_203a427a.jpg",
+    "image_url": "./catalog/images/amz_0eb02db5.jpg",
     "rgb": [
-      159,
-      125,
-      116
+      84,
+      83,
+      83
     ]
   },
   {
-    "id": "amz_276d3f6a",
-    "title": "ECHO DOT (BLACK) COMBO WIPRO 9W EASY SET-UP SMART BULB",
+    "id": "amz_7317c479",
+    "title": "boAt Stone 180 5W Bluetooth Speaker",
     "domain": "Electronics",
     "source": "kaggle-amazon",
     "gender": "Unisex",
     "masterCategory": "Electronics",
     "subCategory": "Audio",
     "articleType": "Speakers",
-    "baseColour": "Black",
+    "baseColour": "Blue",
     "usage": "Tech",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_276d3f6a.jpg",
+    "image_url": "./catalog/images/amz_7317c479.jpg",
     "rgb": [
-      131,
-      130,
-      129
+      45,
+      56,
+      68
     ]
   },
   {
@@ -570,174 +570,22 @@
     "source": "kaggle-fashion"
   },
   {
-    "id": "amz_95570941",
-    "title": "Philips Hd4929 2100-Watt Induction Cooktop (Black)",
+    "id": "amz_7f942bd7",
+    "title": "Pigeon by Stovekraft Joy 1.8 Liter Electric Rice Cooker 700 Watt",
     "domain": "Home & Kitchen",
     "source": "kaggle-amazon",
     "gender": "Unisex",
     "masterCategory": "Home & Kitchen",
     "subCategory": "Kitchen Appliances",
     "articleType": "Kitchen Appliances",
-    "baseColour": "Black",
+    "baseColour": "White",
     "usage": "Home",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_95570941.jpg",
+    "image_url": "./catalog/images/amz_7f942bd7.jpg",
     "rgb": [
-      118,
-      117,
-      115
-    ]
-  },
-  {
-    "id": "amz_ec3232ce",
-    "title": "NAUTICA Voyage N 83 Eau de Toilette",
-    "domain": "Beauty & Care",
-    "source": "kaggle-amazon",
-    "gender": "Men",
-    "masterCategory": "Beauty & Care",
-    "subCategory": "Skincare",
-    "articleType": "Skincare",
-    "baseColour": "Silver",
-    "usage": "Beauty",
-    "season": "All Season",
-    "image_url": "./catalog/images/amz_ec3232ce.jpg",
-    "rgb": [
-      165,
-      167,
-      205
-    ]
-  },
-  {
-    "id": "amz_ee89f011",
-    "title": "KMJSA RC03 PRO Remote Shutter Release Bluetooth Camera Control",
-    "domain": "Electronics",
-    "source": "kaggle-amazon",
-    "gender": "Unisex",
-    "masterCategory": "Electronics",
-    "subCategory": "Photography",
-    "articleType": "Cameras",
-    "baseColour": "Black",
-    "usage": "Tech",
-    "season": "All Season",
-    "image_url": "./catalog/images/amz_ee89f011.jpg",
-    "rgb": [
-      71,
-      70,
-      79
-    ]
-  },
-  {
-    "id": "7841",
-    "title": "Puma Women's Vesta Runner NM Grey Violet Blue Shoe",
-    "gender": "Women",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Sports Shoes",
-    "baseColour": "Grey",
-    "usage": "Sports",
-    "season": "Fall",
-    "image_url": "./catalog/images/7841.jpg",
-    "rgb": [
-      110,
-      136,
-      169
-    ],
-    "domain": "Fashion",
-    "source": "kaggle-fashion"
-  },
-  {
-    "id": "amz_78c3d196",
-    "title": "Klaxon Keelan Engineered Wood Coffee Table/Centre Table",
-    "domain": "Home & Kitchen",
-    "source": "kaggle-amazon",
-    "gender": "Unisex",
-    "masterCategory": "Home & Kitchen",
-    "subCategory": "Home & Furniture",
-    "articleType": "Home Decor",
-    "baseColour": "Black",
-    "usage": "Home",
-    "season": "All Season",
-    "image_url": "./catalog/images/amz_78c3d196.jpg",
-    "rgb": [
-      147,
-      150,
-      154
-    ]
-  },
-  {
-    "id": "amz_0eb02db5",
-    "title": "COSMAC Beauty Combo Waterproof Eyeliner",
-    "domain": "Beauty & Care",
-    "source": "kaggle-amazon",
-    "gender": "Women",
-    "masterCategory": "Beauty & Care",
-    "subCategory": "Makeup & Fragrance",
-    "articleType": "Makeup & Fragrance",
-    "baseColour": "Black",
-    "usage": "Beauty",
-    "season": "All Season",
-    "image_url": "./catalog/images/amz_0eb02db5.jpg",
-    "rgb": [
-      84,
-      83,
-      83
-    ]
-  },
-  {
-    "id": "amz_f09cf214",
-    "title": "Boult Audio BassBuds X1 in-Ear Wired Earphones",
-    "domain": "Electronics",
-    "source": "kaggle-amazon",
-    "gender": "Unisex",
-    "masterCategory": "Electronics",
-    "subCategory": "Audio",
-    "articleType": "Headphones",
-    "baseColour": "Black",
-    "usage": "Tech",
-    "season": "All Season",
-    "image_url": "./catalog/images/amz_f09cf214.jpg",
-    "rgb": [
-      99,
-      99,
-      99
-    ]
-  },
-  {
-    "id": "8614",
-    "title": "Fastrack Unisex Brown Gradient Sunglasses",
-    "gender": "Unisex",
-    "masterCategory": "Accessories",
-    "subCategory": "Eyewear",
-    "articleType": "Sunglasses",
-    "baseColour": "Brown",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/8614.jpg",
-    "rgb": [
-      203,
-      181,
-      126
-    ],
-    "domain": "Fashion",
-    "source": "kaggle-fashion"
-  },
-  {
-    "id": "amz_2cadf006",
-    "title": "Prestige Electric Kettle PKSS (1350 watts) 1.0Ltr",
-    "domain": "Home & Kitchen",
-    "source": "kaggle-amazon",
-    "gender": "Unisex",
-    "masterCategory": "Home & Kitchen",
-    "subCategory": "Kitchen Appliances",
-    "articleType": "Kitchen Appliances",
-    "baseColour": "Grey",
-    "usage": "Home",
-    "season": "All Season",
-    "image_url": "./catalog/images/amz_2cadf006.jpg",
-    "rgb": [
-      128,
-      130,
-      133
+      164,
+      163,
+      163
     ]
   },
   {
@@ -760,39 +608,39 @@
     ]
   },
   {
-    "id": "amz_e0d0f9a9",
-    "title": "Fire-Boltt Ring 3 Smart Watch 1.8 Biggest Display",
+    "id": "amz_46c077ef",
+    "title": "Fujifilm Instax Mini 9 Instant Camera (Ice Blue)",
     "domain": "Electronics",
     "source": "kaggle-amazon",
     "gender": "Unisex",
     "masterCategory": "Electronics",
-    "subCategory": "Computers & Smart Tech",
-    "articleType": "Smart Devices",
-    "baseColour": "Navy Blue",
+    "subCategory": "Photography",
+    "articleType": "Cameras",
+    "baseColour": "Blue",
     "usage": "Tech",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_e0d0f9a9.jpg",
+    "image_url": "./catalog/images/amz_46c077ef.jpg",
     "rgb": [
-      50,
-      48,
-      48
+      148,
+      188,
+      167
     ]
   },
   {
-    "id": "28618",
-    "title": "Nike Men Reversible Black T-shirt",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Tshirts",
-    "baseColour": "Black",
+    "id": "7841",
+    "title": "Puma Women's Vesta Runner NM Grey Violet Blue Shoe",
+    "gender": "Women",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "articleType": "Sports Shoes",
+    "baseColour": "Grey",
     "usage": "Sports",
-    "season": "Summer",
-    "image_url": "./catalog/images/28618.jpg",
+    "season": "Fall",
+    "image_url": "./catalog/images/7841.jpg",
     "rgb": [
-      56,
-      63,
-      65
+      110,
+      136,
+      169
     ],
     "domain": "Fashion",
     "source": "kaggle-fashion"
@@ -817,134 +665,134 @@
     ]
   },
   {
-    "id": "amz_fa217603",
-    "title": "Michael Kors Sexy Ruby Eau de Parfum 50ml",
+    "id": "amz_4df6fa10",
+    "title": "Mercedes-Benz Woman Eau De Toilette",
     "domain": "Beauty & Care",
     "source": "kaggle-amazon",
     "gender": "Unisex",
     "masterCategory": "Beauty & Care",
     "subCategory": "Makeup & Fragrance",
     "articleType": "Makeup & Fragrance",
-    "baseColour": "Grey",
+    "baseColour": "Silver",
     "usage": "Beauty",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_fa217603.jpg",
+    "image_url": "./catalog/images/amz_4df6fa10.jpg",
     "rgb": [
-      146,
-      113,
-      111
+      174,
+      159,
+      166
     ]
   },
   {
-    "id": "amz_a6a61011",
-    "title": "Carvaan Saregama SCM02 Mini Malayalam Bluetooth Speaker",
+    "id": "amz_21a073f3",
+    "title": "Boult Audio Truebuds 30H Playtime",
     "domain": "Electronics",
     "source": "kaggle-amazon",
     "gender": "Unisex",
     "masterCategory": "Electronics",
     "subCategory": "Audio",
-    "articleType": "Speakers",
-    "baseColour": "Red",
+    "articleType": "Headphones",
+    "baseColour": "Olive",
     "usage": "Tech",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_a6a61011.jpg",
+    "image_url": "./catalog/images/amz_21a073f3.jpg",
     "rgb": [
-      199,
-      90,
-      92
+      83,
+      83,
+      85
     ]
   },
   {
-    "id": "21686",
-    "title": "Fossil Men Grey Dial Chronograph Watch CH2781",
-    "gender": "Men",
+    "id": "8614",
+    "title": "Fastrack Unisex Brown Gradient Sunglasses",
+    "gender": "Unisex",
     "masterCategory": "Accessories",
-    "subCategory": "Watches",
-    "articleType": "Watches",
-    "baseColour": "Grey",
+    "subCategory": "Eyewear",
+    "articleType": "Sunglasses",
+    "baseColour": "Brown",
     "usage": "Casual",
     "season": "Winter",
-    "image_url": "./catalog/images/21686.jpg",
+    "image_url": "./catalog/images/8614.jpg",
     "rgb": [
-      103,
-      106,
-      100
+      203,
+      181,
+      126
     ],
     "domain": "Fashion",
     "source": "kaggle-fashion"
   },
   {
-    "id": "amz_90074014",
-    "title": "INALSA Food Processor/ Atta Kneader/ Chopper 650 Watts-Fiesta",
+    "id": "amz_95570941",
+    "title": "Philips Hd4929 2100-Watt Induction Cooktop (Black)",
     "domain": "Home & Kitchen",
     "source": "kaggle-amazon",
     "gender": "Unisex",
     "masterCategory": "Home & Kitchen",
     "subCategory": "Kitchen Appliances",
     "articleType": "Kitchen Appliances",
-    "baseColour": "Silver",
+    "baseColour": "Black",
     "usage": "Home",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_90074014.jpg",
+    "image_url": "./catalog/images/amz_95570941.jpg",
     "rgb": [
-      205,
-      203,
-      205
+      118,
+      117,
+      115
     ]
   },
   {
-    "id": "amz_a791feae",
-    "title": "RE' EQUIL Oil Control Anti Acne Face Wash",
+    "id": "amz_1412105f",
+    "title": "Indulekha Bringha Ayurvedic Hair Oil 50 Ml",
     "domain": "Beauty & Care",
     "source": "kaggle-amazon",
     "gender": "Unisex",
     "masterCategory": "Beauty & Care",
     "subCategory": "Skincare",
     "articleType": "Skincare",
-    "baseColour": "Silver",
+    "baseColour": "Tan",
     "usage": "Beauty",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_a791feae.jpg",
+    "image_url": "./catalog/images/amz_1412105f.jpg",
     "rgb": [
-      195,
-      214,
-      216
+      199,
+      167,
+      110
     ]
   },
   {
-    "id": "amz_46c077ef",
-    "title": "Fujifilm Instax Mini 9 Instant Camera (Ice Blue)",
+    "id": "amz_b663b8c4",
+    "title": "Fire-Boltt Visionary 1.78\" AMOLED Bluetooth Calling Smartwatch",
     "domain": "Electronics",
     "source": "kaggle-amazon",
     "gender": "Unisex",
     "masterCategory": "Electronics",
-    "subCategory": "Photography",
-    "articleType": "Cameras",
-    "baseColour": "Blue",
+    "subCategory": "Computers & Smart Tech",
+    "articleType": "Smart Devices",
+    "baseColour": "Navy Blue",
     "usage": "Tech",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_46c077ef.jpg",
+    "image_url": "./catalog/images/amz_b663b8c4.jpg",
     "rgb": [
-      148,
-      188,
-      167
+      49,
+      75,
+      95
     ]
   },
   {
-    "id": "15921",
-    "title": "ADIDAS Unisex Ep Bp Adv Casu Black Backpack",
-    "gender": "Unisex",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Backpacks",
+    "id": "28618",
+    "title": "Nike Men Reversible Black T-shirt",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Tshirts",
     "baseColour": "Black",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/15921.jpg",
+    "usage": "Sports",
+    "season": "Summer",
+    "image_url": "./catalog/images/28618.jpg",
     "rgb": [
-      90,
-      90,
-      93
+      56,
+      63,
+      65
     ],
     "domain": "Fashion",
     "source": "kaggle-fashion"
@@ -969,61 +817,61 @@
     ]
   },
   {
-    "id": "amz_4df6fa10",
-    "title": "Mercedes-Benz Woman Eau De Toilette",
+    "id": "amz_fa217603",
+    "title": "Michael Kors Sexy Ruby Eau de Parfum 50ml",
     "domain": "Beauty & Care",
     "source": "kaggle-amazon",
     "gender": "Unisex",
     "masterCategory": "Beauty & Care",
     "subCategory": "Makeup & Fragrance",
     "articleType": "Makeup & Fragrance",
-    "baseColour": "Silver",
+    "baseColour": "Grey",
     "usage": "Beauty",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_4df6fa10.jpg",
+    "image_url": "./catalog/images/amz_fa217603.jpg",
     "rgb": [
-      174,
-      159,
-      166
+      146,
+      113,
+      111
     ]
   },
   {
-    "id": "amz_3e562d5c",
-    "title": "boAt Bassheads 220 Wired in Ear Earphones(Indi Lime)",
+    "id": "amz_276d3f6a",
+    "title": "ECHO DOT (BLACK) COMBO WIPRO 9W EASY SET-UP SMART BULB",
     "domain": "Electronics",
     "source": "kaggle-amazon",
     "gender": "Unisex",
     "masterCategory": "Electronics",
     "subCategory": "Audio",
-    "articleType": "Headphones",
-    "baseColour": "Tan",
+    "articleType": "Speakers",
+    "baseColour": "Black",
     "usage": "Tech",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_3e562d5c.jpg",
+    "image_url": "./catalog/images/amz_276d3f6a.jpg",
     "rgb": [
-      161,
-      170,
-      130
+      131,
+      130,
+      129
     ]
   },
   {
-    "id": "35682",
-    "title": "U.S. Polo Assn. Men Brown Shoes",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Casual Shoes",
+    "id": "amz_b1460374",
+    "title": "Kaabao Credit Card Holder",
+    "domain": "Fashion",
+    "source": "kaggle-amazon",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Wallets",
+    "articleType": "Wallets",
     "baseColour": "Brown",
     "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/35682.jpg",
+    "season": "All Season",
+    "image_url": "./catalog/images/amz_b1460374.jpg",
     "rgb": [
-      90,
-      86,
-      83
-    ],
-    "domain": "Fashion",
-    "source": "kaggle-fashion"
+      130,
+      71,
+      71
+    ]
   },
   {
     "id": "amz_fe272786",
@@ -1042,6 +890,158 @@
       57,
       56,
       59
+    ]
+  },
+  {
+    "id": "amz_a791feae",
+    "title": "RE' EQUIL Oil Control Anti Acne Face Wash",
+    "domain": "Beauty & Care",
+    "source": "kaggle-amazon",
+    "gender": "Unisex",
+    "masterCategory": "Beauty & Care",
+    "subCategory": "Skincare",
+    "articleType": "Skincare",
+    "baseColour": "Silver",
+    "usage": "Beauty",
+    "season": "All Season",
+    "image_url": "./catalog/images/amz_a791feae.jpg",
+    "rgb": [
+      195,
+      214,
+      216
+    ]
+  },
+  {
+    "id": "amz_f1a8012d",
+    "title": "PROCUS Rush 3.0 24MP 4K 60FPS HD Digital Action Camera",
+    "domain": "Electronics",
+    "source": "kaggle-amazon",
+    "gender": "Unisex",
+    "masterCategory": "Electronics",
+    "subCategory": "Photography",
+    "articleType": "Cameras",
+    "baseColour": "Olive",
+    "usage": "Tech",
+    "season": "All Season",
+    "image_url": "./catalog/images/amz_f1a8012d.jpg",
+    "rgb": [
+      82,
+      81,
+      82
+    ]
+  },
+  {
+    "id": "21686",
+    "title": "Fossil Men Grey Dial Chronograph Watch CH2781",
+    "gender": "Men",
+    "masterCategory": "Accessories",
+    "subCategory": "Watches",
+    "articleType": "Watches",
+    "baseColour": "Grey",
+    "usage": "Casual",
+    "season": "Winter",
+    "image_url": "./catalog/images/21686.jpg",
+    "rgb": [
+      103,
+      106,
+      100
+    ],
+    "domain": "Fashion",
+    "source": "kaggle-fashion"
+  },
+  {
+    "id": "amz_78c3d196",
+    "title": "Klaxon Keelan Engineered Wood Coffee Table/Centre Table",
+    "domain": "Home & Kitchen",
+    "source": "kaggle-amazon",
+    "gender": "Unisex",
+    "masterCategory": "Home & Kitchen",
+    "subCategory": "Home & Furniture",
+    "articleType": "Home Decor",
+    "baseColour": "Black",
+    "usage": "Home",
+    "season": "All Season",
+    "image_url": "./catalog/images/amz_78c3d196.jpg",
+    "rgb": [
+      147,
+      150,
+      154
+    ]
+  },
+  {
+    "id": "amz_203a427a",
+    "title": "L'Oreal Paris Liquid Foundation",
+    "domain": "Beauty & Care",
+    "source": "kaggle-amazon",
+    "gender": "Unisex",
+    "masterCategory": "Beauty & Care",
+    "subCategory": "Makeup & Fragrance",
+    "articleType": "Makeup & Fragrance",
+    "baseColour": "Tan",
+    "usage": "Beauty",
+    "season": "All Season",
+    "image_url": "./catalog/images/amz_203a427a.jpg",
+    "rgb": [
+      159,
+      125,
+      116
+    ]
+  },
+  {
+    "id": "amz_f09cf214",
+    "title": "Boult Audio BassBuds X1 in-Ear Wired Earphones",
+    "domain": "Electronics",
+    "source": "kaggle-amazon",
+    "gender": "Unisex",
+    "masterCategory": "Electronics",
+    "subCategory": "Audio",
+    "articleType": "Headphones",
+    "baseColour": "Black",
+    "usage": "Tech",
+    "season": "All Season",
+    "image_url": "./catalog/images/amz_f09cf214.jpg",
+    "rgb": [
+      99,
+      99,
+      99
+    ]
+  },
+  {
+    "id": "15921",
+    "title": "ADIDAS Unisex Ep Bp Adv Casu Black Backpack",
+    "gender": "Unisex",
+    "masterCategory": "Accessories",
+    "subCategory": "Bags",
+    "articleType": "Backpacks",
+    "baseColour": "Black",
+    "usage": "Casual",
+    "season": "Fall",
+    "image_url": "./catalog/images/15921.jpg",
+    "rgb": [
+      90,
+      90,
+      93
+    ],
+    "domain": "Fashion",
+    "source": "kaggle-fashion"
+  },
+  {
+    "id": "amz_90074014",
+    "title": "INALSA Food Processor/ Atta Kneader/ Chopper 650 Watts-Fiesta",
+    "domain": "Home & Kitchen",
+    "source": "kaggle-amazon",
+    "gender": "Unisex",
+    "masterCategory": "Home & Kitchen",
+    "subCategory": "Kitchen Appliances",
+    "articleType": "Kitchen Appliances",
+    "baseColour": "Silver",
+    "usage": "Home",
+    "season": "All Season",
+    "image_url": "./catalog/images/amz_90074014.jpg",
+    "rgb": [
+      205,
+      203,
+      205
     ]
   },
   {
@@ -1064,8 +1064,8 @@
     ]
   },
   {
-    "id": "amz_b663b8c4",
-    "title": "Fire-Boltt Visionary 1.78\" AMOLED Bluetooth Calling Smartwatch",
+    "id": "amz_e0d0f9a9",
+    "title": "Fire-Boltt Ring 3 Smart Watch 1.8 Biggest Display",
     "domain": "Electronics",
     "source": "kaggle-amazon",
     "gender": "Unisex",
@@ -1075,28 +1075,28 @@
     "baseColour": "Navy Blue",
     "usage": "Tech",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_b663b8c4.jpg",
+    "image_url": "./catalog/images/amz_e0d0f9a9.jpg",
     "rgb": [
-      49,
-      75,
-      95
+      50,
+      48,
+      48
     ]
   },
   {
-    "id": "43632",
-    "title": "Vero Moda Women Black Dress",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Dress",
-    "articleType": "Dresses",
-    "baseColour": "Black",
+    "id": "35682",
+    "title": "U.S. Polo Assn. Men Brown Shoes",
+    "gender": "Men",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "articleType": "Casual Shoes",
+    "baseColour": "Brown",
     "usage": "Casual",
     "season": "Summer",
-    "image_url": "./catalog/images/43632.jpg",
+    "image_url": "./catalog/images/35682.jpg",
     "rgb": [
-      92,
-      75,
-      64
+      90,
+      86,
+      83
     ],
     "domain": "Fashion",
     "source": "kaggle-fashion"
@@ -1140,39 +1140,39 @@
     ]
   },
   {
-    "id": "amz_7317c479",
-    "title": "boAt Stone 180 5W Bluetooth Speaker",
+    "id": "amz_fad501de",
+    "title": "Philips Audio MMS2220B 2.1 Speaker 120W Bluetooth Convertible",
     "domain": "Electronics",
     "source": "kaggle-amazon",
     "gender": "Unisex",
     "masterCategory": "Electronics",
     "subCategory": "Audio",
     "articleType": "Speakers",
-    "baseColour": "Blue",
+    "baseColour": "Black",
     "usage": "Tech",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_7317c479.jpg",
+    "image_url": "./catalog/images/amz_fad501de.jpg",
     "rgb": [
-      45,
-      56,
-      68
+      111,
+      111,
+      111
     ]
   },
   {
-    "id": "48182",
-    "title": "Fossil Women Red Handbag",
+    "id": "43632",
+    "title": "Vero Moda Women Black Dress",
     "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Handbags",
-    "baseColour": "Red",
+    "masterCategory": "Apparel",
+    "subCategory": "Dress",
+    "articleType": "Dresses",
+    "baseColour": "Black",
     "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/48182.jpg",
+    "season": "Summer",
+    "image_url": "./catalog/images/43632.jpg",
     "rgb": [
-      140,
-      89,
-      86
+      92,
+      75,
+      64
     ],
     "domain": "Fashion",
     "source": "kaggle-fashion"
@@ -1197,8 +1197,8 @@
     ]
   },
   {
-    "id": "amz_a065f02d",
-    "title": "Dot & Key 72HR HYDRATING GEL + PROBIOTICS",
+    "id": "amz_d88b109d",
+    "title": "RE' EQUIL Dandruff Control Shampoo 250 ml",
     "domain": "Beauty & Care",
     "source": "kaggle-amazon",
     "gender": "Unisex",
@@ -1208,11 +1208,11 @@
     "baseColour": "Silver",
     "usage": "Beauty",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_a065f02d.jpg",
+    "image_url": "./catalog/images/amz_d88b109d.jpg",
     "rgb": [
-      178,
-      210,
-      214
+      204,
+      211,
+      202
     ]
   },
   {
@@ -1235,20 +1235,20 @@
     ]
   },
   {
-    "id": "15620",
-    "title": "Nike Men AS Thermal Grey Jackets",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Jackets",
-    "baseColour": "Grey",
-    "usage": "Sports",
-    "season": "Fall",
-    "image_url": "./catalog/images/15620.jpg",
+    "id": "48182",
+    "title": "Fossil Women Red Handbag",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Bags",
+    "articleType": "Handbags",
+    "baseColour": "Red",
+    "usage": "Casual",
+    "season": "Winter",
+    "image_url": "./catalog/images/48182.jpg",
     "rgb": [
-      84,
-      91,
-      93
+      140,
+      89,
+      86
     ],
     "domain": "Fashion",
     "source": "kaggle-fashion"
@@ -1273,57 +1273,57 @@
     ]
   },
   {
-    "id": "amz_532668dd",
-    "title": "Jean Paul Gaultier La Belle Eau de Parfum 30ml",
+    "id": "amz_4d0e2495",
+    "title": "Joyesa 5 in 1 Lipsticks Women",
     "domain": "Beauty & Care",
     "source": "kaggle-amazon",
-    "gender": "Unisex",
+    "gender": "Women",
     "masterCategory": "Beauty & Care",
     "subCategory": "Makeup & Fragrance",
     "articleType": "Makeup & Fragrance",
-    "baseColour": "Grey",
+    "baseColour": "Red",
     "usage": "Beauty",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_532668dd.jpg",
+    "image_url": "./catalog/images/amz_4d0e2495.jpg",
     "rgb": [
+      191,
       134,
-      114,
-      94
+      134
     ]
   },
   {
-    "id": "amz_21a073f3",
-    "title": "Boult Audio Truebuds 30H Playtime",
+    "id": "amz_3e562d5c",
+    "title": "boAt Bassheads 220 Wired in Ear Earphones(Indi Lime)",
     "domain": "Electronics",
     "source": "kaggle-amazon",
     "gender": "Unisex",
     "masterCategory": "Electronics",
     "subCategory": "Audio",
     "articleType": "Headphones",
-    "baseColour": "Olive",
+    "baseColour": "Tan",
     "usage": "Tech",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_21a073f3.jpg",
+    "image_url": "./catalog/images/amz_3e562d5c.jpg",
     "rgb": [
-      83,
-      83,
-      85
+      161,
+      170,
+      130
     ]
   },
   {
-    "id": "58562",
-    "title": "Puma Women Navy Blue Jeans",
-    "gender": "Women",
+    "id": "15620",
+    "title": "Nike Men AS Thermal Grey Jackets",
+    "gender": "Men",
     "masterCategory": "Apparel",
-    "subCategory": "Bottomwear",
-    "articleType": "Jeans",
-    "baseColour": "Navy Blue",
-    "usage": "Casual",
+    "subCategory": "Topwear",
+    "articleType": "Jackets",
+    "baseColour": "Grey",
+    "usage": "Sports",
     "season": "Fall",
-    "image_url": "./catalog/images/58562.jpg",
+    "image_url": "./catalog/images/15620.jpg",
     "rgb": [
-      100,
-      93,
+      84,
+      91,
       93
     ],
     "domain": "Fashion",
@@ -1349,22 +1349,22 @@
     ]
   },
   {
-    "id": "amz_e4487d11",
-    "title": "Cetaphil Brightening Night Comfort Cream",
+    "id": "amz_e95e4171",
+    "title": "L'Oréal Professionnel Xtenso Care Shampoo",
     "domain": "Beauty & Care",
     "source": "kaggle-amazon",
     "gender": "Unisex",
     "masterCategory": "Beauty & Care",
     "subCategory": "Skincare",
     "articleType": "Skincare",
-    "baseColour": "Cream",
+    "baseColour": "Silver",
     "usage": "Beauty",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_e4487d11.jpg",
+    "image_url": "./catalog/images/amz_e95e4171.jpg",
     "rgb": [
-      207,
-      181,
-      185
+      166,
+      187,
+      204
     ]
   },
   {
@@ -1387,20 +1387,20 @@
     ]
   },
   {
-    "id": "17971",
-    "title": "Puma Men Rio Black Sandal",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Sandal",
-    "articleType": "Sandals",
-    "baseColour": "Black",
+    "id": "58562",
+    "title": "Puma Women Navy Blue Jeans",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Bottomwear",
+    "articleType": "Jeans",
+    "baseColour": "Navy Blue",
     "usage": "Casual",
     "season": "Fall",
-    "image_url": "./catalog/images/17971.jpg",
+    "image_url": "./catalog/images/58562.jpg",
     "rgb": [
-      81,
-      85,
-      73
+      100,
+      93,
+      93
     ],
     "domain": "Fashion",
     "source": "kaggle-fashion"
@@ -1425,134 +1425,58 @@
     ]
   },
   {
-    "id": "amz_4d0e2495",
-    "title": "Joyesa 5 in 1 Lipsticks Women",
+    "id": "amz_532668dd",
+    "title": "Jean Paul Gaultier La Belle Eau de Parfum 30ml",
     "domain": "Beauty & Care",
     "source": "kaggle-amazon",
-    "gender": "Women",
+    "gender": "Unisex",
     "masterCategory": "Beauty & Care",
     "subCategory": "Makeup & Fragrance",
     "articleType": "Makeup & Fragrance",
-    "baseColour": "Red",
+    "baseColour": "Grey",
     "usage": "Beauty",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_4d0e2495.jpg",
+    "image_url": "./catalog/images/amz_532668dd.jpg",
     "rgb": [
-      191,
       134,
-      134
+      114,
+      94
     ]
   },
   {
-    "id": "amz_fad501de",
-    "title": "Philips Audio MMS2220B 2.1 Speaker 120W Bluetooth Convertible",
+    "id": "amz_a6a61011",
+    "title": "Carvaan Saregama SCM02 Mini Malayalam Bluetooth Speaker",
     "domain": "Electronics",
     "source": "kaggle-amazon",
     "gender": "Unisex",
     "masterCategory": "Electronics",
     "subCategory": "Audio",
     "articleType": "Speakers",
-    "baseColour": "Black",
+    "baseColour": "Red",
     "usage": "Tech",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_fad501de.jpg",
+    "image_url": "./catalog/images/amz_a6a61011.jpg",
     "rgb": [
-      111,
-      111,
-      111
+      199,
+      90,
+      92
     ]
   },
   {
-    "id": "17190",
-    "title": "U.S. Polo Assn. Men Checks Navy Blue Shirt",
+    "id": "17971",
+    "title": "Puma Men Rio Black Sandal",
     "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Shirts",
-    "baseColour": "Navy Blue",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/17190.jpg",
-    "rgb": [
-      136,
-      137,
-      137
-    ],
-    "domain": "Fashion",
-    "source": "kaggle-fashion"
-  },
-  {
-    "id": "amz_7535eab9",
-    "title": "Hestia Appliances Nutri-Max Cold Press Juicer",
-    "domain": "Home & Kitchen",
-    "source": "kaggle-amazon",
-    "gender": "Unisex",
-    "masterCategory": "Home & Kitchen",
-    "subCategory": "Kitchen Appliances",
-    "articleType": "Kitchen Appliances",
-    "baseColour": "Tan",
-    "usage": "Home",
-    "season": "All Season",
-    "image_url": "./catalog/images/amz_7535eab9.jpg",
-    "rgb": [
-      152,
-      132,
-      101
-    ]
-  },
-  {
-    "id": "amz_e95e4171",
-    "title": "L'Oréal Professionnel Xtenso Care Shampoo",
-    "domain": "Beauty & Care",
-    "source": "kaggle-amazon",
-    "gender": "Unisex",
-    "masterCategory": "Beauty & Care",
-    "subCategory": "Skincare",
-    "articleType": "Skincare",
-    "baseColour": "Silver",
-    "usage": "Beauty",
-    "season": "All Season",
-    "image_url": "./catalog/images/amz_e95e4171.jpg",
-    "rgb": [
-      166,
-      187,
-      204
-    ]
-  },
-  {
-    "id": "amz_7049a3b3",
-    "title": "SanDisk Extreme Pro SD UHS I 512GB Card",
-    "domain": "Electronics",
-    "source": "kaggle-amazon",
-    "gender": "Unisex",
-    "masterCategory": "Electronics",
-    "subCategory": "Photography",
-    "articleType": "Cameras",
-    "baseColour": "Olive",
-    "usage": "Tech",
-    "season": "All Season",
-    "image_url": "./catalog/images/amz_7049a3b3.jpg",
-    "rgb": [
-      99,
-      78,
-      76
-    ]
-  },
-  {
-    "id": "5248",
-    "title": "Reebok Women Easytone Reenew White Red Shoe",
-    "gender": "Women",
     "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Sports Shoes",
-    "baseColour": "White",
-    "usage": "Sports",
-    "season": "Summer",
-    "image_url": "./catalog/images/5248.jpg",
+    "subCategory": "Sandal",
+    "articleType": "Sandals",
+    "baseColour": "Black",
+    "usage": "Casual",
+    "season": "Fall",
+    "image_url": "./catalog/images/17971.jpg",
     "rgb": [
-      205,
-      179,
-      181
+      81,
+      85,
+      73
     ],
     "domain": "Fashion",
     "source": "kaggle-fashion"
@@ -1577,6 +1501,82 @@
     ]
   },
   {
+    "id": "amz_e4487d11",
+    "title": "Cetaphil Brightening Night Comfort Cream",
+    "domain": "Beauty & Care",
+    "source": "kaggle-amazon",
+    "gender": "Unisex",
+    "masterCategory": "Beauty & Care",
+    "subCategory": "Skincare",
+    "articleType": "Skincare",
+    "baseColour": "Cream",
+    "usage": "Beauty",
+    "season": "All Season",
+    "image_url": "./catalog/images/amz_e4487d11.jpg",
+    "rgb": [
+      207,
+      181,
+      185
+    ]
+  },
+  {
+    "id": "amz_7049a3b3",
+    "title": "SanDisk Extreme Pro SD UHS I 512GB Card",
+    "domain": "Electronics",
+    "source": "kaggle-amazon",
+    "gender": "Unisex",
+    "masterCategory": "Electronics",
+    "subCategory": "Photography",
+    "articleType": "Cameras",
+    "baseColour": "Olive",
+    "usage": "Tech",
+    "season": "All Season",
+    "image_url": "./catalog/images/amz_7049a3b3.jpg",
+    "rgb": [
+      99,
+      78,
+      76
+    ]
+  },
+  {
+    "id": "17190",
+    "title": "U.S. Polo Assn. Men Checks Navy Blue Shirt",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Shirts",
+    "baseColour": "Navy Blue",
+    "usage": "Casual",
+    "season": "Winter",
+    "image_url": "./catalog/images/17190.jpg",
+    "rgb": [
+      136,
+      137,
+      137
+    ],
+    "domain": "Fashion",
+    "source": "kaggle-fashion"
+  },
+  {
+    "id": "amz_5dfee667",
+    "title": "Lifelong Power Pro 500 Watt 3 Jar Mixer Grinder",
+    "domain": "Home & Kitchen",
+    "source": "kaggle-amazon",
+    "gender": "Unisex",
+    "masterCategory": "Home & Kitchen",
+    "subCategory": "Kitchen Appliances",
+    "articleType": "Kitchen Appliances",
+    "baseColour": "Beige",
+    "usage": "Home",
+    "season": "All Season",
+    "image_url": "./catalog/images/amz_5dfee667.jpg",
+    "rgb": [
+      188,
+      163,
+      160
+    ]
+  },
+  {
     "id": "amz_7a0e4162",
     "title": "JBL C100SI Wired In Ear Headphones",
     "domain": "Electronics",
@@ -1596,194 +1596,42 @@
     ]
   },
   {
-    "id": "8675",
-    "title": "Fastrack Unisex Black Sunglasses",
-    "gender": "Unisex",
-    "masterCategory": "Accessories",
-    "subCategory": "Eyewear",
-    "articleType": "Sunglasses",
-    "baseColour": "Black",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/8675.jpg",
+    "id": "5248",
+    "title": "Reebok Women Easytone Reenew White Red Shoe",
+    "gender": "Women",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "articleType": "Sports Shoes",
+    "baseColour": "White",
+    "usage": "Sports",
+    "season": "Summer",
+    "image_url": "./catalog/images/5248.jpg",
     "rgb": [
-      130,
-      130,
-      128
+      205,
+      179,
+      181
     ],
     "domain": "Fashion",
     "source": "kaggle-fashion"
   },
   {
-    "id": "amz_7fee53fb",
-    "title": "Prestige Electric kettle PKCS 1.2 L",
+    "id": "amz_7535eab9",
+    "title": "Hestia Appliances Nutri-Max Cold Press Juicer",
     "domain": "Home & Kitchen",
     "source": "kaggle-amazon",
     "gender": "Unisex",
     "masterCategory": "Home & Kitchen",
     "subCategory": "Kitchen Appliances",
     "articleType": "Kitchen Appliances",
-    "baseColour": "Silver",
+    "baseColour": "Tan",
     "usage": "Home",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_7fee53fb.jpg",
+    "image_url": "./catalog/images/amz_7535eab9.jpg",
     "rgb": [
-      136,
-      136,
-      138
+      152,
+      132,
+      101
     ]
-  },
-  {
-    "id": "amz_de7136a2",
-    "title": "Noise ColorFit Pulse Smartwatch",
-    "domain": "Electronics",
-    "source": "kaggle-amazon",
-    "gender": "Unisex",
-    "masterCategory": "Electronics",
-    "subCategory": "Computers & Smart Tech",
-    "articleType": "Smart Devices",
-    "baseColour": "Olive",
-    "usage": "Tech",
-    "season": "All Season",
-    "image_url": "./catalog/images/amz_de7136a2.jpg",
-    "rgb": [
-      61,
-      74,
-      71
-    ]
-  },
-  {
-    "id": "14288",
-    "title": "Classic Polo Men Stripes Maroon Tshirts",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Tshirts",
-    "baseColour": "Maroon",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/14288.jpg",
-    "rgb": [
-      135,
-      99,
-      103
-    ],
-    "domain": "Fashion",
-    "source": "kaggle-fashion"
-  },
-  {
-    "id": "amz_07f0d669",
-    "title": "Philips Audio BT2003 3W Mini Portable Bluetooth Speaker",
-    "domain": "Electronics",
-    "source": "kaggle-amazon",
-    "gender": "Unisex",
-    "masterCategory": "Electronics",
-    "subCategory": "Audio",
-    "articleType": "Speakers",
-    "baseColour": "Olive",
-    "usage": "Tech",
-    "season": "All Season",
-    "image_url": "./catalog/images/amz_07f0d669.jpg",
-    "rgb": [
-      87,
-      87,
-      90
-    ]
-  },
-  {
-    "id": "37306",
-    "title": "Casio Youth Series Men Analog-Digital Watch AQ-S800WD-1EVDFAD170",
-    "gender": "Men",
-    "masterCategory": "Accessories",
-    "subCategory": "Watches",
-    "articleType": "Watches",
-    "baseColour": "Black",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/37306.jpg",
-    "rgb": [
-      123,
-      120,
-      119
-    ],
-    "domain": "Fashion",
-    "source": "kaggle-fashion"
-  },
-  {
-    "id": "amz_3e31df8a",
-    "title": "Canon Power Shot G7X Mark II 20.1 MP Digital Vlogging Camera (Black)",
-    "domain": "Electronics",
-    "source": "kaggle-amazon",
-    "gender": "Unisex",
-    "masterCategory": "Electronics",
-    "subCategory": "Photography",
-    "articleType": "Cameras",
-    "baseColour": "Black",
-    "usage": "Tech",
-    "season": "All Season",
-    "image_url": "./catalog/images/amz_3e31df8a.jpg",
-    "rgb": [
-      65,
-      65,
-      65
-    ]
-  },
-  {
-    "id": "34461",
-    "title": "ADIDAS Unisex Black BTS Backpack",
-    "gender": "Unisex",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Backpacks",
-    "baseColour": "Black",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/34461.jpg",
-    "rgb": [
-      73,
-      71,
-      67
-    ],
-    "domain": "Fashion",
-    "source": "kaggle-fashion"
-  },
-  {
-    "id": "amz_98316663",
-    "title": "pTron Tangent Lite Bluetooth 5.0 Earphones",
-    "domain": "Electronics",
-    "source": "kaggle-amazon",
-    "gender": "Unisex",
-    "masterCategory": "Electronics",
-    "subCategory": "Audio",
-    "articleType": "Headphones",
-    "baseColour": "Grey",
-    "usage": "Tech",
-    "season": "All Season",
-    "image_url": "./catalog/images/amz_98316663.jpg",
-    "rgb": [
-      112,
-      112,
-      112
-    ]
-  },
-  {
-    "id": "6670",
-    "title": "Nike Men's Tennis Classic White Shoe",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Casual Shoes",
-    "baseColour": "White",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/6670.jpg",
-    "rgb": [
-      148,
-      158,
-      149
-    ],
-    "domain": "Fashion",
-    "source": "kaggle-fashion"
   },
   {
     "id": "amz_031a63cc",
@@ -1805,20 +1653,20 @@
     ]
   },
   {
-    "id": "43634",
-    "title": "Vero Moda Women Beige Dress",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Dress",
-    "articleType": "Dresses",
-    "baseColour": "Beige",
+    "id": "8675",
+    "title": "Fastrack Unisex Black Sunglasses",
+    "gender": "Unisex",
+    "masterCategory": "Accessories",
+    "subCategory": "Eyewear",
+    "articleType": "Sunglasses",
+    "baseColour": "Black",
     "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/43634.jpg",
+    "season": "Winter",
+    "image_url": "./catalog/images/8675.jpg",
     "rgb": [
-      207,
-      154,
-      127
+      130,
+      130,
+      128
     ],
     "domain": "Fashion",
     "source": "kaggle-fashion"
@@ -1843,134 +1691,134 @@
     ]
   },
   {
-    "id": "20830",
-    "title": "Nike Unisex Solid Navy Blue Bag",
-    "gender": "Unisex",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Handbags",
-    "baseColour": "Navy Blue",
-    "usage": "Sports",
-    "season": "Summer",
-    "image_url": "./catalog/images/20830.jpg",
+    "id": "14288",
+    "title": "Classic Polo Men Stripes Maroon Tshirts",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Tshirts",
+    "baseColour": "Maroon",
+    "usage": "Casual",
+    "season": "Fall",
+    "image_url": "./catalog/images/14288.jpg",
     "rgb": [
-      70,
-      72,
-      86
+      135,
+      99,
+      103
     ],
     "domain": "Fashion",
     "source": "kaggle-fashion"
   },
   {
-    "id": "amz_5db36e89",
-    "title": "Olympus TG 6 Red Water Proof Camera",
+    "id": "amz_3e31df8a",
+    "title": "Canon Power Shot G7X Mark II 20.1 MP Digital Vlogging Camera (Black)",
     "domain": "Electronics",
     "source": "kaggle-amazon",
     "gender": "Unisex",
     "masterCategory": "Electronics",
     "subCategory": "Photography",
     "articleType": "Cameras",
-    "baseColour": "Red",
+    "baseColour": "Black",
     "usage": "Tech",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_5db36e89.jpg",
+    "image_url": "./catalog/images/amz_3e31df8a.jpg",
     "rgb": [
-      88,
-      44,
-      45
+      65,
+      65,
+      65
     ]
   },
   {
-    "id": "17151",
-    "title": "U.S. Polo Assn. Men Solid Navy Blue Jacket",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Jackets",
-    "baseColour": "Navy Blue",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/17151.jpg",
-    "rgb": [
-      103,
-      96,
-      87
-    ],
+    "id": "amz_f9a87245",
+    "title": "WILDHORN Black Leather Men's RFID Wallet (WH2051A)",
     "domain": "Fashion",
-    "source": "kaggle-fashion"
+    "source": "kaggle-amazon",
+    "gender": "Men",
+    "masterCategory": "Accessories",
+    "subCategory": "Wallets",
+    "articleType": "Wallets",
+    "baseColour": "Black",
+    "usage": "Casual",
+    "season": "All Season",
+    "image_url": "./catalog/images/amz_f9a87245.jpg",
+    "rgb": [
+      82,
+      78,
+      80
+    ]
   },
   {
-    "id": "amz_317e15c7",
-    "title": "Skullcandy Sesh Evo True Wireless Earbuds",
+    "id": "amz_98316663",
+    "title": "pTron Tangent Lite Bluetooth 5.0 Earphones",
     "domain": "Electronics",
     "source": "kaggle-amazon",
     "gender": "Unisex",
     "masterCategory": "Electronics",
     "subCategory": "Audio",
     "articleType": "Headphones",
-    "baseColour": "Silver",
+    "baseColour": "Grey",
     "usage": "Tech",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_317e15c7.jpg",
+    "image_url": "./catalog/images/amz_98316663.jpg",
     "rgb": [
-      146,
-      189,
-      199
+      112,
+      112,
+      112
     ]
   },
   {
-    "id": "11286",
-    "title": "Wrangler Men Black Millard Jeans",
+    "id": "37306",
+    "title": "Casio Youth Series Men Analog-Digital Watch AQ-S800WD-1EVDFAD170",
     "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Bottomwear",
-    "articleType": "Jeans",
+    "masterCategory": "Accessories",
+    "subCategory": "Watches",
+    "articleType": "Watches",
     "baseColour": "Black",
     "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/11286.jpg",
+    "season": "Winter",
+    "image_url": "./catalog/images/37306.jpg",
     "rgb": [
-      94,
-      93,
-      85
+      123,
+      120,
+      119
     ],
     "domain": "Fashion",
     "source": "kaggle-fashion"
   },
   {
-    "id": "amz_6271759c",
-    "title": "Redragon Kumara K552-RGB LED Backlit USB Mechanical Gaming",
+    "id": "amz_de7136a2",
+    "title": "Noise ColorFit Pulse Smartwatch",
     "domain": "Electronics",
     "source": "kaggle-amazon",
     "gender": "Unisex",
     "masterCategory": "Electronics",
     "subCategory": "Computers & Smart Tech",
     "articleType": "Smart Devices",
-    "baseColour": "Black",
+    "baseColour": "Olive",
     "usage": "Tech",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_6271759c.jpg",
+    "image_url": "./catalog/images/amz_de7136a2.jpg",
     "rgb": [
-      70,
-      70,
+      61,
+      74,
       71
     ]
   },
   {
-    "id": "5615",
-    "title": "ADIDAS Men Henrio Grey Red Floater",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Sandal",
-    "articleType": "Sandals",
-    "baseColour": "Grey",
+    "id": "34461",
+    "title": "ADIDAS Unisex Black BTS Backpack",
+    "gender": "Unisex",
+    "masterCategory": "Accessories",
+    "subCategory": "Bags",
+    "articleType": "Backpacks",
+    "baseColour": "Black",
     "usage": "Casual",
     "season": "Summer",
-    "image_url": "./catalog/images/5615.jpg",
+    "image_url": "./catalog/images/34461.jpg",
     "rgb": [
-      115,
-      90,
-      88
+      73,
+      71,
+      67
     ],
     "domain": "Fashion",
     "source": "kaggle-fashion"
@@ -1995,20 +1843,20 @@
     ]
   },
   {
-    "id": "19854",
-    "title": "U.S. Polo Assn. Men Striped Blue Shirt",
+    "id": "6670",
+    "title": "Nike Men's Tennis Classic White Shoe",
     "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Shirts",
-    "baseColour": "Blue",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "articleType": "Casual Shoes",
+    "baseColour": "White",
     "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/19854.jpg",
+    "season": "Summer",
+    "image_url": "./catalog/images/6670.jpg",
     "rgb": [
       148,
-      149,
-      150
+      158,
+      149
     ],
     "domain": "Fashion",
     "source": "kaggle-fashion"
@@ -2033,65 +1881,65 @@
     ]
   },
   {
-    "id": "5459",
-    "title": "Nike Men's Dual Fusion Grey Shoe",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Sports Shoes",
-    "baseColour": "Grey",
-    "usage": "Sports",
+    "id": "43634",
+    "title": "Vero Moda Women Beige Dress",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Dress",
+    "articleType": "Dresses",
+    "baseColour": "Beige",
+    "usage": "Casual",
     "season": "Summer",
-    "image_url": "./catalog/images/5459.jpg",
+    "image_url": "./catalog/images/43634.jpg",
     "rgb": [
-      169,
-      159,
-      145
+      207,
+      154,
+      127
     ],
     "domain": "Fashion",
     "source": "kaggle-fashion"
   },
   {
-    "id": "amz_3ca702e9",
-    "title": "OneOdio Pro-10 Over Ear Headphone",
+    "id": "amz_317e15c7",
+    "title": "Skullcandy Sesh Evo True Wireless Earbuds",
     "domain": "Electronics",
     "source": "kaggle-amazon",
     "gender": "Unisex",
     "masterCategory": "Electronics",
     "subCategory": "Audio",
     "articleType": "Headphones",
-    "baseColour": "Grey",
+    "baseColour": "Silver",
     "usage": "Tech",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_3ca702e9.jpg",
+    "image_url": "./catalog/images/amz_317e15c7.jpg",
     "rgb": [
-      133,
-      133,
-      157
+      146,
+      189,
+      199
     ]
   },
   {
-    "id": "8665",
-    "title": "Fastrack Unisex Army collection Brown Sunglasses",
+    "id": "20830",
+    "title": "Nike Unisex Solid Navy Blue Bag",
     "gender": "Unisex",
     "masterCategory": "Accessories",
-    "subCategory": "Eyewear",
-    "articleType": "Sunglasses",
-    "baseColour": "Brown",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/8665.jpg",
+    "subCategory": "Bags",
+    "articleType": "Handbags",
+    "baseColour": "Navy Blue",
+    "usage": "Sports",
+    "season": "Summer",
+    "image_url": "./catalog/images/20830.jpg",
     "rgb": [
-      138,
-      113,
-      108
+      70,
+      72,
+      86
     ],
     "domain": "Fashion",
     "source": "kaggle-fashion"
   },
   {
-    "id": "amz_9865abfc",
-    "title": "Redmi Lithiumpolymer 10000 Mah Fast Charging Slim Power Bank",
+    "id": "amz_6271759c",
+    "title": "Redragon Kumara K552-RGB LED Backlit USB Mechanical Gaming",
     "domain": "Electronics",
     "source": "kaggle-amazon",
     "gender": "Unisex",
@@ -2101,66 +1949,66 @@
     "baseColour": "Black",
     "usage": "Tech",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_9865abfc.jpg",
+    "image_url": "./catalog/images/amz_6271759c.jpg",
     "rgb": [
-      44,
-      44,
-      44
+      70,
+      70,
+      71
     ]
   },
   {
-    "id": "19399",
-    "title": "ADIDAS Men Solid Black Jersey",
+    "id": "17151",
+    "title": "U.S. Polo Assn. Men Solid Navy Blue Jacket",
     "gender": "Men",
     "masterCategory": "Apparel",
     "subCategory": "Topwear",
-    "articleType": "Tshirts",
-    "baseColour": "Black",
-    "usage": "Sports",
-    "season": "Fall",
-    "image_url": "./catalog/images/19399.jpg",
+    "articleType": "Jackets",
+    "baseColour": "Navy Blue",
+    "usage": "Casual",
+    "season": "Winter",
+    "image_url": "./catalog/images/17151.jpg",
     "rgb": [
-      114,
-      110,
-      106
+      103,
+      96,
+      87
     ],
     "domain": "Fashion",
     "source": "kaggle-fashion"
   },
   {
-    "id": "amz_6ecde594",
-    "title": "Echo Dot (3rd Gen Black) combo",
+    "id": "amz_07f0d669",
+    "title": "Philips Audio BT2003 3W Mini Portable Bluetooth Speaker",
     "domain": "Electronics",
     "source": "kaggle-amazon",
     "gender": "Unisex",
     "masterCategory": "Electronics",
     "subCategory": "Audio",
     "articleType": "Speakers",
-    "baseColour": "Black",
+    "baseColour": "Olive",
     "usage": "Tech",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_6ecde594.jpg",
+    "image_url": "./catalog/images/amz_07f0d669.jpg",
     "rgb": [
-      111,
-      113,
-      114
+      87,
+      87,
+      90
     ]
   },
   {
-    "id": "29754",
-    "title": "Fossil Women White Dial Chronograph Watch ES2965",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Watches",
-    "articleType": "Watches",
-    "baseColour": "Silver",
+    "id": "11286",
+    "title": "Wrangler Men Black Millard Jeans",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Bottomwear",
+    "articleType": "Jeans",
+    "baseColour": "Black",
     "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/29754.jpg",
+    "season": "Summer",
+    "image_url": "./catalog/images/11286.jpg",
     "rgb": [
-      166,
-      169,
-      147
+      94,
+      93,
+      85
     ],
     "domain": "Fashion",
     "source": "kaggle-fashion"
@@ -2185,20 +2033,172 @@
     ]
   },
   {
-    "id": "34468",
-    "title": "ADIDAS Unisex Navy Blue Backpack",
-    "gender": "Unisex",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Backpacks",
-    "baseColour": "Navy Blue",
+    "id": "5615",
+    "title": "ADIDAS Men Henrio Grey Red Floater",
+    "gender": "Men",
+    "masterCategory": "Footwear",
+    "subCategory": "Sandal",
+    "articleType": "Sandals",
+    "baseColour": "Grey",
     "usage": "Casual",
     "season": "Summer",
-    "image_url": "./catalog/images/34468.jpg",
+    "image_url": "./catalog/images/5615.jpg",
     "rgb": [
-      82,
-      84,
-      90
+      115,
+      90,
+      88
+    ],
+    "domain": "Fashion",
+    "source": "kaggle-fashion"
+  },
+  {
+    "id": "amz_3ca702e9",
+    "title": "OneOdio Pro-10 Over Ear Headphone",
+    "domain": "Electronics",
+    "source": "kaggle-amazon",
+    "gender": "Unisex",
+    "masterCategory": "Electronics",
+    "subCategory": "Audio",
+    "articleType": "Headphones",
+    "baseColour": "Grey",
+    "usage": "Tech",
+    "season": "All Season",
+    "image_url": "./catalog/images/amz_3ca702e9.jpg",
+    "rgb": [
+      133,
+      133,
+      157
+    ]
+  },
+  {
+    "id": "19854",
+    "title": "U.S. Polo Assn. Men Striped Blue Shirt",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Shirts",
+    "baseColour": "Blue",
+    "usage": "Casual",
+    "season": "Fall",
+    "image_url": "./catalog/images/19854.jpg",
+    "rgb": [
+      148,
+      149,
+      150
+    ],
+    "domain": "Fashion",
+    "source": "kaggle-fashion"
+  },
+  {
+    "id": "amz_9865abfc",
+    "title": "Redmi Lithiumpolymer 10000 Mah Fast Charging Slim Power Bank",
+    "domain": "Electronics",
+    "source": "kaggle-amazon",
+    "gender": "Unisex",
+    "masterCategory": "Electronics",
+    "subCategory": "Computers & Smart Tech",
+    "articleType": "Smart Devices",
+    "baseColour": "Black",
+    "usage": "Tech",
+    "season": "All Season",
+    "image_url": "./catalog/images/amz_9865abfc.jpg",
+    "rgb": [
+      44,
+      44,
+      44
+    ]
+  },
+  {
+    "id": "5459",
+    "title": "Nike Men's Dual Fusion Grey Shoe",
+    "gender": "Men",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "articleType": "Sports Shoes",
+    "baseColour": "Grey",
+    "usage": "Sports",
+    "season": "Summer",
+    "image_url": "./catalog/images/5459.jpg",
+    "rgb": [
+      169,
+      159,
+      145
+    ],
+    "domain": "Fashion",
+    "source": "kaggle-fashion"
+  },
+  {
+    "id": "amz_6ecde594",
+    "title": "Echo Dot (3rd Gen Black) combo",
+    "domain": "Electronics",
+    "source": "kaggle-amazon",
+    "gender": "Unisex",
+    "masterCategory": "Electronics",
+    "subCategory": "Audio",
+    "articleType": "Speakers",
+    "baseColour": "Black",
+    "usage": "Tech",
+    "season": "All Season",
+    "image_url": "./catalog/images/amz_6ecde594.jpg",
+    "rgb": [
+      111,
+      113,
+      114
+    ]
+  },
+  {
+    "id": "8665",
+    "title": "Fastrack Unisex Army collection Brown Sunglasses",
+    "gender": "Unisex",
+    "masterCategory": "Accessories",
+    "subCategory": "Eyewear",
+    "articleType": "Sunglasses",
+    "baseColour": "Brown",
+    "usage": "Casual",
+    "season": "Winter",
+    "image_url": "./catalog/images/8665.jpg",
+    "rgb": [
+      138,
+      113,
+      108
+    ],
+    "domain": "Fashion",
+    "source": "kaggle-fashion"
+  },
+  {
+    "id": "amz_5db36e89",
+    "title": "Olympus TG 6 Red Water Proof Camera",
+    "domain": "Electronics",
+    "source": "kaggle-amazon",
+    "gender": "Unisex",
+    "masterCategory": "Electronics",
+    "subCategory": "Photography",
+    "articleType": "Cameras",
+    "baseColour": "Red",
+    "usage": "Tech",
+    "season": "All Season",
+    "image_url": "./catalog/images/amz_5db36e89.jpg",
+    "rgb": [
+      88,
+      44,
+      45
+    ]
+  },
+  {
+    "id": "19399",
+    "title": "ADIDAS Men Solid Black Jersey",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Tshirts",
+    "baseColour": "Black",
+    "usage": "Sports",
+    "season": "Fall",
+    "image_url": "./catalog/images/19399.jpg",
+    "rgb": [
+      114,
+      110,
+      106
     ],
     "domain": "Fashion",
     "source": "kaggle-fashion"
@@ -2223,23 +2223,23 @@
     ]
   },
   {
-    "id": "3253",
-    "title": "Puma Men's Volley Black Shoe",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Casual Shoes",
-    "baseColour": "Black",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/3253.jpg",
-    "rgb": [
-      96,
-      100,
-      106
-    ],
+    "id": "amz_b6c2999c",
+    "title": "NEW-BRING Money Clip Wallets",
     "domain": "Fashion",
-    "source": "kaggle-fashion"
+    "source": "kaggle-amazon",
+    "gender": "Men",
+    "masterCategory": "Accessories",
+    "subCategory": "Wallets",
+    "articleType": "Wallets",
+    "baseColour": "Olive",
+    "usage": "Casual",
+    "season": "All Season",
+    "image_url": "./catalog/images/amz_b6c2999c.jpg",
+    "rgb": [
+      86,
+      87,
+      88
+    ]
   },
   {
     "id": "amz_3c229980",
@@ -2261,27 +2261,27 @@
     ]
   },
   {
-    "id": "43637",
-    "title": "Vero Moda Women Pink Dress",
+    "id": "29754",
+    "title": "Fossil Women White Dial Chronograph Watch ES2965",
     "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Dress",
-    "articleType": "Dresses",
-    "baseColour": "Pink",
+    "masterCategory": "Accessories",
+    "subCategory": "Watches",
+    "articleType": "Watches",
+    "baseColour": "Silver",
     "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/43637.jpg",
+    "season": "Winter",
+    "image_url": "./catalog/images/29754.jpg",
     "rgb": [
-      210,
-      119,
-      113
+      166,
+      169,
+      147
     ],
     "domain": "Fashion",
     "source": "kaggle-fashion"
   },
   {
-    "id": "amz_e4b21c9f",
-    "title": "co2crea Hard Travel Case JBL Charge 4 Waterproof Bluetooth Speaker",
+    "id": "amz_85dc3e91",
+    "title": "iBall Sound Wave Soundwave2 Multimedia USB 2.0 Subwoofer Speakers",
     "domain": "Electronics",
     "source": "kaggle-amazon",
     "gender": "Unisex",
@@ -2291,28 +2291,28 @@
     "baseColour": "Black",
     "usage": "Tech",
     "season": "All Season",
-    "image_url": "./catalog/images/amz_e4b21c9f.jpg",
+    "image_url": "./catalog/images/amz_85dc3e91.jpg",
     "rgb": [
-      62,
-      59,
-      60
+      70,
+      70,
+      79
     ]
   },
   {
-    "id": "8251",
-    "title": "Fastrack Women White Handbag",
-    "gender": "Women",
+    "id": "34468",
+    "title": "ADIDAS Unisex Navy Blue Backpack",
+    "gender": "Unisex",
     "masterCategory": "Accessories",
     "subCategory": "Bags",
-    "articleType": "Handbags",
-    "baseColour": "White",
+    "articleType": "Backpacks",
+    "baseColour": "Navy Blue",
     "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/8251.jpg",
+    "season": "Summer",
+    "image_url": "./catalog/images/34468.jpg",
     "rgb": [
-      228,
-      227,
-      225
+      82,
+      84,
+      90
     ],
     "domain": "Fashion",
     "source": "kaggle-fashion"
@@ -2337,20 +2337,96 @@
     ]
   },
   {
-    "id": "9532",
-    "title": "Nike Men Summerized Wind Runner Orange Jackets",
+    "id": "3253",
+    "title": "Puma Men's Volley Black Shoe",
     "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Jackets",
-    "baseColour": "Orange",
-    "usage": "Sports",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "articleType": "Casual Shoes",
+    "baseColour": "Black",
+    "usage": "Casual",
     "season": "Fall",
-    "image_url": "./catalog/images/9532.jpg",
+    "image_url": "./catalog/images/3253.jpg",
     "rgb": [
-      242,
-      132,
-      71
+      96,
+      100,
+      106
+    ],
+    "domain": "Fashion",
+    "source": "kaggle-fashion"
+  },
+  {
+    "id": "amz_799e34a6",
+    "title": "Zebronics Zeb-Companion 107 USB Wireless Keyboard and Mouse Set",
+    "domain": "Electronics",
+    "source": "kaggle-amazon",
+    "gender": "Unisex",
+    "masterCategory": "Electronics",
+    "subCategory": "Computers & Smart Tech",
+    "articleType": "Smart Devices",
+    "baseColour": "Black",
+    "usage": "Tech",
+    "season": "All Season",
+    "image_url": "./catalog/images/amz_799e34a6.jpg",
+    "rgb": [
+      77,
+      77,
+      77
+    ]
+  },
+  {
+    "id": "43637",
+    "title": "Vero Moda Women Pink Dress",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Dress",
+    "articleType": "Dresses",
+    "baseColour": "Pink",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/43637.jpg",
+    "rgb": [
+      210,
+      119,
+      113
+    ],
+    "domain": "Fashion",
+    "source": "kaggle-fashion"
+  },
+  {
+    "id": "amz_54ce9625",
+    "title": "Infinity (JBL Glide 120 in Ear Wireless Earphones",
+    "domain": "Electronics",
+    "source": "kaggle-amazon",
+    "gender": "Unisex",
+    "masterCategory": "Electronics",
+    "subCategory": "Audio",
+    "articleType": "Headphones",
+    "baseColour": "Grey",
+    "usage": "Tech",
+    "season": "All Season",
+    "image_url": "./catalog/images/amz_54ce9625.jpg",
+    "rgb": [
+      145,
+      141,
+      140
+    ]
+  },
+  {
+    "id": "8251",
+    "title": "Fastrack Women White Handbag",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Bags",
+    "articleType": "Handbags",
+    "baseColour": "White",
+    "usage": "Casual",
+    "season": "Winter",
+    "image_url": "./catalog/images/8251.jpg",
+    "rgb": [
+      228,
+      227,
+      225
     ],
     "domain": "Fashion",
     "source": "kaggle-fashion"
@@ -2375,6 +2451,25 @@
     ]
   },
   {
+    "id": "9532",
+    "title": "Nike Men Summerized Wind Runner Orange Jackets",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Jackets",
+    "baseColour": "Orange",
+    "usage": "Sports",
+    "season": "Fall",
+    "image_url": "./catalog/images/9532.jpg",
+    "rgb": [
+      242,
+      132,
+      71
+    ],
+    "domain": "Fashion",
+    "source": "kaggle-fashion"
+  },
+  {
     "id": "11292",
     "title": "Wrangler Men Blue Millard Jeans",
     "gender": "Men",
@@ -2394,25 +2489,6 @@
     "source": "kaggle-fashion"
   },
   {
-    "id": "amz_dfaf7b57",
-    "title": "realme Buds Wireless 2 Neo Bluetooth in Ear Earphones",
-    "domain": "Electronics",
-    "source": "kaggle-amazon",
-    "gender": "Unisex",
-    "masterCategory": "Electronics",
-    "subCategory": "Audio",
-    "articleType": "Headphones",
-    "baseColour": "Black",
-    "usage": "Tech",
-    "season": "All Season",
-    "image_url": "./catalog/images/amz_dfaf7b57.jpg",
-    "rgb": [
-      170,
-      165,
-      141
-    ]
-  },
-  {
     "id": "5608",
     "title": "ADIDAS Men Kendall Black Navy Floater",
     "gender": "Men",
@@ -2430,25 +2506,6 @@
     ],
     "domain": "Fashion",
     "source": "kaggle-fashion"
-  },
-  {
-    "id": "amz_799e34a6",
-    "title": "Zebronics Zeb-Companion 107 USB Wireless Keyboard and Mouse Set",
-    "domain": "Electronics",
-    "source": "kaggle-amazon",
-    "gender": "Unisex",
-    "masterCategory": "Electronics",
-    "subCategory": "Computers & Smart Tech",
-    "articleType": "Smart Devices",
-    "baseColour": "Black",
-    "usage": "Tech",
-    "season": "All Season",
-    "image_url": "./catalog/images/amz_799e34a6.jpg",
-    "rgb": [
-      77,
-      77,
-      77
-    ]
   },
   {
     "id": "33063",
@@ -2525,6 +2582,25 @@
     ],
     "domain": "Fashion",
     "source": "kaggle-fashion"
+  },
+  {
+    "id": "amz_abe563f9",
+    "title": "Mundkar Blue Denim Wallet and 2 Belt Combo",
+    "domain": "Fashion",
+    "source": "kaggle-amazon",
+    "gender": "Men",
+    "masterCategory": "Accessories",
+    "subCategory": "Wallets",
+    "articleType": "Wallets",
+    "baseColour": "Blue",
+    "usage": "Casual",
+    "season": "All Season",
+    "image_url": "./catalog/images/amz_abe563f9.jpg",
+    "rgb": [
+      91,
+      90,
+      94
+    ]
   },
   {
     "id": "59273",
@@ -2755,6 +2831,25 @@
     "source": "kaggle-fashion"
   },
   {
+    "id": "amz_bb4b54f0",
+    "title": "VILLAIN Genuine Black Leather Wallet",
+    "domain": "Fashion",
+    "source": "kaggle-amazon",
+    "gender": "Men",
+    "masterCategory": "Accessories",
+    "subCategory": "Wallets",
+    "articleType": "Wallets",
+    "baseColour": "Black",
+    "usage": "Casual",
+    "season": "All Season",
+    "image_url": "./catalog/images/amz_bb4b54f0.jpg",
+    "rgb": [
+      58,
+      58,
+      59
+    ]
+  },
+  {
     "id": "59221",
     "title": "Titan Women Gold Watch",
     "gender": "Women",
@@ -2981,6 +3076,25 @@
     ],
     "domain": "Fashion",
     "source": "kaggle-fashion"
+  },
+  {
+    "id": "amz_7497759b",
+    "title": "Tottenham Hotspur F.C. Debossed Wallet",
+    "domain": "Fashion",
+    "source": "kaggle-amazon",
+    "gender": "Unisex",
+    "masterCategory": "Accessories",
+    "subCategory": "Wallets",
+    "articleType": "Wallets",
+    "baseColour": "Olive",
+    "usage": "Casual",
+    "season": "All Season",
+    "image_url": "./catalog/images/amz_7497759b.jpg",
+    "rgb": [
+      79,
+      71,
+      63
+    ]
   },
   {
     "id": "25664",
@@ -3211,6 +3325,25 @@
     "source": "kaggle-fashion"
   },
   {
+    "id": "amz_ae6a5003",
+    "title": "Mengshen Synthetic Leather Women's Wallet (MS-PX09P)",
+    "domain": "Fashion",
+    "source": "kaggle-amazon",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Wallets",
+    "articleType": "Wallets",
+    "baseColour": "Grey",
+    "usage": "Casual",
+    "season": "All Season",
+    "image_url": "./catalog/images/amz_ae6a5003.jpg",
+    "rgb": [
+      164,
+      103,
+      134
+    ]
+  },
+  {
     "id": "59258",
     "title": "Titan Women Silver Dial Watch",
     "gender": "Women",
@@ -3437,6 +3570,25 @@
     ],
     "domain": "Fashion",
     "source": "kaggle-fashion"
+  },
+  {
+    "id": "amz_9fd5ffbf",
+    "title": "BOGESI Artificial PU Leather Men's Wallet",
+    "domain": "Fashion",
+    "source": "kaggle-amazon",
+    "gender": "Men",
+    "masterCategory": "Accessories",
+    "subCategory": "Wallets",
+    "articleType": "Wallets",
+    "baseColour": "Brown",
+    "usage": "Casual",
+    "season": "All Season",
+    "image_url": "./catalog/images/amz_9fd5ffbf.jpg",
+    "rgb": [
+      75,
+      60,
+      54
+    ]
   },
   {
     "id": "45119",
@@ -3667,6 +3819,25 @@
     "source": "kaggle-fashion"
   },
   {
+    "id": "amz_bc91fa7a",
+    "title": "Fossil Liza Brown Leather Women's Wallet (SL7878-200)",
+    "domain": "Fashion",
+    "source": "kaggle-amazon",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Wallets",
+    "articleType": "Wallets",
+    "baseColour": "Brown",
+    "usage": "Casual",
+    "season": "All Season",
+    "image_url": "./catalog/images/amz_bc91fa7a.jpg",
+    "rgb": [
+      141,
+      94,
+      69
+    ]
+  },
+  {
     "id": "51636",
     "title": "FOSSIL Women Grey Dial Watch AM4405",
     "gender": "Women",
@@ -3800,6 +3971,25 @@
     "source": "kaggle-fashion"
   },
   {
+    "id": "amz_6f3972ff",
+    "title": "I-Clip Men's Soft Touch Credit Card Holder",
+    "domain": "Fashion",
+    "source": "kaggle-amazon",
+    "gender": "Men",
+    "masterCategory": "Accessories",
+    "subCategory": "Wallets",
+    "articleType": "Wallets",
+    "baseColour": "Grey",
+    "usage": "Casual",
+    "season": "All Season",
+    "image_url": "./catalog/images/amz_6f3972ff.jpg",
+    "rgb": [
+      109,
+      105,
+      105
+    ]
+  },
+  {
     "id": "21678",
     "title": "Fossil Men Silver-Toned Dial Chronograph Watch CH2686",
     "gender": "Men",
@@ -3895,6 +4085,25 @@
     "source": "kaggle-fashion"
   },
   {
+    "id": "amz_f70dffe8",
+    "title": "Surbhi Light Brown Leather Women's & Girl's Wallet",
+    "domain": "Fashion",
+    "source": "kaggle-amazon",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Wallets",
+    "articleType": "Wallets",
+    "baseColour": "Brown",
+    "usage": "Casual",
+    "season": "All Season",
+    "image_url": "./catalog/images/amz_f70dffe8.jpg",
+    "rgb": [
+      179,
+      100,
+      97
+    ]
+  },
+  {
     "id": "37912",
     "title": "Mineral Women Floral Orange Dress",
     "gender": "Women",
@@ -3969,5 +4178,24 @@
     ],
     "domain": "Fashion",
     "source": "kaggle-fashion"
+  },
+  {
+    "id": "amz_80882860",
+    "title": "MR. RAAQ CREATION Women's and Girls Mobile Clutches Wallet Hand",
+    "domain": "Fashion",
+    "source": "kaggle-amazon",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Wallets",
+    "articleType": "Wallets",
+    "baseColour": "Maroon",
+    "usage": "Casual",
+    "season": "All Season",
+    "image_url": "./catalog/images/amz_80882860.jpg",
+    "rgb": [
+      112,
+      69,
+      70
+    ]
   }
 ]

@@ -1,0 +1,1 @@
+"""ShopSight FastAPI backend package."""

@@ -1,0 +1,112 @@
+{
+  "text_to_image": [
+    {
+      "query": "navy blue casual men shirt",
+      "top_5": [
+        {"id": "58395", "title": "Locomotive Men Purple Shirt", "articleType": "Shirts", "baseColour": "Purple", "score": 0.1258},
+        {"id": "33058", "title": "U.S. Polo Assn. Denim Co. Men Navy Blue Shirt", "articleType": "Shirts", "baseColour": "Navy Blue", "score": 0.1251},
+        {"id": "36861", "title": "Spykar Men Passion Navy Blue Shirt", "articleType": "Shirts", "baseColour": "Navy Blue", "score": 0.1243},
+        {"id": "56765", "title": "Horsefly Men Striped Maroon Shirt", "articleType": "Shirts", "baseColour": "Maroon", "score": 0.1229},
+        {"id": "41620", "title": "Basics Men Navy Shirt", "articleType": "Shirts", "baseColour": "Navy Blue", "score": 0.1211}
+      ]
+    },
+    {
+      "query": "black running sports shoes",
+      "top_5": [
+        {"id": "23852", "title": "ADIDAS Men Black Talus Runner Sports Shoes", "articleType": "Sports Shoes", "baseColour": "Black", "score": 0.1129},
+        {"id": "4574", "title": "Nike Men's Lunarhaz Black Shoe", "articleType": "Sports Shoes", "baseColour": "Black", "score": 0.109},
+        {"id": "4445", "title": "Nike Men's Dual Fusion Black Red Shoe", "articleType": "Sports Shoes", "baseColour": "Black", "score": 0.1083},
+        {"id": "13204", "title": "ASICS Men Gel Pulse III Running Black Sports Shoes", "articleType": "Sports Shoes", "baseColour": "Black", "score": 0.1069},
+        {"id": "36439", "title": "Spinn Men Cubic Black Sports Shoes", "articleType": "Sports Shoes", "baseColour": "Black", "score": 0.1069}
+      ]
+    },
+    {
+      "query": "red women dress",
+      "top_5": [
+        {"id": "25908", "title": "Femella Women Red Dress", "articleType": "Dresses", "baseColour": "Red", "score": 0.1082},
+        {"id": "48084", "title": "French Connection Women Red Dress", "articleType": "Dresses", "baseColour": "Red", "score": 0.106},
+        {"id": "48482", "title": "French Connection Women Red Dress", "articleType": "Dresses", "baseColour": "Red", "score": 0.1059},
+        {"id": "43633", "title": "Vero Moda Women Coral Coloured Dress", "articleType": "Dresses", "baseColour": "Red", "score": 0.1021},
+        {"id": "45777", "title": "Remanika Women Red Dress", "articleType": "Dresses", "baseColour": "Red", "score": 0.102}
+      ]
+    },
+    {
+      "query": "silver analog wrist watch",
+      "top_5": [
+        {"id": "29439", "title": "Giordano Men Black Dial Watch", "articleType": "Watches", "baseColour": "Black", "score": 0.1147},
+        {"id": "29930", "title": "Police Women Black Dial Watch PL12895LS-02M", "articleType": "Watches", "baseColour": "Black", "score": 0.1134},
+        {"id": "31842", "title": "Titan Men Black Dial Watch", "articleType": "Watches", "baseColour": "Black", "score": 0.1113},
+        {"id": "29465", "title": "Giordano Men White Dial Watch", "articleType": "Watches", "baseColour": "White", "score": 0.1113},
+        {"id": "26341", "title": "DKNY Women Silver-Toned Dial Watch NY8285", "articleType": "Watches", "baseColour": "Silver", "score": 0.1086}
+      ]
+    },
+    {
+      "query": "blue denim jeans",
+      "top_5": [
+        {"id": "56846", "title": "John Players Men Blue Jeans", "articleType": "Jeans", "baseColour": "Blue", "score": 0.1031},
+        {"id": "13262", "title": "Palm Tree Kids Girl Washed Blue Jeans", "articleType": "Jeans", "baseColour": "Blue", "score": 0.1008},
+        {"id": "41356", "title": "Wrangler Men Blue Skanders Jeans", "articleType": "Jeans", "baseColour": "Blue", "score": 0.0994},
+        {"id": "13261", "title": "Palm Tree Kids Girl Washed Blue Jeans", "articleType": "Jeans", "baseColour": "Blue", "score": 0.0983},
+        {"id": "42262", "title": "John Players Men Blue Jeans", "articleType": "Jeans", "baseColour": "Blue", "score": 0.0975}
+      ]
+    }
+  ],
+  "visual_search": [
+    {
+      "query_id": "15970",
+      "query_title": "Turtle Check Men Navy Blue Shirt",
+      "top_5_neighbors": [
+        {"id": "15971", "title": "Turtle Check Men Green Shirt", "articleType": "Shirts", "baseColour": "Green", "score": 0.9739},
+        {"id": "16037", "title": "Highlander Men Check Green Shirt", "articleType": "Shirts", "baseColour": "Green", "score": 0.9682},
+        {"id": "20172", "title": "Wrangler Men Aoston Navy Blue Shirt", "articleType": "Shirts", "baseColour": "Navy Blue", "score": 0.9679},
+        {"id": "27532", "title": "Scullers Men Check Blue Shirt", "articleType": "Shirts", "baseColour": "Blue", "score": 0.9666},
+        {"id": "20154", "title": "Wrangler Men Tylor Navy Blue Shirt", "articleType": "Shirts", "baseColour": "Navy Blue", "score": 0.9663}
+      ]
+    },
+    {
+      "query_id": "52524",
+      "query_title": "Pepe Jeans Women Black Jeggings",
+      "top_5_neighbors": [
+        {"id": "51611", "title": "Kraus Jeans Women Black Leggings", "articleType": "Leggings", "baseColour": "Black", "score": 0.9083},
+        {"id": "48497", "title": "French Connection Women Black Trousers", "articleType": "Trousers", "baseColour": "Black", "score": 0.9026},
+        {"id": "51616", "title": "Kraus Jeans Women Black Jeggings", "articleType": "Jeggings", "baseColour": "Black", "score": 0.8988},
+        {"id": "37207", "title": "United Colors of Benetton Women Navy Blue Jeggings", "articleType": "Jeggings", "baseColour": "Navy Blue", "score": 0.8967},
+        {"id": "57071", "title": "Elle Women Black Jeans", "articleType": "Jeans", "baseColour": "Black", "score": 0.8963}
+      ]
+    },
+    {
+      "query_id": "22628",
+      "query_title": "Nike Boy Grey T-shirt",
+      "top_5_neighbors": [
+        {"id": "22613", "title": "Nike Men Grey T-shirt", "articleType": "Tshirts", "baseColour": "Grey", "score": 0.9115},
+        {"id": "22615", "title": "Nike Men Grey T-shirt", "articleType": "Tshirts", "baseColour": "Grey", "score": 0.8894},
+        {"id": "10010", "title": "Nike Men As Showdown F Black T-Shirts", "articleType": "Tshirts", "baseColour": "Black", "score": 0.8866},
+        {"id": "32646", "title": "Nike Kids Boys Contemporary Athlete Green T-shirt", "articleType": "Tshirts", "baseColour": "Green", "score": 0.883},
+        {"id": "9537", "title": "Nike Men As Goaline Ss Black T-Shirts", "articleType": "Tshirts", "baseColour": "Black", "score": 0.8798}
+      ]
+    }
+  ],
+  "mismatch_examples": [
+    {
+      "pair_type": "positive",
+      "is_match": 1,
+      "image_title": "Peter England Men Party Blue Jeans",
+      "text_caption": "Peter England Men Party Blue Jeans (Casual, Summer)",
+      "cosine_similarity": 0.0755
+    },
+    {
+      "pair_type": "hard_negative",
+      "is_match": 0,
+      "image_title": "Peter England Men Party Blue Jeans",
+      "text_caption": "Men Palm Tree Kids Boys Washed Blue Shorts (Casual, Fall)",
+      "cosine_similarity": 0.0089
+    },
+    {
+      "pair_type": "easy_negative",
+      "is_match": 0,
+      "image_title": "Pitaraa Women Bronze Beaded Bracelet",
+      "text_caption": "Puma Women Winning Diva Ballerina Grey Casual Shoes (Fall)",
+      "cosine_similarity": -0.0584
+    }
+  ]
+}

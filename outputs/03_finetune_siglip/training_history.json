@@ -1,0 +1,38 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 0.90723,
+    "lr": 1.263e-05,
+    "val_text_to_image": {
+      "recall@1": 0.347807,
+      "recall@5": 0.691564,
+      "recall@10": 0.820922,
+      "mrr@10": 0.491804
+    },
+    "duration_sec": 689.1
+  },
+  {
+    "epoch": 2,
+    "train_loss": 0.6053,
+    "lr": 4.49e-06,
+    "val_text_to_image": {
+      "recall@1": 0.378853,
+      "recall@5": 0.733633,
+      "recall@10": 0.860742,
+      "mrr@10": 0.528053
+    },
+    "duration_sec": 231.33
+  },
+  {
+    "epoch": 3,
+    "train_loss": 0.50132,
+    "lr": 7.5e-07,
+    "val_text_to_image": {
+      "recall@1": 0.386502,
+      "recall@5": 0.741957,
+      "recall@10": 0.866142,
+      "mrr@10": 0.53636
+    },
+    "duration_sec": 229.81
+  }
+]

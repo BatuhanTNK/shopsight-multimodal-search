@@ -1,0 +1,103 @@
+{
+  "model_name": "google/siglip-base-patch16-224",
+  "experiment": "contrastive_finetuned",
+  "device": "cuda",
+  "gpus": [
+    {
+      "index": 0,
+      "name": "Tesla T4",
+      "vram_gb": 14.56
+    },
+    {
+      "index": 1,
+      "name": "Tesla T4",
+      "vram_gb": 14.56
+    }
+  ],
+  "index_backend": "faiss",
+  "catalog_size": 44419,
+  "eval_split_size": 4445,
+  "embedding_dim": 768,
+  "split_counts": {
+    "train": 35529,
+    "test": 4445,
+    "val": 4445
+  },
+  "training_config": {
+    "epochs": 3,
+    "batch_size": 64,
+    "grad_accum_steps": 2,
+    "effective_batch_size": 128,
+    "learning_rate": 1.5e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "unfreeze_top_layers": 3,
+    "skipped_nan_batches": 0,
+    "trainable_params": 50208002,
+    "total_params": 203155970
+  },
+  "best_val_recall_at_1": 0.386502,
+  "total_runtime_sec": 1279.9,
+  "text_to_image": {
+    "recall@1": 0.376828,
+    "recall@5": 0.751406,
+    "recall@10": 0.870191,
+    "mrr@10": 0.533442
+  },
+  "image_to_text": {
+    "recall@1": 0.381552,
+    "recall@5": 0.749831,
+    "recall@10": 0.874466,
+    "mrr@10": 0.536304
+  },
+  "visual_search_articleType": {
+    "hit@1": 0.849269,
+    "precision@1": 0.849269,
+    "hit@5": 0.955231,
+    "precision@5": 0.812283,
+    "hit@10": 0.971429,
+    "precision@10": 0.791091
+  },
+  "visual_search_subCategory": {
+    "hit@1": 0.955456,
+    "precision@1": 0.955456,
+    "hit@5": 0.986727,
+    "precision@5": 0.941912,
+    "hit@10": 0.990326,
+    "precision@10": 0.932531
+  },
+  "mismatch_detection": {
+    "overall": {
+      "roc_auc": 0.994351,
+      "pr_auc": 0.99303,
+      "best_f1": 0.976423,
+      "best_threshold": 0.083763,
+      "accuracy_at_best_f1": 0.976153,
+      "precision_at_best_f1": 0.965472,
+      "recall_at_best_f1": 0.987627
+    },
+    "vs_hard_negative": {
+      "roc_auc": 0.989049,
+      "pr_auc": 0.993109,
+      "best_f1": 0.976423,
+      "best_threshold": 0.083763,
+      "accuracy_at_best_f1": 0.968206,
+      "precision_at_best_f1": 0.965472,
+      "recall_at_best_f1": 0.987627
+    },
+    "vs_easy_negative": {
+      "roc_auc": 0.999655,
+      "pr_auc": 0.999857,
+      "best_f1": 0.998988,
+      "best_threshold": 0.044364,
+      "accuracy_at_best_f1": 0.99865,
+      "precision_at_best_f1": 0.9991,
+      "recall_at_best_f1": 0.998875
+    },
+    "mean_cosine_by_type": {
+      "positive": 0.131718,
+      "hard_negative": -0.004667,
+      "easy_negative": -0.067094
+    }
+  }
+}

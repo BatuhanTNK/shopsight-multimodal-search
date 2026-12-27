@@ -1,0 +1,57 @@
+# ShopSight — Multimodal E-Ticaret Arama ve Uyumsuzluk Tespit Motoru
+
+**ShopSight**, `paramaggarwal/fashion-product-images-small` (**44.419 gerçek e-ticaret ürünü**) üzerinde geliştirilen; **SigLIP (`google/siglip-base-patch16-224`)**, **Contrastive Fine-Tuning**, **FAISS** ve **21st.dev tasarım dilinde React + FastAPI web demosu** içeren uçtan uca portföy projesidir. Tüm model eğitimi ve değerlendirme Kaggle bulut **Tesla T4** GPU üzerinde gerçekleştirilmiştir.
+
+## Doğrulanmış Kaggle GPU Sonuçları (`4.445` test örneği)
+
+| Görev / Metrik | Zero-Shot Baseline (Aşama 2) | Fine-Tuned SigLIP (Aşama 3) | Değişim |
+| :--- | :---: | :---: | :---: |
+| **Text → Image `Recall@1`** | `%22.59` | **`%37.68`** | **`+15.09 puan`** |
+| **Text → Image `Recall@5`** | `%49.94` | **`%75.14`** | **`+25.20 puan`** |
+| **Text → Image `Recall@10`** | `%63.91` | **`%87.02`** | **`+23.11 puan`** |
+| **Text → Image `MRR@10`** | `0.3423` | **`0.5334`** | **`+0.1911`** |
+| **Image → Text `Recall@1`** | `%21.35` | **`%38.16`** | **`+16.81 puan`** |
+| **Image → Text `Recall@10`** | `%63.42` | **`%87.45`** | **`+24.03 puan`** |
+| **Görsel Arama `Hit@1` (`articleType`)** | `%83.82` | **`%84.93`** | **`+1.11 puan`** |
+| **Görsel Arama `Precision@5` (`articleType`)** | `%79.69` | **`%81.23`** | **`+1.54 puan`** |
+| **Uyumsuzluk `ROC-AUC` (Genel)** | `0.9763` | **`0.9944`** | **`+0.0181`** |
+| **Uyumsuzluk `Best F1` (Genel)** | `0.9294` | **`0.9764`** | **`+0.0470`** |
+| **Uyumsuzluk `ROC-AUC` (Hard Negative)** | `0.9539` | **`0.9890`** | **`+0.0351`** |
+| **Kosinüs Ayrımı (Pozitif / Hard Neg. / Easy Neg.)** | `+0.105` / `+0.017` / `-0.045` | **`+0.132` / `-0.005` / `-0.067`** | **Daha keskin ayrım** |
+
+*Eğitim özeti: 3 epoch, efektif batch 128, `lr=1.5e-5`, üst 3 vision & text katmanı seçici çözme (`50.2M / 203.2M` parametre, %24.71), `0` atlanan NaN batch, toplam süre `1279.9s` (`~21.3 dk`, `2 × Tesla T4`).*
+
+### Epoch Bazlı İlerleme (Validation: `4.445` ürün)
+| Epoch | Train Loss | Val `Recall@1` | Val `Recall@5` | Val `MRR@10` | Süre |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 | `0.9072` | `%34.78` | `%69.16` | `0.4918` | `689.1s` |
+| 2 | `0.6053` | `%37.89` | `%73.36` | `0.5281` | `231.3s` |
+| 3 | `0.5013` | **`%38.65`** | **`%74.20`** | **`0.5364`** | `229.8s` |
+
+## Proje Yapısı
+- `src/shopsight/` — Modüler çekirdek Python paketi (`data.py`, `metrics.py`, `index.py`).
+- `api/server.py` — FastAPI backend (`/api/health`, `/api/catalog`, `/api/search`, `/api/mismatch`, `/api/metrics`) + `frontend/dist` SPA sunumu.
+- `frontend/` — 21st.dev tasarım dilinde React + Vite + Tailwind CSS + Framer Motion arayüzü (Açık / Koyu Stüdyo tema geçişli).
+- `tests/` — Birim ve API entegrasyon testleri (`test_shopsight_core.py`, `test_api.py`).
+- `kaggle_kernels/`
+  - `01_gpu_and_data_check/` — Kaggle T4 x2 GPU donanım ve veri seti kontrolü.
+  - `02_baseline_siglip_faiss/` — Zero-Shot `google/siglip-base-patch16-224` + FAISS baseline benchmark.
+  - `03_finetune_siglip_contrastive/` — Hızlandırılmış seçici katmanlı Contrastive Fine-Tuning eğitimi (`num_workers=4`, ön-tokenize metin, hızlı PIL/NumPy ön işleme).
+- `outputs/` — Doğrulanmış Kaggle JSON raporları (`02_baseline_siglip_faiss/` ve `03_finetune_siglip/`).
+
+## Canlı Web Demosunu Başlatma
+```powershell
+cd frontend
+npm install
+npm run build
+cd ..
+$env:PYTHONPATH = "src;."
+python -m uvicorn api.server:app --host 127.0.0.1 --port 8000
+```
+Tarayıcıda `http://127.0.0.1:8000` adresini aç.
+
+## Yerel Testler
+```powershell
+$env:PYTHONPATH = "src;."
+python -m unittest discover -s tests -v
+```

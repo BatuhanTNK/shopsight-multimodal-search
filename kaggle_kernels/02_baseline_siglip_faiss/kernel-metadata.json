@@ -1,0 +1,18 @@
+{
+  "id": "batuhantonk41/shopsight-baseline-siglip-faiss",
+  "title": "ShopSight Baseline SigLIP FAISS",
+  "code_file": "run_baseline.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "paramaggarwal/fashion-product-images-small"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

@@ -1,0 +1,93 @@
+{
+  "model_name": "google/siglip-base-patch16-224",
+  "experiment": "zero_shot_baseline",
+  "device": "cuda",
+  "gpus": [
+    {
+      "index": 0,
+      "name": "Tesla T4",
+      "vram_gb": 14.56
+    },
+    {
+      "index": 1,
+      "name": "Tesla T4",
+      "vram_gb": 14.56
+    }
+  ],
+  "index_backend": "faiss",
+  "catalog_size": 44419,
+  "embedding_dim": 768,
+  "split_counts": {
+    "train": 35529,
+    "test": 4445,
+    "val": 4445
+  },
+  "timings_sec": {
+    "encode_images": 1697.28,
+    "encode_texts": 42.58,
+    "build_index": 0.126,
+    "total": 1794.26
+  },
+  "text_to_image": {
+    "recall@1": 0.225872,
+    "recall@5": 0.499438,
+    "recall@10": 0.639145,
+    "mrr@10": 0.342297
+  },
+  "image_to_text": {
+    "recall@1": 0.213498,
+    "recall@5": 0.482565,
+    "recall@10": 0.634196,
+    "mrr@10": 0.331413
+  },
+  "visual_search_articleType": {
+    "hit@1": 0.838245,
+    "precision@1": 0.838245,
+    "hit@5": 0.950506,
+    "precision@5": 0.79694,
+    "hit@10": 0.968504,
+    "precision@10": 0.771811
+  },
+  "visual_search_subCategory": {
+    "hit@1": 0.954106,
+    "precision@1": 0.954106,
+    "hit@5": 0.985377,
+    "precision@5": 0.938178,
+    "hit@10": 0.989201,
+    "precision@10": 0.926614
+  },
+  "mismatch_detection": {
+    "overall": {
+      "roc_auc": 0.976328,
+      "pr_auc": 0.971958,
+      "best_f1": 0.929441,
+      "best_threshold": 0.053954,
+      "accuracy_at_best_f1": 0.926322,
+      "precision_at_best_f1": 0.891691,
+      "recall_at_best_f1": 0.970529
+    },
+    "vs_hard_negative": {
+      "roc_auc": 0.953904,
+      "pr_auc": 0.972299,
+      "best_f1": 0.930142,
+      "best_threshold": 0.053954,
+      "accuracy_at_best_f1": 0.902819,
+      "precision_at_best_f1": 0.892983,
+      "recall_at_best_f1": 0.970529
+    },
+    "vs_easy_negative": {
+      "roc_auc": 0.998762,
+      "pr_auc": 0.999458,
+      "best_f1": 0.99348,
+      "best_threshold": 0.03321,
+      "accuracy_at_best_f1": 0.9913,
+      "precision_at_best_f1": 0.992811,
+      "recall_at_best_f1": 0.994151
+    },
+    "mean_cosine_by_type": {
+      "positive": 0.104695,
+      "hard_negative": 0.016671,
+      "easy_negative": -0.045287
+    }
+  }
+}

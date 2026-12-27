@@ -1,0 +1,18 @@
+{
+  "id": "batuhantonk41/shopsight-gpu-and-data-check",
+  "title": "ShopSight GPU and Data Check",
+  "code_file": "check_env_and_data.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "machine_shape": "",
+  "dataset_sources": [
+    "paramaggarwal/fashion-product-images-small"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

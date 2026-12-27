@@ -1,7 +1,10 @@
 # ShopSight — Multimodal E-Ticaret Arama ve Uyumsuzluk Tespit Motoru
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Hugging%20Face%20Spaces-1d7347)](https://huggingface.co/spaces/MaesTo41/shopsight)
 ![CI](https://github.com/BatuhanTNK/shopsight-multimodal-search/actions/workflows/ci.yml/badge.svg)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+
+**Canlı Demo:** [huggingface.co/spaces/MaesTo41/shopsight](https://huggingface.co/spaces/MaesTo41/shopsight) · Doğrudan uygulama: [maesto41-shopsight.static.hf.space](https://maesto41-shopsight.static.hf.space/)
 
 **ShopSight**, `paramaggarwal/fashion-product-images-small` (**44.419 gerçek e-ticaret ürünü**) üzerinde geliştirilen; **SigLIP (`google/siglip-base-patch16-224`)**, **Contrastive Fine-Tuning**, **FAISS** ve **21st.dev tasarım dilinde React + FastAPI web demosu** içeren uçtan uca portföy projesidir. Tüm model eğitimi ve değerlendirme Kaggle bulut **Tesla T4** GPU üzerinde gerçekleştirilmiştir.
 
@@ -63,10 +66,12 @@ docker compose up --build
 ```
 Ardından tarayıcıda `http://127.0.0.1:7860` adresini aç.
 
-### Hugging Face Spaces (Ücretsiz Canlı Demo URL)
-1. [huggingface.co/new-space](https://huggingface.co/new-space) adresinden **SDK: Docker** seçerek yeni bir Space oluştur (ör. `shopsight`).
-2. Bu repo içeriğini Space reposuna gönder ve Space kökündeki `README.md` dosyasını [deploy/hf_space_README.md](deploy/hf_space_README.md) içeriğiyle değiştir.
-3. Hugging Face otomatik olarak `Dockerfile`'ı derleyip `7860` portunda canlıya alır.
+### Hugging Face Spaces (Ücretsiz Canlı Statik Demo)
+Canlı demo, sıfır maliyet ve anlık açılış için `VITE_STATIC_DEMO=true` ile derlenip **Hugging Face Static Space** üzerinde yayındadır:
+- Space sayfası: [https://huggingface.co/spaces/MaesTo41/shopsight](https://huggingface.co/spaces/MaesTo41/shopsight)
+- Doğrudan uygulama: [https://maesto41-shopsight.static.hf.space/](https://maesto41-shopsight.static.hf.space/)
+
+*(İstemci tarafı `staticDemoEngine.ts` aynı 24 ürünlük stüdyo kataloğunu, Türkçe/İngilizce arama motorunu, uyumsuzluk denetimini ve gerçek Kaggle GPU JSON raporlarını tarayıcıda çalıştırır. Tam FastAPI + FAISS Docker sunucusu da yukarıdaki `docker compose up --build` komutuyla ve GitHub Actions CI ile doğrulanmıştır.)*
 
 ## Yerel Testler
 ```powershell

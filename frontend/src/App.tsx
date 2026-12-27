@@ -14,6 +14,13 @@ import { MismatchGauge } from "./components/ui/MismatchGauge";
 import { BenchmarkBento } from "./components/ui/BenchmarkBento";
 import { ProductCard } from "./components/ProductCard";
 import { cn } from "./lib/utils";
+import {
+  getStaticCatalog,
+  getStaticHealth,
+  getStaticMetrics,
+  runStaticMismatch,
+  runStaticSearch,
+} from "./lib/staticDemoEngine";
 import type {
   HealthPayload,
   MetricsPayload,
@@ -22,6 +29,8 @@ import type {
   SearchMode,
   SearchResponse,
 } from "./types";
+
+const IS_STATIC_DEMO = import.meta.env.VITE_STATIC_DEMO === "true";
 
 type TabId = "search" | "mismatch" | "benchmark";
 
@@ -74,6 +83,14 @@ export default function App() {
 
   useEffect(() => {
     async function bootstrap() {
+      if (IS_STATIC_DEMO) {
+        setHealth(getStaticHealth());
+        const catData = getStaticCatalog();
+        setCatalog(catData.items);
+        setFiltersMeta(catData.filters);
+        setMetrics(getStaticMetrics());
+        return;
+      }
       try {
         const [hRes, cRes, mRes] = await Promise.all([
           fetch("/api/health"),
@@ -116,6 +133,28 @@ export default function App() {
     const effectiveMode: SearchMode =
       m === "visual" && !att ? "text" : m === "text" && !q.trim() && att ? "visual" : m;
 
+    if (IS_STATIC_DEMO) {
+      try {
+        const data = await runStaticSearch({
+          query_text: q,
+          sample_product_id: att?.sampleProductId ?? null,
+          image_base64: att?.imageBase64 ?? null,
+          mode: effectiveMode,
+          alpha,
+          top_k: 8,
+          gender: g || null,
+          masterCategory: cat || null,
+          baseColour: col || null,
+        });
+        setSearchResult(data);
+      } catch (err) {
+        setSearchError(err instanceof Error ? err.message : "Beklenmeyen hata");
+      } finally {
+        setSearchLoading(false);
+      }
+      return;
+    }
+
     try {
       const res = await fetch("/api/search", {
         method: "POST",
@@ -151,6 +190,18 @@ export default function App() {
     colour?: string;
   }) {
     setMismatchLoading(true);
+    if (IS_STATIC_DEMO) {
+      setMismatchResult(
+        runStaticMismatch({
+          sample_product_id: overrides?.productId ?? selectedProductId,
+          seller_title: overrides?.title ?? sellerTitle,
+          seller_category: overrides?.category ?? sellerCategory,
+          seller_colour: overrides?.colour ?? sellerColour,
+        })
+      );
+      setMismatchLoading(false);
+      return;
+    }
     try {
       const res = await fetch("/api/mismatch", {
         method: "POST",

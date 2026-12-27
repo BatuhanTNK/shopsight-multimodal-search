@@ -3,8 +3,8 @@ title: ShopSight
 emoji: 🔍
 colorFrom: green
 colorTo: gray
-sdk: docker
-app_port: 7860
+sdk: static
+app_file: index.html
 pinned: false
 license: mit
 ---
@@ -16,4 +16,4 @@ license: mit
 - **Text → Image `Recall@1`:** `%22.59` → **`%37.68`** (`+15.09 puan`)
 - **Text → Image `Recall@10`:** `%63.91` → **`%87.02`** (`+23.11 puan`)
 - **Mismatch `ROC-AUC`:** `0.9763` → **`0.9944`** (`F1: 0.9764`)
-- **Kaynak Kod & Raporlar:** https://github.com/BatuhanTNK/shopsight-multimodal-search
+- **Kaynak Kod, Docker & FastAPI/FAISS Backend:** https://github.com/BatuhanTNK/shopsight-multimodal-search

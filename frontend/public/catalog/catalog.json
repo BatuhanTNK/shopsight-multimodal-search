@@ -13,1724 +13,7 @@
     "rgb": [
       191,
       192,
-      178
-    ]
-  },
-  {
-    "id": "17190",
-    "title": "U.S. Polo Assn. Men Checks Navy Blue Shirt",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Shirts",
-    "baseColour": "Navy Blue",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/17190.jpg",
-    "rgb": [
-      138,
-      138,
-      138
-    ]
-  },
-  {
-    "id": "19854",
-    "title": "U.S. Polo Assn. Men Striped Blue Shirt",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Shirts",
-    "baseColour": "Blue",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/19854.jpg",
-    "rgb": [
-      150,
-      151,
-      154
-    ]
-  },
-  {
-    "id": "33063",
-    "title": "U.S. Polo Assn. Denim Co. Men Checked Khaki Shirts",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Shirts",
-    "baseColour": "Khaki",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/33063.jpg",
-    "rgb": [
-      153,
-      146,
-      144
-    ]
-  },
-  {
-    "id": "17160",
-    "title": "U.S. Polo Assn. Men Checks Red Shirt",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Shirts",
-    "baseColour": "Red",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/17160.jpg",
-    "rgb": [
-      184,
-      171,
-      160
-    ]
-  },
-  {
-    "id": "29294",
-    "title": "Wrangler Men Benefica Gingham Red Shirt",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Shirts",
-    "baseColour": "Red",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/29294.jpg",
-    "rgb": [
-      210,
-      178,
-      183
-    ]
-  },
-  {
-    "id": "17191",
-    "title": "U.S. Polo Assn. Men Checks  Blue Shirt",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Shirts",
-    "baseColour": "Blue",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/17191.jpg",
-    "rgb": [
-      181,
-      176,
-      175
-    ]
-  },
-  {
-    "id": "59303",
-    "title": "U.S. Polo Assn. Denim Co. Men Blue Shirt",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Shirts",
-    "baseColour": "Blue",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/59303.jpg",
-    "rgb": [
-      123,
-      117,
-      115
-    ]
-  },
-  {
-    "id": "17169",
-    "title": "U.S. Polo Assn. Men Checks Maroon Shirt",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Shirts",
-    "baseColour": "Maroon",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/17169.jpg",
-    "rgb": [
-      156,
-      118,
-      113
-    ]
-  },
-  {
-    "id": "20173",
-    "title": "Wrangler Men Dark Purple Shirt",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Shirts",
-    "baseColour": "Purple",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/20173.jpg",
-    "rgb": [
-      139,
-      130,
-      143
-    ]
-  },
-  {
-    "id": "19852",
-    "title": "U.S. Polo Assn. Men Solid Pink Shirt",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Shirts",
-    "baseColour": "Pink",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/19852.jpg",
-    "rgb": [
-      186,
-      132,
-      143
-    ]
-  },
-  {
-    "id": "29288",
-    "title": "Wrangler Men Griffith Black Shirt",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Shirts",
-    "baseColour": "Black",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/29288.jpg",
-    "rgb": [
-      100,
-      101,
-      101
-    ]
-  },
-  {
-    "id": "20166",
-    "title": "Wrangler Men Biker Brown Shirt",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Shirts",
-    "baseColour": "Brown",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/20166.jpg",
-    "rgb": [
-      125,
-      115,
-      103
-    ]
-  },
-  {
-    "id": "18918",
-    "title": "Levis Men Denim Grey Shirt",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Shirts",
-    "baseColour": "Grey",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/18918.jpg",
-    "rgb": [
-      171,
-      164,
-      163
-    ]
-  },
-  {
-    "id": "19835",
-    "title": "U.S. Polo Assn. Men Check Brown Shirt",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Shirts",
-    "baseColour": "Brown",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/19835.jpg",
-    "rgb": [
-      171,
-      158,
-      145
-    ]
-  },
-  {
-    "id": "41385",
-    "title": "Wrangler Women Green Candy Shirt",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Shirts",
-    "baseColour": "Green",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/41385.jpg",
-    "rgb": [
-      152,
-      181,
-      168
-    ]
-  },
-  {
-    "id": "20170",
-    "title": "Wrangler Men Thin Khaki Shirt",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Shirts",
-    "baseColour": "Khaki",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/20170.jpg",
-    "rgb": [
-      150,
-      138,
-      129
-    ]
-  },
-  {
-    "id": "5020",
-    "title": "Levis Kids Boy's Caspian Black Kidswear",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Shirts",
-    "baseColour": "Black",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/5020.jpg",
-    "rgb": [
-      76,
-      74,
-      75
-    ]
-  },
-  {
-    "id": "19850",
-    "title": "U.S. Polo Assn. Men Purple Shirt",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Shirts",
-    "baseColour": "Purple",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/19850.jpg",
-    "rgb": [
-      135,
-      117,
-      123
-    ]
-  },
-  {
-    "id": "9347",
-    "title": "Puma Men Motorsport White Shirts",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Shirts",
-    "baseColour": "White",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/9347.jpg",
-    "rgb": [
-      193,
-      176,
-      163
-    ]
-  },
-  {
-    "id": "28618",
-    "title": "Nike Men Reversible Black T-shirt",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Tshirts",
-    "baseColour": "Black",
-    "usage": "Sports",
-    "season": "Summer",
-    "image_url": "./catalog/images/28618.jpg",
-    "rgb": [
-      59,
-      67,
-      69
-    ]
-  },
-  {
-    "id": "14288",
-    "title": "Classic Polo Men Stripes Maroon Tshirts",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Tshirts",
-    "baseColour": "Maroon",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/14288.jpg",
-    "rgb": [
-      136,
-      101,
-      105
-    ]
-  },
-  {
-    "id": "19399",
-    "title": "ADIDAS Men Solid Black Jersey",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Tshirts",
-    "baseColour": "Black",
-    "usage": "Sports",
-    "season": "Fall",
-    "image_url": "./catalog/images/19399.jpg",
-    "rgb": [
-      115,
-      112,
-      108
-    ]
-  },
-  {
-    "id": "26246",
-    "title": "Proline Men Green Polo Tshirt",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Tshirts",
-    "baseColour": "Green",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/26246.jpg",
-    "rgb": [
-      102,
-      166,
-      125
-    ]
-  },
-  {
-    "id": "15342",
-    "title": "Nike Women Printed Pink Tshirts",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Tshirts",
-    "baseColour": "Pink",
-    "usage": "Sports",
-    "season": "Fall",
-    "image_url": "./catalog/images/15342.jpg",
-    "rgb": [
-      180,
-      86,
-      118
-    ]
-  },
-  {
-    "id": "20336",
-    "title": "Nike Black Legend      Training  Tshirts",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Tshirts",
-    "baseColour": "Black",
-    "usage": "Sports",
-    "season": "Fall",
-    "image_url": "./catalog/images/20336.jpg",
-    "rgb": [
-      49,
-      49,
-      50
-    ]
-  },
-  {
-    "id": "29300",
-    "title": "Wrangler Men Grey Polo T-shirt",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Tshirts",
-    "baseColour": "Grey",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/29300.jpg",
-    "rgb": [
-      169,
-      164,
-      162
-    ]
-  },
-  {
-    "id": "26303",
-    "title": "Proline Men Blue Striped Polo T-shirt",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Tshirts",
-    "baseColour": "Blue",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/26303.jpg",
-    "rgb": [
-      132,
-      138,
-      146
-    ]
-  },
-  {
-    "id": "13100",
-    "title": "ADIDAS Men Cr_Ess 3s Sltee White T-Shirts",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Tshirts",
-    "baseColour": "White",
-    "usage": "Sports",
-    "season": "Fall",
-    "image_url": "./catalog/images/13100.jpg",
-    "rgb": [
-      180,
-      155,
-      139
-    ]
-  },
-  {
-    "id": "28573",
-    "title": "Nike Women Air Scoop Pink T-shirt",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Tshirts",
-    "baseColour": "Pink",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/28573.jpg",
-    "rgb": [
-      223,
-      63,
-      137
-    ]
-  },
-  {
-    "id": "22326",
-    "title": "John Players Men Blue Striped Polo T-Shirt",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Tshirts",
-    "baseColour": "Blue",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/22326.jpg",
-    "rgb": [
-      131,
-      119,
-      129
-    ]
-  },
-  {
-    "id": "58576",
-    "title": "Puma Women Yellow T-shirt",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Tshirts",
-    "baseColour": "Yellow",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/58576.jpg",
-    "rgb": [
-      160,
-      145,
-      91
-    ]
-  },
-  {
-    "id": "26480",
-    "title": "Puma Men Ferrari Red Polo T-shirt",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Tshirts",
-    "baseColour": "Red",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/26480.jpg",
-    "rgb": [
-      175,
-      87,
-      81
-    ]
-  },
-  {
-    "id": "2143",
-    "title": "Basics Men Blue Striped Polo T-shirt",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Tshirts",
-    "baseColour": "Navy Blue",
-    "usage": "Casual",
-    "season": "Spring",
-    "image_url": "./catalog/images/2143.jpg",
-    "rgb": [
-      115,
-      103,
-      117
-    ]
-  },
-  {
-    "id": "18617",
-    "title": "Puma Men Team Essential White Tshirts",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Tshirts",
-    "baseColour": "White",
-    "usage": "Sports",
-    "season": "Fall",
-    "image_url": "./catalog/images/18617.jpg",
-    "rgb": [
-      180,
-      161,
-      145
-    ]
-  },
-  {
-    "id": "31274",
-    "title": "Puma Men Calogne Graphic Navy Blue T-shirt",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Tshirts",
-    "baseColour": "Navy Blue",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/31274.jpg",
-    "rgb": [
-      114,
-      105,
-      109
-    ]
-  },
-  {
-    "id": "28543",
-    "title": "Nike Men Bold Stripe Grey T-shirt",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Tshirts",
-    "baseColour": "Grey",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/28543.jpg",
-    "rgb": [
-      127,
-      142,
-      179
-    ]
-  },
-  {
-    "id": "26498",
-    "title": "Puma Men Drips Grey T-shirt",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Tshirts",
-    "baseColour": "Grey",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/26498.jpg",
-    "rgb": [
-      150,
-      145,
-      134
-    ]
-  },
-  {
-    "id": "33948",
-    "title": "ADIDAS Men Blue Polo T-shirt",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Tshirts",
-    "baseColour": "Blue",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/33948.jpg",
-    "rgb": [
-      136,
-      139,
-      151
-    ]
-  },
-  {
-    "id": "4871",
-    "title": "Levis Kids Boy's Dawson Red Kidswear",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Tshirts",
-    "baseColour": "Red",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/4871.jpg",
-    "rgb": [
-      214,
-      77,
-      97
-    ]
-  },
-  {
-    "id": "17626",
-    "title": "ADIDAS Men Solid White Jacket",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Jackets",
-    "baseColour": "White",
-    "usage": "Sports",
-    "season": "Fall",
-    "image_url": "./catalog/images/17626.jpg",
-    "rgb": [
-      188,
-      188,
-      186
-    ]
-  },
-  {
-    "id": "15620",
-    "title": "Nike Men AS Thermal Grey Jackets",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Jackets",
-    "baseColour": "Grey",
-    "usage": "Sports",
-    "season": "Fall",
-    "image_url": "./catalog/images/15620.jpg",
-    "rgb": [
-      86,
-      94,
-      95
-    ]
-  },
-  {
-    "id": "17151",
-    "title": "U.S. Polo Assn. Men Solid Navy Blue Jacket",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Jackets",
-    "baseColour": "Navy Blue",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/17151.jpg",
-    "rgb": [
-      105,
-      98,
-      88
-    ]
-  },
-  {
-    "id": "9532",
-    "title": "Nike Men Summerized Wind Runner Orange Jackets",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Jackets",
-    "baseColour": "Orange",
-    "usage": "Sports",
-    "season": "Fall",
-    "image_url": "./catalog/images/9532.jpg",
-    "rgb": [
-      242,
-      134,
-      74
-    ]
-  },
-  {
-    "id": "1530",
-    "title": "Puma Men Ferrari Track Jacket",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Jackets",
-    "baseColour": "Red",
-    "usage": "Sports",
-    "season": "Fall",
-    "image_url": "./catalog/images/1530.jpg",
-    "rgb": [
-      205,
-      134,
-      127
-    ]
-  },
-  {
-    "id": "4462",
-    "title": "Nike Men Track Black Jacket",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Jackets",
-    "baseColour": "Black",
-    "usage": "Sports",
-    "season": "Summer",
-    "image_url": "./catalog/images/4462.jpg",
-    "rgb": [
-      67,
-      67,
-      67
-    ]
-  },
-  {
-    "id": "1528",
-    "title": "Puma Men Ferrari Black Fleece Jacket",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Jackets",
-    "baseColour": "Black",
-    "usage": "Sports",
-    "season": "Fall",
-    "image_url": "./catalog/images/1528.jpg",
-    "rgb": [
-      65,
-      65,
-      66
-    ]
-  },
-  {
-    "id": "19243",
-    "title": "Puma Men Padded Vest Red Jacket",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Jackets",
-    "baseColour": "Red",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/19243.jpg",
-    "rgb": [
-      155,
-      111,
-      98
-    ]
-  },
-  {
-    "id": "1610",
-    "title": "Reebok Navy Jacket",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Jackets",
-    "baseColour": "Navy Blue",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/1610.jpg",
-    "rgb": [
-      86,
-      78,
-      79
-    ]
-  },
-  {
-    "id": "25032",
-    "title": "Nike Men Black Puffer Jacket",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Jackets",
-    "baseColour": "Black",
-    "usage": "Sports",
-    "season": "Fall",
-    "image_url": "./catalog/images/25032.jpg",
-    "rgb": [
-      83,
-      91,
-      92
-    ]
-  },
-  {
-    "id": "31443",
-    "title": "Nike Women Football Red Jacket",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Jackets",
-    "baseColour": "Red",
-    "usage": "Sports",
-    "season": "Summer",
-    "image_url": "./catalog/images/31443.jpg",
-    "rgb": [
-      219,
-      70,
-      97
-    ]
-  },
-  {
-    "id": "17629",
-    "title": "ADIDAS Men Solid Blue Jacket",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Jackets",
-    "baseColour": "Blue",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/17629.jpg",
-    "rgb": [
-      136,
-      149,
-      165
-    ]
-  },
-  {
-    "id": "12533",
-    "title": "Puma Women Solid Purple Jackets",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Jackets",
-    "baseColour": "Purple",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/12533.jpg",
-    "rgb": [
-      135,
-      128,
-      176
-    ]
-  },
-  {
-    "id": "1662",
-    "title": "Nike Men Blue Windrunner Jacket",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Jackets",
-    "baseColour": "Navy Blue",
-    "usage": "Sports",
-    "season": "Fall",
-    "image_url": "./catalog/images/1662.jpg",
-    "rgb": [
-      85,
-      102,
-      129
-    ]
-  },
-  {
-    "id": "19012",
-    "title": "ADIDAS Originals Women Supergirl TT Pink Jacket",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Jackets",
-    "baseColour": "Pink",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/19012.jpg",
-    "rgb": [
-      201,
-      129,
-      159
-    ]
-  },
-  {
-    "id": "30611",
-    "title": "Nike Men Grey Jacket",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Jackets",
-    "baseColour": "Grey",
-    "usage": "Sports",
-    "season": "Summer",
-    "image_url": "./catalog/images/30611.jpg",
-    "rgb": [
-      97,
-      97,
-      102
-    ]
-  },
-  {
-    "id": "18201",
-    "title": "Nike Men Casual Olive Jacket",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Jackets",
-    "baseColour": "Olive",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/18201.jpg",
-    "rgb": [
-      95,
-      135,
-      135
-    ]
-  },
-  {
-    "id": "15039",
-    "title": "ADIDAS Women Stripes Pink Jackets",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Jackets",
-    "baseColour": "Pink",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/15039.jpg",
-    "rgb": [
-      129,
-      103,
-      150
-    ]
-  },
-  {
-    "id": "15008",
-    "title": "ADIDAS Men White Jacket",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Jackets",
-    "baseColour": "White",
-    "usage": "Sports",
-    "season": "Fall",
-    "image_url": "./catalog/images/15008.jpg",
-    "rgb": [
-      177,
-      166,
-      158
-    ]
-  },
-  {
-    "id": "15466",
-    "title": "Puma Men Mens Active Padded Vest Blue Jackets",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Topwear",
-    "articleType": "Jackets",
-    "baseColour": "Blue",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/15466.jpg",
-    "rgb": [
-      119,
-      126,
-      155
-    ]
-  },
-  {
-    "id": "43643",
-    "title": "Vero Moda Women Magenta Dress",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Dress",
-    "articleType": "Dresses",
-    "baseColour": "Magenta",
-    "usage": "Party",
-    "season": "Summer",
-    "image_url": "./catalog/images/43643.jpg",
-    "rgb": [
-      159,
-      85,
-      110
-    ]
-  },
-  {
-    "id": "43632",
-    "title": "Vero Moda Women Black Dress",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Dress",
-    "articleType": "Dresses",
-    "baseColour": "Black",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/43632.jpg",
-    "rgb": [
-      93,
-      75,
-      64
-    ]
-  },
-  {
-    "id": "43634",
-    "title": "Vero Moda Women Beige Dress",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Dress",
-    "articleType": "Dresses",
-    "baseColour": "Beige",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/43634.jpg",
-    "rgb": [
-      207,
-      153,
-      127
-    ]
-  },
-  {
-    "id": "43637",
-    "title": "Vero Moda Women Pink Dress",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Dress",
-    "articleType": "Dresses",
-    "baseColour": "Pink",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/43637.jpg",
-    "rgb": [
-      211,
-      120,
-      115
-    ]
-  },
-  {
-    "id": "43627",
-    "title": "Vero Moda Green Printed Shift Dress",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Dress",
-    "articleType": "Dresses",
-    "baseColour": "Green",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/43627.jpg",
-    "rgb": [
-      126,
-      130,
-      110
-    ]
-  },
-  {
-    "id": "43645",
-    "title": "Vero Moda Women Grey Dress",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Dress",
-    "articleType": "Dresses",
-    "baseColour": "Grey",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/43645.jpg",
-    "rgb": [
-      120,
-      108,
-      104
-    ]
-  },
-  {
-    "id": "43633",
-    "title": "Vero Moda Women Coral Coloured Dress",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Dress",
-    "articleType": "Dresses",
-    "baseColour": "Red",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/43633.jpg",
-    "rgb": [
-      210,
-      111,
-      97
-    ]
-  },
-  {
-    "id": "43625",
-    "title": "Vero Moda Women Black Printed Shift Dress",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Dress",
-    "articleType": "Dresses",
-    "baseColour": "Black",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/43625.jpg",
-    "rgb": [
-      142,
-      122,
-      110
-    ]
-  },
-  {
-    "id": "47651",
-    "title": "Femella Women Grey Lace Dress",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Dress",
-    "articleType": "Dresses",
-    "baseColour": "Grey",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/47651.jpg",
-    "rgb": [
-      117,
-      97,
-      86
-    ]
-  },
-  {
-    "id": "35990",
-    "title": "Flying Machine Women Cotton Pink Dress",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Dress",
-    "articleType": "Dresses",
-    "baseColour": "Pink",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/35990.jpg",
-    "rgb": [
-      202,
-      81,
-      108
-    ]
-  },
-  {
-    "id": "48482",
-    "title": "French Connection Women Red Dress",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Dress",
-    "articleType": "Dresses",
-    "baseColour": "Red",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/48482.jpg",
-    "rgb": [
-      142,
-      70,
-      64
-    ]
-  },
-  {
-    "id": "37912",
-    "title": "Mineral Women Floral Orange Dress",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Dress",
-    "articleType": "Dresses",
-    "baseColour": "Orange",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/37912.jpg",
-    "rgb": [
-      191,
-      134,
-      119
-    ]
-  },
-  {
-    "id": "31167",
-    "title": "Gini and Jony Girls Blue Dress",
-    "gender": "Girls",
-    "masterCategory": "Apparel",
-    "subCategory": "Dress",
-    "articleType": "Dresses",
-    "baseColour": "Blue",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/31167.jpg",
-    "rgb": [
-      131,
-      193,
-      206
-    ]
-  },
-  {
-    "id": "59994",
-    "title": "Avirate Black Formal Dress",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Dress",
-    "articleType": "Dresses",
-    "baseColour": "Black",
-    "usage": "Formal",
-    "season": "Fall",
-    "image_url": "./catalog/images/59994.jpg",
-    "rgb": [
-      121,
-      107,
-      99
-    ]
-  },
-  {
-    "id": "50723",
-    "title": "Doodle Girls Blue Printed Dress",
-    "gender": "Girls",
-    "masterCategory": "Apparel",
-    "subCategory": "Dress",
-    "articleType": "Dresses",
-    "baseColour": "Blue",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/50723.jpg",
-    "rgb": [
-      180,
-      175,
-      171
-    ]
-  },
-  {
-    "id": "54973",
-    "title": "Femella Women Off White Dress",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Dress",
-    "articleType": "Dresses",
-    "baseColour": "Off White",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/54973.jpg",
-    "rgb": [
-      203,
-      182,
-      170
-    ]
-  },
-  {
-    "id": "58501",
-    "title": "Tonga Brown Animal Print Dress",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Dress",
-    "articleType": "Dresses",
-    "baseColour": "Beige",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/58501.jpg",
-    "rgb": [
-      160,
-      131,
-      113
-    ]
-  },
-  {
-    "id": "2697",
-    "title": "Disney Kids Girl's Blue Pooh Kidswear",
-    "gender": "Girls",
-    "masterCategory": "Apparel",
-    "subCategory": "Dress",
-    "articleType": "Dresses",
-    "baseColour": "Blue",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/2697.jpg",
-    "rgb": [
-      114,
-      230,
-      235
-    ]
-  },
-  {
-    "id": "33504",
-    "title": "Doodle Kids Girl Printed Pink Dress",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Dress",
-    "articleType": "Dresses",
-    "baseColour": "Pink",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/33504.jpg",
-    "rgb": [
-      187,
-      89,
-      122
-    ]
-  },
-  {
-    "id": "18174",
-    "title": "Doodle Kids Girls Party Frock Lavender Dress",
-    "gender": "Girls",
-    "masterCategory": "Apparel",
-    "subCategory": "Dress",
-    "articleType": "Dresses",
-    "baseColour": "Lavender",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/18174.jpg",
-    "rgb": [
-      205,
-      186,
-      218
-    ]
-  },
-  {
-    "id": "41358",
-    "title": "Wrangler Men Blue Skanders Jeans",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Bottomwear",
-    "articleType": "Jeans",
-    "baseColour": "Blue",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/41358.jpg",
-    "rgb": [
-      99,
-      103,
-      109
-    ]
-  },
-  {
-    "id": "11298",
-    "title": "Wrangler Men Blue Floyd Jeans",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Bottomwear",
-    "articleType": "Jeans",
-    "baseColour": "Blue",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/11298.jpg",
-    "rgb": [
-      137,
-      147,
-      161
-    ]
-  },
-  {
-    "id": "41361",
-    "title": "Wrangler Men Navy Blue Floyd Jeans",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Bottomwear",
-    "articleType": "Jeans",
-    "baseColour": "Navy Blue",
-    "usage": "Casual",
-    "season": "Spring",
-    "image_url": "./catalog/images/41361.jpg",
-    "rgb": [
-      90,
-      89,
-      92
-    ]
-  },
-  {
-    "id": "58562",
-    "title": "Puma Women Navy Blue Jeans",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Bottomwear",
-    "articleType": "Jeans",
-    "baseColour": "Navy Blue",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/58562.jpg",
-    "rgb": [
-      103,
-      96,
-      96
-    ]
-  },
-  {
-    "id": "11286",
-    "title": "Wrangler Men Black Millard Jeans",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Bottomwear",
-    "articleType": "Jeans",
-    "baseColour": "Black",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/11286.jpg",
-    "rgb": [
-      97,
-      95,
-      89
-    ]
-  },
-  {
-    "id": "11292",
-    "title": "Wrangler Men Blue Millard Jeans",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Bottomwear",
-    "articleType": "Jeans",
-    "baseColour": "Blue",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/11292.jpg",
-    "rgb": [
-      143,
-      138,
-      115
-    ]
-  },
-  {
-    "id": "41352",
-    "title": "Wrangler Women Classics Jeans",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Bottomwear",
-    "articleType": "Jeans",
-    "baseColour": "Black",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/41352.jpg",
-    "rgb": [
-      117,
-      107,
-      100
-    ]
-  },
-  {
-    "id": "51585",
-    "title": "Wrangler Women Navy Blue Giselle Jeans",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Bottomwear",
-    "articleType": "Jeans",
-    "baseColour": "Navy Blue",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/51585.jpg",
-    "rgb": [
-      112,
-      105,
-      102
-    ]
-  },
-  {
-    "id": "11280",
-    "title": "Wrangler Men Black Texas Jeans",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Bottomwear",
-    "articleType": "Jeans",
-    "baseColour": "Black",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/11280.jpg",
-    "rgb": [
-      98,
-      107,
-      99
-    ]
-  },
-  {
-    "id": "27940",
-    "title": "Jealous 21 Women Turquoise Blue Magic Colour Jeans",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Bottomwear",
-    "articleType": "Jeans",
-    "baseColour": "Turquoise Blue",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/27940.jpg",
-    "rgb": [
-      148,
-      178,
-      183
-    ]
-  },
-  {
-    "id": "11320",
-    "title": "United Colors of Benetton Men Washed Grey Jeans",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Bottomwear",
-    "articleType": "Jeans",
-    "baseColour": "Grey",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/11320.jpg",
-    "rgb": [
-      139,
-      135,
-      121
-    ]
-  },
-  {
-    "id": "9176",
-    "title": "Locomotive Men Barney Grey Jeans",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Bottomwear",
-    "articleType": "Jeans",
-    "baseColour": "Grey",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/9176.jpg",
-    "rgb": [
-      118,
-      118,
-      118
-    ]
-  },
-  {
-    "id": "31668",
-    "title": "Spykar Men Grey Jeans",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Bottomwear",
-    "articleType": "Jeans",
-    "baseColour": "Grey",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/31668.jpg",
-    "rgb": [
-      117,
-      106,
-      102
-    ]
-  },
-  {
-    "id": "27015",
-    "title": "Jealous 21 Women White Jeans",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Bottomwear",
-    "articleType": "Jeans",
-    "baseColour": "White",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/27015.jpg",
-    "rgb": [
-      187,
-      183,
-      182
-    ]
-  },
-  {
-    "id": "27939",
-    "title": "Jealous 21 Women Purple Magic Colour Jeans",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Bottomwear",
-    "articleType": "Jeans",
-    "baseColour": "Purple",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/27939.jpg",
-    "rgb": [
-      202,
-      174,
-      192
-    ]
-  },
-  {
-    "id": "32561",
-    "title": "ONLY Women Peach Jeans",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Bottomwear",
-    "articleType": "Jeans",
-    "baseColour": "Peach",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/32561.jpg",
-    "rgb": [
-      193,
-      146,
-      146
-    ]
-  },
-  {
-    "id": "27025",
-    "title": "Jealous 21 Women Pink Jeans",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Bottomwear",
-    "articleType": "Jeans",
-    "baseColour": "Pink",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/27025.jpg",
-    "rgb": [
-      200,
-      187,
-      191
-    ]
-  },
-  {
-    "id": "39380",
-    "title": "Peter England Men Blue Party Jeans",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Bottomwear",
-    "articleType": "Jeans",
-    "baseColour": "White",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/39380.jpg",
-    "rgb": [
-      88,
-      88,
-      94
-    ]
-  },
-  {
-    "id": "46908",
-    "title": "Peter England Men White Jeans",
-    "gender": "Men",
-    "masterCategory": "Apparel",
-    "subCategory": "Bottomwear",
-    "articleType": "Jeans",
-    "baseColour": "White",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/46908.jpg",
-    "rgb": [
-      192,
-      172,
-      163
-    ]
-  },
-  {
-    "id": "7192",
-    "title": "Jealous 21 Women Brown Jeggings",
-    "gender": "Women",
-    "masterCategory": "Apparel",
-    "subCategory": "Bottomwear",
-    "articleType": "Jeans",
-    "baseColour": "Brown",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/7192.jpg",
-    "rgb": [
-      124,
-      114,
-      114
-    ]
-  },
-  {
-    "id": "8081",
-    "title": "ADIDAS Men Predito Trx HG Blue Sports Shoes",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Sports Shoes",
-    "baseColour": "Blue",
-    "usage": "Sports",
-    "season": "Fall",
-    "image_url": "./catalog/images/8081.jpg",
-    "rgb": [
-      112,
-      152,
-      144
-    ]
-  },
-  {
-    "id": "3167",
-    "title": "Nike Women Main Draw White Blue Shoe",
-    "gender": "Women",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Sports Shoes",
-    "baseColour": "White",
-    "usage": "Sports",
-    "season": "Summer",
-    "image_url": "./catalog/images/3167.jpg",
-    "rgb": [
-      205,
-      217,
-      233
+      177
     ]
   },
   {
@@ -1745,9 +28,196 @@
     "season": "Fall",
     "image_url": "./catalog/images/7841.jpg",
     "rgb": [
-      111,
-      137,
+      110,
+      136,
       169
+    ]
+  },
+  {
+    "id": "43643",
+    "title": "Vero Moda Women Magenta Dress",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Dress",
+    "articleType": "Dresses",
+    "baseColour": "Magenta",
+    "usage": "Party",
+    "season": "Summer",
+    "image_url": "./catalog/images/43643.jpg",
+    "rgb": [
+      158,
+      83,
+      108
+    ]
+  },
+  {
+    "id": "21686",
+    "title": "Fossil Men Grey Dial Chronograph Watch CH2781",
+    "gender": "Men",
+    "masterCategory": "Accessories",
+    "subCategory": "Watches",
+    "articleType": "Watches",
+    "baseColour": "Grey",
+    "usage": "Casual",
+    "season": "Winter",
+    "image_url": "./catalog/images/21686.jpg",
+    "rgb": [
+      103,
+      106,
+      100
+    ]
+  },
+  {
+    "id": "17626",
+    "title": "ADIDAS Men Solid White Jacket",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Jackets",
+    "baseColour": "White",
+    "usage": "Sports",
+    "season": "Fall",
+    "image_url": "./catalog/images/17626.jpg",
+    "rgb": [
+      189,
+      188,
+      187
+    ]
+  },
+  {
+    "id": "5856",
+    "title": "ADIDAS Men Organizer Brown Sling Bag",
+    "gender": "Men",
+    "masterCategory": "Accessories",
+    "subCategory": "Bags",
+    "articleType": "Handbags",
+    "baseColour": "Brown",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/5856.jpg",
+    "rgb": [
+      127,
+      112,
+      105
+    ]
+  },
+  {
+    "id": "41361",
+    "title": "Wrangler Men Navy Blue Floyd Jeans",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Bottomwear",
+    "articleType": "Jeans",
+    "baseColour": "Navy Blue",
+    "usage": "Casual",
+    "season": "Spring",
+    "image_url": "./catalog/images/41361.jpg",
+    "rgb": [
+      89,
+      88,
+      92
+    ]
+  },
+  {
+    "id": "8614",
+    "title": "Fastrack Unisex Brown Gradient Sunglasses",
+    "gender": "Unisex",
+    "masterCategory": "Accessories",
+    "subCategory": "Eyewear",
+    "articleType": "Sunglasses",
+    "baseColour": "Brown",
+    "usage": "Casual",
+    "season": "Winter",
+    "image_url": "./catalog/images/8614.jpg",
+    "rgb": [
+      203,
+      181,
+      126
+    ]
+  },
+  {
+    "id": "24184",
+    "title": "Converse Unisex Contrast Oxford Red Casual Shoes",
+    "gender": "Unisex",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "articleType": "Casual Shoes",
+    "baseColour": "Red",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/24184.jpg",
+    "rgb": [
+      135,
+      111,
+      117
+    ]
+  },
+  {
+    "id": "15272",
+    "title": "Nike Men Ball Carry Navy Blue Backpacks",
+    "gender": "Men",
+    "masterCategory": "Accessories",
+    "subCategory": "Bags",
+    "articleType": "Backpacks",
+    "baseColour": "Navy Blue",
+    "usage": "Sports",
+    "season": "Spring",
+    "image_url": "./catalog/images/15272.jpg",
+    "rgb": [
+      88,
+      92,
+      108
+    ]
+  },
+  {
+    "id": "28618",
+    "title": "Nike Men Reversible Black T-shirt",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Tshirts",
+    "baseColour": "Black",
+    "usage": "Sports",
+    "season": "Summer",
+    "image_url": "./catalog/images/28618.jpg",
+    "rgb": [
+      56,
+      63,
+      65
+    ]
+  },
+  {
+    "id": "8090",
+    "title": "ADIDAS Men Terra Sports Syn Grey Sandals",
+    "gender": "Men",
+    "masterCategory": "Footwear",
+    "subCategory": "Sandal",
+    "articleType": "Sandals",
+    "baseColour": "Grey",
+    "usage": "Casual",
+    "season": "Fall",
+    "image_url": "./catalog/images/8090.jpg",
+    "rgb": [
+      83,
+      82,
+      80
+    ]
+  },
+  {
+    "id": "17190",
+    "title": "U.S. Polo Assn. Men Checks Navy Blue Shirt",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Shirts",
+    "baseColour": "Navy Blue",
+    "usage": "Casual",
+    "season": "Winter",
+    "image_url": "./catalog/images/17190.jpg",
+    "rgb": [
+      136,
+      137,
+      137
     ]
   },
   {
@@ -1762,9 +232,196 @@
     "season": "Summer",
     "image_url": "./catalog/images/5248.jpg",
     "rgb": [
-      204,
-      178,
-      180
+      205,
+      179,
+      181
+    ]
+  },
+  {
+    "id": "43632",
+    "title": "Vero Moda Women Black Dress",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Dress",
+    "articleType": "Dresses",
+    "baseColour": "Black",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/43632.jpg",
+    "rgb": [
+      92,
+      75,
+      64
+    ]
+  },
+  {
+    "id": "37306",
+    "title": "Casio Youth Series Men Analog-Digital Watch AQ-S800WD-1EVDFAD170",
+    "gender": "Men",
+    "masterCategory": "Accessories",
+    "subCategory": "Watches",
+    "articleType": "Watches",
+    "baseColour": "Black",
+    "usage": "Casual",
+    "season": "Winter",
+    "image_url": "./catalog/images/37306.jpg",
+    "rgb": [
+      123,
+      120,
+      119
+    ]
+  },
+  {
+    "id": "15620",
+    "title": "Nike Men AS Thermal Grey Jackets",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Jackets",
+    "baseColour": "Grey",
+    "usage": "Sports",
+    "season": "Fall",
+    "image_url": "./catalog/images/15620.jpg",
+    "rgb": [
+      84,
+      91,
+      93
+    ]
+  },
+  {
+    "id": "48182",
+    "title": "Fossil Women Red Handbag",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Bags",
+    "articleType": "Handbags",
+    "baseColour": "Red",
+    "usage": "Casual",
+    "season": "Winter",
+    "image_url": "./catalog/images/48182.jpg",
+    "rgb": [
+      140,
+      89,
+      86
+    ]
+  },
+  {
+    "id": "58562",
+    "title": "Puma Women Navy Blue Jeans",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Bottomwear",
+    "articleType": "Jeans",
+    "baseColour": "Navy Blue",
+    "usage": "Casual",
+    "season": "Fall",
+    "image_url": "./catalog/images/58562.jpg",
+    "rgb": [
+      100,
+      93,
+      93
+    ]
+  },
+  {
+    "id": "8675",
+    "title": "Fastrack Unisex Black Sunglasses",
+    "gender": "Unisex",
+    "masterCategory": "Accessories",
+    "subCategory": "Eyewear",
+    "articleType": "Sunglasses",
+    "baseColour": "Black",
+    "usage": "Casual",
+    "season": "Winter",
+    "image_url": "./catalog/images/8675.jpg",
+    "rgb": [
+      130,
+      130,
+      128
+    ]
+  },
+  {
+    "id": "35682",
+    "title": "U.S. Polo Assn. Men Brown Shoes",
+    "gender": "Men",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "articleType": "Casual Shoes",
+    "baseColour": "Brown",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/35682.jpg",
+    "rgb": [
+      90,
+      86,
+      83
+    ]
+  },
+  {
+    "id": "15921",
+    "title": "ADIDAS Unisex Ep Bp Adv Casu Black Backpack",
+    "gender": "Unisex",
+    "masterCategory": "Accessories",
+    "subCategory": "Bags",
+    "articleType": "Backpacks",
+    "baseColour": "Black",
+    "usage": "Casual",
+    "season": "Fall",
+    "image_url": "./catalog/images/15921.jpg",
+    "rgb": [
+      90,
+      90,
+      93
+    ]
+  },
+  {
+    "id": "14288",
+    "title": "Classic Polo Men Stripes Maroon Tshirts",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Tshirts",
+    "baseColour": "Maroon",
+    "usage": "Casual",
+    "season": "Fall",
+    "image_url": "./catalog/images/14288.jpg",
+    "rgb": [
+      135,
+      99,
+      103
+    ]
+  },
+  {
+    "id": "17971",
+    "title": "Puma Men Rio Black Sandal",
+    "gender": "Men",
+    "masterCategory": "Footwear",
+    "subCategory": "Sandal",
+    "articleType": "Sandals",
+    "baseColour": "Black",
+    "usage": "Casual",
+    "season": "Fall",
+    "image_url": "./catalog/images/17971.jpg",
+    "rgb": [
+      81,
+      85,
+      73
+    ]
+  },
+  {
+    "id": "19854",
+    "title": "U.S. Polo Assn. Men Striped Blue Shirt",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Shirts",
+    "baseColour": "Blue",
+    "usage": "Casual",
+    "season": "Fall",
+    "image_url": "./catalog/images/19854.jpg",
+    "rgb": [
+      148,
+      149,
+      150
     ]
   },
   {
@@ -1785,666 +442,20 @@
     ]
   },
   {
-    "id": "43360",
-    "title": "Reebok Men White Ultimate Vibe Sports Shoes",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Sports Shoes",
-    "baseColour": "White",
-    "usage": "Sports",
-    "season": "Summer",
-    "image_url": "./catalog/images/43360.jpg",
-    "rgb": [
-      205,
-      205,
-      206
-    ]
-  },
-  {
-    "id": "14329",
-    "title": "Nike Men Lunar Swift +3 Black Sports Shoes",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Sports Shoes",
-    "baseColour": "Black",
-    "usage": "Sports",
-    "season": "Fall",
-    "image_url": "./catalog/images/14329.jpg",
-    "rgb": [
-      102,
-      108,
-      85
-    ]
-  },
-  {
-    "id": "41209",
-    "title": "Nike Women Black Sports Shoes",
+    "id": "43634",
+    "title": "Vero Moda Women Beige Dress",
     "gender": "Women",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Sports Shoes",
-    "baseColour": "Black",
-    "usage": "Sports",
-    "season": "Summer",
-    "image_url": "./catalog/images/41209.jpg",
-    "rgb": [
-      112,
-      112,
-      107
-    ]
-  },
-  {
-    "id": "8075",
-    "title": "ADIDAS Men 3 Series Light Black Sports Shoes",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Sports Shoes",
-    "baseColour": "Black",
-    "usage": "Sports",
-    "season": "Fall",
-    "image_url": "./catalog/images/8075.jpg",
-    "rgb": [
-      90,
-      90,
-      87
-    ]
-  },
-  {
-    "id": "23806",
-    "title": "Puma Men Grey Cat Runner Sports Shoes",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Sports Shoes",
-    "baseColour": "Grey",
-    "usage": "Sports",
-    "season": "Fall",
-    "image_url": "./catalog/images/23806.jpg",
-    "rgb": [
-      160,
-      138,
-      144
-    ]
-  },
-  {
-    "id": "39500",
-    "title": "Nike Men Green Dunk High Sports Shoes",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Sports Shoes",
-    "baseColour": "Green",
-    "usage": "Sports",
-    "season": "Summer",
-    "image_url": "./catalog/images/39500.jpg",
-    "rgb": [
-      75,
-      91,
-      82
-    ]
-  },
-  {
-    "id": "10088",
-    "title": "Reebok Men Racehound Silver Sports Shoes",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Sports Shoes",
-    "baseColour": "Silver",
-    "usage": "Sports",
-    "season": "Fall",
-    "image_url": "./catalog/images/10088.jpg",
-    "rgb": [
-      156,
-      160,
-      156
-    ]
-  },
-  {
-    "id": "4164",
-    "title": "Reebok Men's Zigdhoni Silver Shoe",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Sports Shoes",
-    "baseColour": "Silver",
-    "usage": "Sports",
-    "season": "Summer",
-    "image_url": "./catalog/images/4164.jpg",
-    "rgb": [
-      198,
-      167,
-      149
-    ]
-  },
-  {
-    "id": "13648",
-    "title": "ADIDAS Silver Astar ride 3M Sports Shoe",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Sports Shoes",
-    "baseColour": "Silver",
-    "usage": "Sports",
-    "season": "Fall",
-    "image_url": "./catalog/images/13648.jpg",
-    "rgb": [
-      176,
-      178,
-      187
-    ]
-  },
-  {
-    "id": "32190",
-    "title": "ADIDAS Women Duramo Pink Sports Shoes",
-    "gender": "Women",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Sports Shoes",
-    "baseColour": "Pink",
-    "usage": "Sports",
-    "season": "Summer",
-    "image_url": "./catalog/images/32190.jpg",
-    "rgb": [
-      193,
-      175,
-      187
-    ]
-  },
-  {
-    "id": "8214",
-    "title": "Nike Men's Lunarswift 2 Black Blue Shoe",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Sports Shoes",
-    "baseColour": "Blue",
-    "usage": "Sports",
-    "season": "Fall",
-    "image_url": "./catalog/images/8214.jpg",
-    "rgb": [
-      119,
-      132,
-      158
-    ]
-  },
-  {
-    "id": "4268",
-    "title": "Nike Men's Tiempo Natural Maroon Shoe",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Sports Shoes",
-    "baseColour": "Maroon",
-    "usage": "Sports",
-    "season": "Summer",
-    "image_url": "./catalog/images/4268.jpg",
-    "rgb": [
-      183,
-      102,
-      117
-    ]
-  },
-  {
-    "id": "3223",
-    "title": "Puma Women Axis Pink Dark Shadow Shoe",
-    "gender": "Women",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Sports Shoes",
-    "baseColour": "Multi",
-    "usage": "Sports",
-    "season": "Fall",
-    "image_url": "./catalog/images/3223.jpg",
-    "rgb": [
-      144,
-      133,
-      138
-    ]
-  },
-  {
-    "id": "34835",
-    "title": "ADIDAS Men Blue Chill Sports Shoes",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Sports Shoes",
-    "baseColour": "Blue",
-    "usage": "Sports",
-    "season": "Summer",
-    "image_url": "./catalog/images/34835.jpg",
-    "rgb": [
-      99,
-      119,
-      155
-    ]
-  },
-  {
-    "id": "32182",
-    "title": "ADIDAS Men Agora Brown Sport Shoes",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Sports Shoes",
-    "baseColour": "Brown",
+    "masterCategory": "Apparel",
+    "subCategory": "Dress",
+    "articleType": "Dresses",
+    "baseColour": "Beige",
     "usage": "Casual",
     "season": "Summer",
-    "image_url": "./catalog/images/32182.jpg",
+    "image_url": "./catalog/images/43634.jpg",
     "rgb": [
-      129,
-      121,
-      110
-    ]
-  },
-  {
-    "id": "26617",
-    "title": "Puma Men Redon Move White Casual Shoes",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Casual Shoes",
-    "baseColour": "White",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/26617.jpg",
-    "rgb": [
-      172,
-      168,
-      166
-    ]
-  },
-  {
-    "id": "3236",
-    "title": "Puma Women Red Sneakers",
-    "gender": "Women",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Casual Shoes",
-    "baseColour": "Red",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/3236.jpg",
-    "rgb": [
-      198,
-      98,
-      101
-    ]
-  },
-  {
-    "id": "24184",
-    "title": "Converse Unisex Contrast Oxford Red Casual Shoes",
-    "gender": "Unisex",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Casual Shoes",
-    "baseColour": "Red",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/24184.jpg",
-    "rgb": [
-      134,
-      110,
-      116
-    ]
-  },
-  {
-    "id": "35682",
-    "title": "U.S. Polo Assn. Men Brown Shoes",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Casual Shoes",
-    "baseColour": "Brown",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/35682.jpg",
-    "rgb": [
-      85,
-      81,
-      78
-    ]
-  },
-  {
-    "id": "6670",
-    "title": "Nike Men's Tennis Classic White Shoe",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Casual Shoes",
-    "baseColour": "White",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/6670.jpg",
-    "rgb": [
-      149,
-      158,
-      150
-    ]
-  },
-  {
-    "id": "3253",
-    "title": "Puma Men's Volley Black Shoe",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Casual Shoes",
-    "baseColour": "Black",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/3253.jpg",
-    "rgb": [
-      93,
-      97,
-      103
-    ]
-  },
-  {
-    "id": "20896",
-    "title": "Converse Men As Canvas Hi Green Shoe",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Casual Shoes",
-    "baseColour": "Green",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/20896.jpg",
-    "rgb": [
-      124,
-      143,
-      129
-    ]
-  },
-  {
-    "id": "56720",
-    "title": "Converse Men Grey Shoes",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Casual Shoes",
-    "baseColour": "Grey",
-    "usage": "Casual",
-    "season": "Spring",
-    "image_url": "./catalog/images/56720.jpg",
-    "rgb": [
-      132,
-      127,
+      207,
+      154,
       127
-    ]
-  },
-  {
-    "id": "24185",
-    "title": "Converse Unisex Contrast Oxford Black Casual Shoes",
-    "gender": "Unisex",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Casual Shoes",
-    "baseColour": "Black",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/24185.jpg",
-    "rgb": [
-      142,
-      138,
-      136
-    ]
-  },
-  {
-    "id": "25453",
-    "title": "Nike Men Air Endurance White Casual Shoes",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Casual Shoes",
-    "baseColour": "White",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/25453.jpg",
-    "rgb": [
-      192,
-      190,
-      190
-    ]
-  },
-  {
-    "id": "50423",
-    "title": "U.S. Polo Assn. Men Navy Blue Shoes",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Casual Shoes",
-    "baseColour": "Navy Blue",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/50423.jpg",
-    "rgb": [
-      90,
-      76,
-      76
-    ]
-  },
-  {
-    "id": "14336",
-    "title": "Nike Men Sweet Classic Leather Navy Blue Casual Shoes",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Casual Shoes",
-    "baseColour": "Navy Blue",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/14336.jpg",
-    "rgb": [
-      140,
-      139,
-      138
-    ]
-  },
-  {
-    "id": "9097",
-    "title": "Converse Unisex Ct AsAll Star 08 Hi Green Casual Shoes",
-    "gender": "Unisex",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Casual Shoes",
-    "baseColour": "Green",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/9097.jpg",
-    "rgb": [
-      129,
-      111,
-      93
-    ]
-  },
-  {
-    "id": "43925",
-    "title": "Puma Men Black Graphic Shoes",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Casual Shoes",
-    "baseColour": "Black",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/43925.jpg",
-    "rgb": [
-      159,
-      155,
-      158
-    ]
-  },
-  {
-    "id": "35686",
-    "title": "U.S. Polo Assn. Men Beige Shoes",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Casual Shoes",
-    "baseColour": "Navy Blue",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/35686.jpg",
-    "rgb": [
-      164,
-      150,
-      143
-    ]
-  },
-  {
-    "id": "42134",
-    "title": "Nike Men Khaki Dunk High Casual Shoes",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Casual Shoes",
-    "baseColour": "Khaki",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/42134.jpg",
-    "rgb": [
-      159,
-      153,
-      130
-    ]
-  },
-  {
-    "id": "24702",
-    "title": "Puma Men Mid Spill Green Casual Shoes",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Casual Shoes",
-    "baseColour": "Green",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/24702.jpg",
-    "rgb": [
-      114,
-      160,
-      128
-    ]
-  },
-  {
-    "id": "15254",
-    "title": "ADIDAS Originals Women Decade Low Sleek Red Casual Shoes",
-    "gender": "Women",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Casual Shoes",
-    "baseColour": "Red",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/15254.jpg",
-    "rgb": [
-      184,
-      162,
-      164
-    ]
-  },
-  {
-    "id": "5910",
-    "title": "ADIDAS Women Daily Vulc Silver Shoe",
-    "gender": "Women",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Casual Shoes",
-    "baseColour": "Silver",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/5910.jpg",
-    "rgb": [
-      161,
-      157,
-      164
-    ]
-  },
-  {
-    "id": "26645",
-    "title": "Puma Men Driving Power Light Grey Shoes",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Shoes",
-    "articleType": "Casual Shoes",
-    "baseColour": "Grey",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/26645.jpg",
-    "rgb": [
-      186,
-      161,
-      161
-    ]
-  },
-  {
-    "id": "11136",
-    "title": "Puma Men Top Flow Red-213 Black Watch",
-    "gender": "Men",
-    "masterCategory": "Accessories",
-    "subCategory": "Watches",
-    "articleType": "Watches",
-    "baseColour": "Black",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/11136.jpg",
-    "rgb": [
-      195,
-      63,
-      64
-    ]
-  },
-  {
-    "id": "45254",
-    "title": "Casio EDIFICE ED142 EF-503L-1AVDF",
-    "gender": "Men",
-    "masterCategory": "Accessories",
-    "subCategory": "Watches",
-    "articleType": "Watches",
-    "baseColour": "Black",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/45254.jpg",
-    "rgb": [
-      83,
-      82,
-      84
-    ]
-  },
-  {
-    "id": "21686",
-    "title": "Fossil Men Grey Dial Chronograph Watch CH2781",
-    "gender": "Men",
-    "masterCategory": "Accessories",
-    "subCategory": "Watches",
-    "articleType": "Watches",
-    "baseColour": "Grey",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/21686.jpg",
-    "rgb": [
-      104,
-      106,
-      101
-    ]
-  },
-  {
-    "id": "37306",
-    "title": "Casio Youth Series Men Analog-Digital Watch AQ-S800WD-1EVDFAD170",
-    "gender": "Men",
-    "masterCategory": "Accessories",
-    "subCategory": "Watches",
-    "articleType": "Watches",
-    "baseColour": "Black",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/37306.jpg",
-    "rgb": [
-      122,
-      120,
-      118
     ]
   },
   {
@@ -2465,326 +476,20 @@
     ]
   },
   {
-    "id": "59273",
-    "title": "Titan Women Blue Watch",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Watches",
-    "articleType": "Watches",
-    "baseColour": "Blue",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/59273.jpg",
-    "rgb": [
-      191,
-      205,
-      207
-    ]
-  },
-  {
-    "id": "59221",
-    "title": "Titan Women Gold Watch",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Watches",
-    "articleType": "Watches",
-    "baseColour": "Gold",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/59221.jpg",
-    "rgb": [
-      181,
-      161,
-      140
-    ]
-  },
-  {
-    "id": "25664",
-    "title": "Fastrack Women Pink Dial Watch",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Watches",
-    "articleType": "Watches",
-    "baseColour": "Pink",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/25664.jpg",
-    "rgb": [
-      184,
-      168,
-      170
-    ]
-  },
-  {
-    "id": "59258",
-    "title": "Titan Women Silver Dial Watch",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Watches",
-    "articleType": "Watches",
-    "baseColour": "Silver",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/59258.jpg",
-    "rgb": [
-      229,
-      215,
-      180
-    ]
-  },
-  {
-    "id": "45119",
-    "title": "Casio Enticer Men Silver Analogue Watch MTP-1243D-2AVDF(A217)",
+    "id": "17151",
+    "title": "U.S. Polo Assn. Men Solid Navy Blue Jacket",
     "gender": "Men",
-    "masterCategory": "Accessories",
-    "subCategory": "Watches",
-    "articleType": "Watches",
-    "baseColour": "Purple",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Jackets",
+    "baseColour": "Navy Blue",
     "usage": "Casual",
     "season": "Winter",
-    "image_url": "./catalog/images/45119.jpg",
+    "image_url": "./catalog/images/17151.jpg",
     "rgb": [
-      131,
-      137,
-      144
-    ]
-  },
-  {
-    "id": "51636",
-    "title": "FOSSIL Women Grey Dial Watch AM4405",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Watches",
-    "articleType": "Watches",
-    "baseColour": "Grey",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/51636.jpg",
-    "rgb": [
-      181,
-      181,
-      180
-    ]
-  },
-  {
-    "id": "21678",
-    "title": "Fossil Men Silver-Toned Dial Chronograph Watch CH2686",
-    "gender": "Men",
-    "masterCategory": "Accessories",
-    "subCategory": "Watches",
-    "articleType": "Watches",
-    "baseColour": "Silver",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/21678.jpg",
-    "rgb": [
-      199,
-      185,
-      170
-    ]
-  },
-  {
-    "id": "25607",
-    "title": "Fastrack Men Steel Watch",
-    "gender": "Men",
-    "masterCategory": "Accessories",
-    "subCategory": "Watches",
-    "articleType": "Watches",
-    "baseColour": "Steel",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/25607.jpg",
-    "rgb": [
-      162,
-      162,
-      159
-    ]
-  },
-  {
-    "id": "22933",
-    "title": "Fastrack Women White Casual Watch",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Watches",
-    "articleType": "Watches",
-    "baseColour": "White",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/22933.jpg",
-    "rgb": [
-      179,
-      141,
-      142
-    ]
-  },
-  {
-    "id": "40562",
-    "title": "Titan Men White Dial Watch",
-    "gender": "Men",
-    "masterCategory": "Accessories",
-    "subCategory": "Watches",
-    "articleType": "Watches",
-    "baseColour": "White",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/40562.jpg",
-    "rgb": [
-      188,
-      177,
-      166
-    ]
-  },
-  {
-    "id": "10108",
-    "title": "Fastrack Women Denim Analogue Steel Watches",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Watches",
-    "articleType": "Watches",
-    "baseColour": "Steel",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/10108.jpg",
-    "rgb": [
-      146,
-      145,
-      141
-    ]
-  },
-  {
-    "id": "51564",
-    "title": "Fastrack Men Steel Dial Watch",
-    "gender": "Men",
-    "masterCategory": "Accessories",
-    "subCategory": "Watches",
-    "articleType": "Watches",
-    "baseColour": "Steel",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/51564.jpg",
-    "rgb": [
-      145,
-      145,
-      145
-    ]
-  },
-  {
-    "id": "43148",
-    "title": "Fastrack Women Blue Watch",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Watches",
-    "articleType": "Watches",
-    "baseColour": "Blue",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/43148.jpg",
-    "rgb": [
-      112,
-      116,
-      128
-    ]
-  },
-  {
-    "id": "45208",
-    "title": "CASIO ENTICER Women Pink White Analogue Watch A663",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Watches",
-    "articleType": "Watches",
-    "baseColour": "White",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/45208.jpg",
-    "rgb": [
-      195,
-      195,
-      196
-    ]
-  },
-  {
-    "id": "10738",
-    "title": "Puma Women Slick Ladies 3HD Pink Pink Watches",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Watches",
-    "articleType": "Watches",
-    "baseColour": "Pink",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/10738.jpg",
-    "rgb": [
-      213,
-      61,
-      116
-    ]
-  },
-  {
-    "id": "9915",
-    "title": "Puma Women Core Lite Shopper White Bags",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Handbags",
-    "baseColour": "White",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/9915.jpg",
-    "rgb": [
-      163,
-      160,
-      159
-    ]
-  },
-  {
-    "id": "10773",
-    "title": "Fastrack Red Printed Tote Bag",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Handbags",
-    "baseColour": "Red",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/10773.jpg",
-    "rgb": [
-      134,
-      83,
-      91
-    ]
-  },
-  {
-    "id": "5856",
-    "title": "ADIDAS Men Organizer Brown Sling Bag",
-    "gender": "Men",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Handbags",
-    "baseColour": "Brown",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/5856.jpg",
-    "rgb": [
-      128,
-      113,
-      106
-    ]
-  },
-  {
-    "id": "48182",
-    "title": "Fossil Women Red Handbag",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Handbags",
-    "baseColour": "Red",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/48182.jpg",
-    "rgb": [
-      143,
-      93,
-      90
+      103,
+      96,
+      87
     ]
   },
   {
@@ -2799,9 +504,196 @@
     "season": "Summer",
     "image_url": "./catalog/images/20830.jpg",
     "rgb": [
-      71,
+      70,
+      72,
+      86
+    ]
+  },
+  {
+    "id": "11286",
+    "title": "Wrangler Men Black Millard Jeans",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Bottomwear",
+    "articleType": "Jeans",
+    "baseColour": "Black",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/11286.jpg",
+    "rgb": [
+      94,
+      93,
+      85
+    ]
+  },
+  {
+    "id": "8665",
+    "title": "Fastrack Unisex Army collection Brown Sunglasses",
+    "gender": "Unisex",
+    "masterCategory": "Accessories",
+    "subCategory": "Eyewear",
+    "articleType": "Sunglasses",
+    "baseColour": "Brown",
+    "usage": "Casual",
+    "season": "Winter",
+    "image_url": "./catalog/images/8665.jpg",
+    "rgb": [
+      138,
+      113,
+      108
+    ]
+  },
+  {
+    "id": "6670",
+    "title": "Nike Men's Tennis Classic White Shoe",
+    "gender": "Men",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "articleType": "Casual Shoes",
+    "baseColour": "White",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/6670.jpg",
+    "rgb": [
+      148,
+      158,
+      149
+    ]
+  },
+  {
+    "id": "34461",
+    "title": "ADIDAS Unisex Black BTS Backpack",
+    "gender": "Unisex",
+    "masterCategory": "Accessories",
+    "subCategory": "Bags",
+    "articleType": "Backpacks",
+    "baseColour": "Black",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/34461.jpg",
+    "rgb": [
       73,
+      71,
+      67
+    ]
+  },
+  {
+    "id": "19399",
+    "title": "ADIDAS Men Solid Black Jersey",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Tshirts",
+    "baseColour": "Black",
+    "usage": "Sports",
+    "season": "Fall",
+    "image_url": "./catalog/images/19399.jpg",
+    "rgb": [
+      114,
+      110,
+      106
+    ]
+  },
+  {
+    "id": "5615",
+    "title": "ADIDAS Men Henrio Grey Red Floater",
+    "gender": "Men",
+    "masterCategory": "Footwear",
+    "subCategory": "Sandal",
+    "articleType": "Sandals",
+    "baseColour": "Grey",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/5615.jpg",
+    "rgb": [
+      115,
+      90,
       88
+    ]
+  },
+  {
+    "id": "33063",
+    "title": "U.S. Polo Assn. Denim Co. Men Checked Khaki Shirts",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Shirts",
+    "baseColour": "Khaki",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/33063.jpg",
+    "rgb": [
+      153,
+      146,
+      143
+    ]
+  },
+  {
+    "id": "43360",
+    "title": "Reebok Men White Ultimate Vibe Sports Shoes",
+    "gender": "Men",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "articleType": "Sports Shoes",
+    "baseColour": "White",
+    "usage": "Sports",
+    "season": "Summer",
+    "image_url": "./catalog/images/43360.jpg",
+    "rgb": [
+      205,
+      205,
+      207
+    ]
+  },
+  {
+    "id": "43637",
+    "title": "Vero Moda Women Pink Dress",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Dress",
+    "articleType": "Dresses",
+    "baseColour": "Pink",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/43637.jpg",
+    "rgb": [
+      210,
+      119,
+      113
+    ]
+  },
+  {
+    "id": "59273",
+    "title": "Titan Women Blue Watch",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Watches",
+    "articleType": "Watches",
+    "baseColour": "Blue",
+    "usage": "Casual",
+    "season": "Winter",
+    "image_url": "./catalog/images/59273.jpg",
+    "rgb": [
+      190,
+      204,
+      207
+    ]
+  },
+  {
+    "id": "9532",
+    "title": "Nike Men Summerized Wind Runner Orange Jackets",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Jackets",
+    "baseColour": "Orange",
+    "usage": "Sports",
+    "season": "Fall",
+    "image_url": "./catalog/images/9532.jpg",
+    "rgb": [
+      242,
+      132,
+      71
     ]
   },
   {
@@ -2817,331 +709,59 @@
     "image_url": "./catalog/images/8251.jpg",
     "rgb": [
       228,
-      228,
+      227,
       225
     ]
   },
   {
-    "id": "5874",
-    "title": "Puma Womens Thrill Black handbag",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Handbags",
-    "baseColour": "Black",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/5874.jpg",
-    "rgb": [
-      102,
-      102,
-      102
-    ]
-  },
-  {
-    "id": "20927",
-    "title": "Fastrack Unisex Polyester Black HandBag",
-    "gender": "Unisex",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Handbags",
-    "baseColour": "Black",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/20927.jpg",
-    "rgb": [
-      70,
-      50,
-      51
-    ]
-  },
-  {
-    "id": "58196",
-    "title": "Puma Women White Handbag",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Handbags",
-    "baseColour": "White",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/58196.jpg",
-    "rgb": [
-      225,
-      210,
-      209
-    ]
-  },
-  {
-    "id": "9926",
-    "title": "Puma Unisex Originals Mono Flight Green Bags",
-    "gender": "Unisex",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Handbags",
-    "baseColour": "Green",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/9926.jpg",
-    "rgb": [
-      84,
-      183,
-      142
-    ]
-  },
-  {
-    "id": "5852",
-    "title": "ADIDAS Women Shoulder Black HandBag",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Handbags",
-    "baseColour": "Black",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/5852.jpg",
-    "rgb": [
-      149,
-      120,
-      105
-    ]
-  },
-  {
-    "id": "17631",
-    "title": "Puma Women Fitness Lux Grey Handbag",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Handbags",
-    "baseColour": "Grey",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/17631.jpg",
-    "rgb": [
-      105,
-      99,
-      99
-    ]
-  },
-  {
-    "id": "34557",
-    "title": "Puma Women Fitness Barrel Pink Handbag",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Handbags",
-    "baseColour": "Pink",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/34557.jpg",
-    "rgb": [
-      226,
-      114,
-      147
-    ]
-  },
-  {
-    "id": "48131",
-    "title": "Fossil Women Pink Bags",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Handbags",
-    "baseColour": "Pink",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/48131.jpg",
-    "rgb": [
-      139,
-      103,
-      109
-    ]
-  },
-  {
-    "id": "8257",
-    "title": "Fastrack Women Red Handbag",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Handbags",
-    "baseColour": "Red",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/8257.jpg",
-    "rgb": [
-      197,
-      73,
-      85
-    ]
-  },
-  {
-    "id": "20966",
-    "title": "Fastrack Women Leatherette Beige Sling Bag",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Handbags",
-    "baseColour": "Beige",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/20966.jpg",
-    "rgb": [
-      170,
-      147,
-      86
-    ]
-  },
-  {
-    "id": "43571",
-    "title": "Puma Purple Kenobi II Tote Bag",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Handbags",
-    "baseColour": "Purple",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/43571.jpg",
-    "rgb": [
-      105,
-      96,
-      130
-    ]
-  },
-  {
-    "id": "5853",
-    "title": "ADIDAS Women Blue Handbag",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Handbags",
+    "id": "11292",
+    "title": "Wrangler Men Blue Millard Jeans",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Bottomwear",
+    "articleType": "Jeans",
     "baseColour": "Blue",
     "usage": "Casual",
     "season": "Summer",
-    "image_url": "./catalog/images/5853.jpg",
+    "image_url": "./catalog/images/11292.jpg",
     "rgb": [
-      82,
-      97,
-      157
+      141,
+      136,
+      112
     ]
   },
   {
-    "id": "48191",
-    "title": "Fossil Women Green Handbag",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Handbags",
-    "baseColour": "Green",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/48191.jpg",
-    "rgb": [
-      96,
-      74,
-      69
-    ]
-  },
-  {
-    "id": "48192",
-    "title": "Fossil Women Purple Handbag",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Handbags",
-    "baseColour": "Purple",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/48192.jpg",
-    "rgb": [
-      135,
-      103,
-      87
-    ]
-  },
-  {
-    "id": "3474",
-    "title": "ADIDAS Men Navy Cobalt Backpack",
+    "id": "23727",
+    "title": "Ray-Ban Men High Street Black Sunglasses",
     "gender": "Men",
     "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Backpacks",
-    "baseColour": "Navy Blue",
-    "usage": "Sports",
-    "season": "Summer",
-    "image_url": "./catalog/images/3474.jpg",
-    "rgb": [
-      107,
-      112,
-      170
-    ]
-  },
-  {
-    "id": "8524",
-    "title": "Nike Unisex Nike Black plain Black Backpacks",
-    "gender": "Unisex",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Backpacks",
+    "subCategory": "Eyewear",
+    "articleType": "Sunglasses",
     "baseColour": "Black",
     "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/8524.jpg",
+    "season": "Winter",
+    "image_url": "./catalog/images/23727.jpg",
     "rgb": [
-      48,
-      48,
-      46
+      140,
+      142,
+      140
     ]
   },
   {
-    "id": "15272",
-    "title": "Nike Men Ball Carry Navy Blue Backpacks",
+    "id": "3253",
+    "title": "Puma Men's Volley Black Shoe",
     "gender": "Men",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Backpacks",
-    "baseColour": "Navy Blue",
-    "usage": "Sports",
-    "season": "Spring",
-    "image_url": "./catalog/images/15272.jpg",
-    "rgb": [
-      91,
-      95,
-      111
-    ]
-  },
-  {
-    "id": "15921",
-    "title": "ADIDAS Unisex Ep Bp Adv Casu Black Backpack",
-    "gender": "Unisex",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Backpacks",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "articleType": "Casual Shoes",
     "baseColour": "Black",
     "usage": "Casual",
     "season": "Fall",
-    "image_url": "./catalog/images/15921.jpg",
+    "image_url": "./catalog/images/3253.jpg",
     "rgb": [
-      91,
-      90,
-      94
-    ]
-  },
-  {
-    "id": "34461",
-    "title": "ADIDAS Unisex Black BTS Backpack",
-    "gender": "Unisex",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Backpacks",
-    "baseColour": "Black",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/34461.jpg",
-    "rgb": [
-      74,
-      71,
-      67
+      96,
+      100,
+      106
     ]
   },
   {
@@ -3158,670 +778,24 @@
     "rgb": [
       82,
       84,
-      91
+      90
     ]
   },
   {
-    "id": "9581",
-    "title": "Puma Unisex Flow Grey Backpacks",
-    "gender": "Unisex",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Backpacks",
-    "baseColour": "Grey",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/9581.jpg",
-    "rgb": [
-      152,
-      154,
-      151
-    ]
-  },
-  {
-    "id": "34460",
-    "title": "ADIDAS Men Blue And Red Back Pack",
+    "id": "26246",
+    "title": "Proline Men Green Polo Tshirt",
     "gender": "Men",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Backpacks",
-    "baseColour": "Red",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/34460.jpg",
-    "rgb": [
-      118,
-      66,
-      80
-    ]
-  },
-  {
-    "id": "30186",
-    "title": "Nike Unisex Red Arsenal Allegiance Gym Sack",
-    "gender": "Unisex",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Backpacks",
-    "baseColour": "Red",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/30186.jpg",
-    "rgb": [
-      168,
-      77,
-      87
-    ]
-  },
-  {
-    "id": "8222",
-    "title": "Fastrack Men Red Nylon Backpack",
-    "gender": "Men",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Backpacks",
-    "baseColour": "Red",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/8222.jpg",
-    "rgb": [
-      173,
-      149,
-      154
-    ]
-  },
-  {
-    "id": "19319",
-    "title": "Nike Unisex Casual Grey Backpack",
-    "gender": "Unisex",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Backpacks",
-    "baseColour": "Grey",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/19319.jpg",
-    "rgb": [
-      99,
-      106,
-      115
-    ]
-  },
-  {
-    "id": "19320",
-    "title": "Nike Unisex Classic Turf Pink Backpack",
-    "gender": "Unisex",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Backpacks",
-    "baseColour": "Pink",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/19320.jpg",
-    "rgb": [
-      184,
-      99,
-      128
-    ]
-  },
-  {
-    "id": "8250",
-    "title": "Fastrack Unisex Grey Backpack",
-    "gender": "Unisex",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Backpacks",
-    "baseColour": "Grey",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/8250.jpg",
-    "rgb": [
-      115,
-      118,
-      121
-    ]
-  },
-  {
-    "id": "6545",
-    "title": "Nike Unisex All Access FU Green Backpack",
-    "gender": "Unisex",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Backpacks",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Tshirts",
     "baseColour": "Green",
     "usage": "Casual",
     "season": "Summer",
-    "image_url": "./catalog/images/6545.jpg",
+    "image_url": "./catalog/images/26246.jpg",
     "rgb": [
-      104,
-      107,
-      91
-    ]
-  },
-  {
-    "id": "6531",
-    "title": "Nike Unisex Allegian Blue Backpack",
-    "gender": "Unisex",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Backpacks",
-    "baseColour": "Blue",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/6531.jpg",
-    "rgb": [
-      107,
-      111,
-      160
-    ]
-  },
-  {
-    "id": "30193",
-    "title": "Nike Unisex Blue Hayward Backpack",
-    "gender": "Unisex",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Backpacks",
-    "baseColour": "Blue",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/30193.jpg",
-    "rgb": [
-      31,
-      91,
-      107
-    ]
-  },
-  {
-    "id": "38743",
-    "title": "Nike Unisex Purple Hayward Backpack",
-    "gender": "Unisex",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Backpacks",
-    "baseColour": "Purple",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/38743.jpg",
-    "rgb": [
-      81,
-      65,
-      76
-    ]
-  },
-  {
-    "id": "38321",
-    "title": "Puma Women Blue Backpack",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Backpacks",
-    "baseColour": "Blue",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/38321.jpg",
-    "rgb": [
-      68,
-      174,
-      217
-    ]
-  },
-  {
-    "id": "2262",
-    "title": "Nike Unisex Tetron Pink Backpack",
-    "gender": "Unisex",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Backpacks",
-    "baseColour": "Pink",
-    "usage": "Sports",
-    "season": "Fall",
-    "image_url": "./catalog/images/2262.jpg",
-    "rgb": [
-      239,
-      148,
-      175
-    ]
-  },
-  {
-    "id": "29101",
-    "title": "Puma Unisex Brown Backpack",
-    "gender": "Unisex",
-    "masterCategory": "Accessories",
-    "subCategory": "Bags",
-    "articleType": "Backpacks",
-    "baseColour": "Brown",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/29101.jpg",
-    "rgb": [
-      75,
-      65,
-      62
-    ]
-  },
-  {
-    "id": "28187",
-    "title": "Ray-Ban Men Aviator Steel Sunglasses",
-    "gender": "Men",
-    "masterCategory": "Accessories",
-    "subCategory": "Eyewear",
-    "articleType": "Sunglasses",
-    "baseColour": "Steel",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/28187.jpg",
-    "rgb": [
-      131,
-      134,
-      132
-    ]
-  },
-  {
-    "id": "28182",
-    "title": "Ray-Ban Men Aviator Copper Sunglasses",
-    "gender": "Men",
-    "masterCategory": "Accessories",
-    "subCategory": "Eyewear",
-    "articleType": "Sunglasses",
-    "baseColour": "Copper",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/28182.jpg",
-    "rgb": [
-      188,
-      176,
-      162
-    ]
-  },
-  {
-    "id": "8614",
-    "title": "Fastrack Unisex Brown Gradient Sunglasses",
-    "gender": "Unisex",
-    "masterCategory": "Accessories",
-    "subCategory": "Eyewear",
-    "articleType": "Sunglasses",
-    "baseColour": "Brown",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/8614.jpg",
-    "rgb": [
-      204,
-      184,
-      133
-    ]
-  },
-  {
-    "id": "8675",
-    "title": "Fastrack Unisex Black Sunglasses",
-    "gender": "Unisex",
-    "masterCategory": "Accessories",
-    "subCategory": "Eyewear",
-    "articleType": "Sunglasses",
-    "baseColour": "Black",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/8675.jpg",
-    "rgb": [
-      133,
-      133,
-      131
-    ]
-  },
-  {
-    "id": "8665",
-    "title": "Fastrack Unisex Army collection Brown Sunglasses",
-    "gender": "Unisex",
-    "masterCategory": "Accessories",
-    "subCategory": "Eyewear",
-    "articleType": "Sunglasses",
-    "baseColour": "Brown",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/8665.jpg",
-    "rgb": [
-      140,
-      115,
-      110
-    ]
-  },
-  {
-    "id": "23727",
-    "title": "Ray-Ban Men High Street Black Sunglasses",
-    "gender": "Men",
-    "masterCategory": "Accessories",
-    "subCategory": "Eyewear",
-    "articleType": "Sunglasses",
-    "baseColour": "Black",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/23727.jpg",
-    "rgb": [
-      141,
-      144,
-      142
-    ]
-  },
-  {
-    "id": "28158",
-    "title": "Ray-Ban Men Aviator Gold Sunglasses",
-    "gender": "Men",
-    "masterCategory": "Accessories",
-    "subCategory": "Eyewear",
-    "articleType": "Sunglasses",
-    "baseColour": "Gold",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/28158.jpg",
-    "rgb": [
-      138,
-      141,
-      131
-    ]
-  },
-  {
-    "id": "23706",
-    "title": "Ray-Ban Men New Wayfarer Sunglasses",
-    "gender": "Men",
-    "masterCategory": "Accessories",
-    "subCategory": "Eyewear",
-    "articleType": "Sunglasses",
-    "baseColour": "Black",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/23706.jpg",
-    "rgb": [
-      200,
+      100,
       166,
-      145
-    ]
-  },
-  {
-    "id": "8687",
-    "title": "Fastrack Women Basics Sunglasses P191PR2F",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Eyewear",
-    "articleType": "Sunglasses",
-    "baseColour": "Grey",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/8687.jpg",
-    "rgb": [
-      132,
-      132,
-      128
-    ]
-  },
-  {
-    "id": "23740",
-    "title": "Ray-Ban Women Cats Sunglasses",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Eyewear",
-    "articleType": "Sunglasses",
-    "baseColour": "Purple",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/23740.jpg",
-    "rgb": [
-      157,
-      156,
-      164
-    ]
-  },
-  {
-    "id": "28212",
-    "title": "Ray-Ban Men Carbon Fibre Copper Sunglasses",
-    "gender": "Men",
-    "masterCategory": "Accessories",
-    "subCategory": "Eyewear",
-    "articleType": "Sunglasses",
-    "baseColour": "Copper",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/28212.jpg",
-    "rgb": [
-      157,
-      140,
-      123
-    ]
-  },
-  {
-    "id": "23712",
-    "title": "Ray-Ban Men Aviator Sunglasses",
-    "gender": "Men",
-    "masterCategory": "Accessories",
-    "subCategory": "Eyewear",
-    "articleType": "Sunglasses",
-    "baseColour": "Gold",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/23712.jpg",
-    "rgb": [
-      182,
-      165,
-      146
-    ]
-  },
-  {
-    "id": "28204",
-    "title": "Ray-Ban Men High Street Metallic Sunglasses",
-    "gender": "Men",
-    "masterCategory": "Accessories",
-    "subCategory": "Eyewear",
-    "articleType": "Sunglasses",
-    "baseColour": "Metallic",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/28204.jpg",
-    "rgb": [
-      148,
-      154,
-      148
-    ]
-  },
-  {
-    "id": "8623",
-    "title": "Fastrack Women FT Girl Sunglasses",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Eyewear",
-    "articleType": "Sunglasses",
-    "baseColour": "Brown",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/8623.jpg",
-    "rgb": [
-      171,
-      145,
       124
-    ]
-  },
-  {
-    "id": "23736",
-    "title": "Ray-Ban Women Jackie Sunglasses",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Eyewear",
-    "articleType": "Sunglasses",
-    "baseColour": "Red",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/23736.jpg",
-    "rgb": [
-      157,
-      130,
-      119
-    ]
-  },
-  {
-    "id": "28160",
-    "title": "Ray-Ban Men Aviator Metallic Sunglasses",
-    "gender": "Men",
-    "masterCategory": "Accessories",
-    "subCategory": "Eyewear",
-    "articleType": "Sunglasses",
-    "baseColour": "Metallic",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/28160.jpg",
-    "rgb": [
-      138,
-      141,
-      137
-    ]
-  },
-  {
-    "id": "8639",
-    "title": "Fastrack Women Hip Hop Sunglasses P173BK1F",
-    "gender": "Women",
-    "masterCategory": "Accessories",
-    "subCategory": "Eyewear",
-    "articleType": "Sunglasses",
-    "baseColour": "Grey",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/8639.jpg",
-    "rgb": [
-      150,
-      150,
-      149
-    ]
-  },
-  {
-    "id": "8666",
-    "title": "Fastrack Unisex Green Sunglasses",
-    "gender": "Unisex",
-    "masterCategory": "Accessories",
-    "subCategory": "Eyewear",
-    "articleType": "Sunglasses",
-    "baseColour": "Green",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/8666.jpg",
-    "rgb": [
-      127,
-      127,
-      125
-    ]
-  },
-  {
-    "id": "8635",
-    "title": "Fastrack Unisex New Pink Sunglasses",
-    "gender": "Unisex",
-    "masterCategory": "Accessories",
-    "subCategory": "Eyewear",
-    "articleType": "Sunglasses",
-    "baseColour": "Pink",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/8635.jpg",
-    "rgb": [
-      151,
-      134,
-      137
-    ]
-  },
-  {
-    "id": "8620",
-    "title": "Fastrack Men Beach Sunglasses",
-    "gender": "Men",
-    "masterCategory": "Accessories",
-    "subCategory": "Eyewear",
-    "articleType": "Sunglasses",
-    "baseColour": "Purple",
-    "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/8620.jpg",
-    "rgb": [
-      155,
-      141,
-      142
-    ]
-  },
-  {
-    "id": "34519",
-    "title": "ADIDAS Men Chicane Grey Sandals",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Sandal",
-    "articleType": "Sandals",
-    "baseColour": "Grey",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/34519.jpg",
-    "rgb": [
-      141,
-      139,
-      139
-    ]
-  },
-  {
-    "id": "4652",
-    "title": "ADIDAS Men Cherokee Brown Red Sandal",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Sandal",
-    "articleType": "Sandals",
-    "baseColour": "Brown",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/4652.jpg",
-    "rgb": [
-      170,
-      159,
-      146
-    ]
-  },
-  {
-    "id": "8090",
-    "title": "ADIDAS Men Terra Sports Syn Grey Sandals",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Sandal",
-    "articleType": "Sandals",
-    "baseColour": "Grey",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/8090.jpg",
-    "rgb": [
-      84,
-      83,
-      81
-    ]
-  },
-  {
-    "id": "17971",
-    "title": "Puma Men Rio Black Sandal",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Sandal",
-    "articleType": "Sandals",
-    "baseColour": "Black",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/17971.jpg",
-    "rgb": [
-      80,
-      84,
-      71
-    ]
-  },
-  {
-    "id": "5615",
-    "title": "ADIDAS Men Henrio Grey Red Floater",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Sandal",
-    "articleType": "Sandals",
-    "baseColour": "Grey",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/5615.jpg",
-    "rgb": [
-      116,
-      90,
-      89
     ]
   },
   {
@@ -3842,6 +816,193 @@
     ]
   },
   {
+    "id": "17160",
+    "title": "U.S. Polo Assn. Men Checks Red Shirt",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Shirts",
+    "baseColour": "Red",
+    "usage": "Casual",
+    "season": "Fall",
+    "image_url": "./catalog/images/17160.jpg",
+    "rgb": [
+      184,
+      170,
+      159
+    ]
+  },
+  {
+    "id": "14329",
+    "title": "Nike Men Lunar Swift +3 Black Sports Shoes",
+    "gender": "Men",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "articleType": "Sports Shoes",
+    "baseColour": "Black",
+    "usage": "Sports",
+    "season": "Fall",
+    "image_url": "./catalog/images/14329.jpg",
+    "rgb": [
+      101,
+      107,
+      84
+    ]
+  },
+  {
+    "id": "43627",
+    "title": "Vero Moda Green Printed Shift Dress",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Dress",
+    "articleType": "Dresses",
+    "baseColour": "Green",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/43627.jpg",
+    "rgb": [
+      124,
+      129,
+      109
+    ]
+  },
+  {
+    "id": "59221",
+    "title": "Titan Women Gold Watch",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Watches",
+    "articleType": "Watches",
+    "baseColour": "Gold",
+    "usage": "Casual",
+    "season": "Winter",
+    "image_url": "./catalog/images/59221.jpg",
+    "rgb": [
+      181,
+      161,
+      139
+    ]
+  },
+  {
+    "id": "1530",
+    "title": "Puma Men Ferrari Track Jacket",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Jackets",
+    "baseColour": "Red",
+    "usage": "Sports",
+    "season": "Fall",
+    "image_url": "./catalog/images/1530.jpg",
+    "rgb": [
+      206,
+      134,
+      127
+    ]
+  },
+  {
+    "id": "5874",
+    "title": "Puma Womens Thrill Black handbag",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Bags",
+    "articleType": "Handbags",
+    "baseColour": "Black",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/5874.jpg",
+    "rgb": [
+      100,
+      100,
+      100
+    ]
+  },
+  {
+    "id": "41352",
+    "title": "Wrangler Women Classics Jeans",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Bottomwear",
+    "articleType": "Jeans",
+    "baseColour": "Black",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/41352.jpg",
+    "rgb": [
+      115,
+      106,
+      98
+    ]
+  },
+  {
+    "id": "28158",
+    "title": "Ray-Ban Men Aviator Gold Sunglasses",
+    "gender": "Men",
+    "masterCategory": "Accessories",
+    "subCategory": "Eyewear",
+    "articleType": "Sunglasses",
+    "baseColour": "Gold",
+    "usage": "Casual",
+    "season": "Winter",
+    "image_url": "./catalog/images/28158.jpg",
+    "rgb": [
+      138,
+      141,
+      131
+    ]
+  },
+  {
+    "id": "20896",
+    "title": "Converse Men As Canvas Hi Green Shoe",
+    "gender": "Men",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "articleType": "Casual Shoes",
+    "baseColour": "Green",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/20896.jpg",
+    "rgb": [
+      124,
+      144,
+      129
+    ]
+  },
+  {
+    "id": "9581",
+    "title": "Puma Unisex Flow Grey Backpacks",
+    "gender": "Unisex",
+    "masterCategory": "Accessories",
+    "subCategory": "Bags",
+    "articleType": "Backpacks",
+    "baseColour": "Grey",
+    "usage": "Casual",
+    "season": "Fall",
+    "image_url": "./catalog/images/9581.jpg",
+    "rgb": [
+      151,
+      153,
+      150
+    ]
+  },
+  {
+    "id": "15342",
+    "title": "Nike Women Printed Pink Tshirts",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Tshirts",
+    "baseColour": "Pink",
+    "usage": "Sports",
+    "season": "Fall",
+    "image_url": "./catalog/images/15342.jpg",
+    "rgb": [
+      179,
+      84,
+      117
+    ]
+  },
+  {
     "id": "12967",
     "title": "ADIDAS Men Spry M Black Sandals",
     "gender": "Men",
@@ -3853,9 +1014,196 @@
     "season": "Fall",
     "image_url": "./catalog/images/12967.jpg",
     "rgb": [
-      86,
-      76,
-      65
+      85,
+      75,
+      64
+    ]
+  },
+  {
+    "id": "29294",
+    "title": "Wrangler Men Benefica Gingham Red Shirt",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Shirts",
+    "baseColour": "Red",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/29294.jpg",
+    "rgb": [
+      210,
+      177,
+      182
+    ]
+  },
+  {
+    "id": "41209",
+    "title": "Nike Women Black Sports Shoes",
+    "gender": "Women",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "articleType": "Sports Shoes",
+    "baseColour": "Black",
+    "usage": "Sports",
+    "season": "Summer",
+    "image_url": "./catalog/images/41209.jpg",
+    "rgb": [
+      111,
+      111,
+      106
+    ]
+  },
+  {
+    "id": "43645",
+    "title": "Vero Moda Women Grey Dress",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Dress",
+    "articleType": "Dresses",
+    "baseColour": "Grey",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/43645.jpg",
+    "rgb": [
+      119,
+      108,
+      103
+    ]
+  },
+  {
+    "id": "25664",
+    "title": "Fastrack Women Pink Dial Watch",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Watches",
+    "articleType": "Watches",
+    "baseColour": "Pink",
+    "usage": "Casual",
+    "season": "Winter",
+    "image_url": "./catalog/images/25664.jpg",
+    "rgb": [
+      185,
+      169,
+      170
+    ]
+  },
+  {
+    "id": "4462",
+    "title": "Nike Men Track Black Jacket",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Jackets",
+    "baseColour": "Black",
+    "usage": "Sports",
+    "season": "Summer",
+    "image_url": "./catalog/images/4462.jpg",
+    "rgb": [
+      65,
+      65,
+      64
+    ]
+  },
+  {
+    "id": "20927",
+    "title": "Fastrack Unisex Polyester Black HandBag",
+    "gender": "Unisex",
+    "masterCategory": "Accessories",
+    "subCategory": "Bags",
+    "articleType": "Handbags",
+    "baseColour": "Black",
+    "usage": "Casual",
+    "season": "Winter",
+    "image_url": "./catalog/images/20927.jpg",
+    "rgb": [
+      68,
+      48,
+      49
+    ]
+  },
+  {
+    "id": "51585",
+    "title": "Wrangler Women Navy Blue Giselle Jeans",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Bottomwear",
+    "articleType": "Jeans",
+    "baseColour": "Navy Blue",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/51585.jpg",
+    "rgb": [
+      110,
+      103,
+      100
+    ]
+  },
+  {
+    "id": "23706",
+    "title": "Ray-Ban Men New Wayfarer Sunglasses",
+    "gender": "Men",
+    "masterCategory": "Accessories",
+    "subCategory": "Eyewear",
+    "articleType": "Sunglasses",
+    "baseColour": "Black",
+    "usage": "Casual",
+    "season": "Winter",
+    "image_url": "./catalog/images/23706.jpg",
+    "rgb": [
+      199,
+      164,
+      143
+    ]
+  },
+  {
+    "id": "56720",
+    "title": "Converse Men Grey Shoes",
+    "gender": "Men",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "articleType": "Casual Shoes",
+    "baseColour": "Grey",
+    "usage": "Casual",
+    "season": "Spring",
+    "image_url": "./catalog/images/56720.jpg",
+    "rgb": [
+      133,
+      128,
+      128
+    ]
+  },
+  {
+    "id": "34460",
+    "title": "ADIDAS Men Blue And Red Back Pack",
+    "gender": "Men",
+    "masterCategory": "Accessories",
+    "subCategory": "Bags",
+    "articleType": "Backpacks",
+    "baseColour": "Red",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/34460.jpg",
+    "rgb": [
+      117,
+      64,
+      79
+    ]
+  },
+  {
+    "id": "20336",
+    "title": "Nike Black Legend      Training  Tshirts",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Tshirts",
+    "baseColour": "Black",
+    "usage": "Sports",
+    "season": "Fall",
+    "image_url": "./catalog/images/20336.jpg",
+    "rgb": [
+      48,
+      48,
+      49
     ]
   },
   {
@@ -3870,9 +1218,196 @@
     "season": "Fall",
     "image_url": "./catalog/images/15252.jpg",
     "rgb": [
+      109,
+      114,
+      101
+    ]
+  },
+  {
+    "id": "17191",
+    "title": "U.S. Polo Assn. Men Checks  Blue Shirt",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Shirts",
+    "baseColour": "Blue",
+    "usage": "Casual",
+    "season": "Winter",
+    "image_url": "./catalog/images/17191.jpg",
+    "rgb": [
+      180,
+      175,
+      174
+    ]
+  },
+  {
+    "id": "8075",
+    "title": "ADIDAS Men 3 Series Light Black Sports Shoes",
+    "gender": "Men",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "articleType": "Sports Shoes",
+    "baseColour": "Black",
+    "usage": "Sports",
+    "season": "Fall",
+    "image_url": "./catalog/images/8075.jpg",
+    "rgb": [
+      92,
+      92,
+      89
+    ]
+  },
+  {
+    "id": "43633",
+    "title": "Vero Moda Women Coral Coloured Dress",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Dress",
+    "articleType": "Dresses",
+    "baseColour": "Red",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/43633.jpg",
+    "rgb": [
+      210,
       110,
-      115,
-      102
+      97
+    ]
+  },
+  {
+    "id": "59258",
+    "title": "Titan Women Silver Dial Watch",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Watches",
+    "articleType": "Watches",
+    "baseColour": "Silver",
+    "usage": "Casual",
+    "season": "Winter",
+    "image_url": "./catalog/images/59258.jpg",
+    "rgb": [
+      229,
+      215,
+      181
+    ]
+  },
+  {
+    "id": "1528",
+    "title": "Puma Men Ferrari Black Fleece Jacket",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Jackets",
+    "baseColour": "Black",
+    "usage": "Sports",
+    "season": "Fall",
+    "image_url": "./catalog/images/1528.jpg",
+    "rgb": [
+      64,
+      64,
+      65
+    ]
+  },
+  {
+    "id": "58196",
+    "title": "Puma Women White Handbag",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Bags",
+    "articleType": "Handbags",
+    "baseColour": "White",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/58196.jpg",
+    "rgb": [
+      225,
+      211,
+      209
+    ]
+  },
+  {
+    "id": "11280",
+    "title": "Wrangler Men Black Texas Jeans",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Bottomwear",
+    "articleType": "Jeans",
+    "baseColour": "Black",
+    "usage": "Casual",
+    "season": "Fall",
+    "image_url": "./catalog/images/11280.jpg",
+    "rgb": [
+      96,
+      105,
+      97
+    ]
+  },
+  {
+    "id": "8687",
+    "title": "Fastrack Women Basics Sunglasses P191PR2F",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Eyewear",
+    "articleType": "Sunglasses",
+    "baseColour": "Grey",
+    "usage": "Casual",
+    "season": "Winter",
+    "image_url": "./catalog/images/8687.jpg",
+    "rgb": [
+      129,
+      129,
+      126
+    ]
+  },
+  {
+    "id": "24185",
+    "title": "Converse Unisex Contrast Oxford Black Casual Shoes",
+    "gender": "Unisex",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "articleType": "Casual Shoes",
+    "baseColour": "Black",
+    "usage": "Casual",
+    "season": "Fall",
+    "image_url": "./catalog/images/24185.jpg",
+    "rgb": [
+      143,
+      139,
+      136
+    ]
+  },
+  {
+    "id": "30186",
+    "title": "Nike Unisex Red Arsenal Allegiance Gym Sack",
+    "gender": "Unisex",
+    "masterCategory": "Accessories",
+    "subCategory": "Bags",
+    "articleType": "Backpacks",
+    "baseColour": "Red",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/30186.jpg",
+    "rgb": [
+      167,
+      73,
+      83
+    ]
+  },
+  {
+    "id": "29300",
+    "title": "Wrangler Men Grey Polo T-shirt",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Tshirts",
+    "baseColour": "Grey",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/29300.jpg",
+    "rgb": [
+      168,
+      162,
+      161
     ]
   },
   {
@@ -3887,9 +1422,196 @@
     "season": "Fall",
     "image_url": "./catalog/images/43007.jpg",
     "rgb": [
-      89,
-      71,
-      64
+      90,
+      72,
+      66
+    ]
+  },
+  {
+    "id": "59303",
+    "title": "U.S. Polo Assn. Denim Co. Men Blue Shirt",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Shirts",
+    "baseColour": "Blue",
+    "usage": "Casual",
+    "season": "Fall",
+    "image_url": "./catalog/images/59303.jpg",
+    "rgb": [
+      122,
+      116,
+      114
+    ]
+  },
+  {
+    "id": "23806",
+    "title": "Puma Men Grey Cat Runner Sports Shoes",
+    "gender": "Men",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "articleType": "Sports Shoes",
+    "baseColour": "Grey",
+    "usage": "Sports",
+    "season": "Fall",
+    "image_url": "./catalog/images/23806.jpg",
+    "rgb": [
+      161,
+      139,
+      145
+    ]
+  },
+  {
+    "id": "43625",
+    "title": "Vero Moda Women Black Printed Shift Dress",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Dress",
+    "articleType": "Dresses",
+    "baseColour": "Black",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/43625.jpg",
+    "rgb": [
+      140,
+      121,
+      109
+    ]
+  },
+  {
+    "id": "45119",
+    "title": "Casio Enticer Men Silver Analogue Watch MTP-1243D-2AVDF(A217)",
+    "gender": "Men",
+    "masterCategory": "Accessories",
+    "subCategory": "Watches",
+    "articleType": "Watches",
+    "baseColour": "Purple",
+    "usage": "Casual",
+    "season": "Winter",
+    "image_url": "./catalog/images/45119.jpg",
+    "rgb": [
+      130,
+      136,
+      143
+    ]
+  },
+  {
+    "id": "19243",
+    "title": "Puma Men Padded Vest Red Jacket",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Jackets",
+    "baseColour": "Red",
+    "usage": "Casual",
+    "season": "Fall",
+    "image_url": "./catalog/images/19243.jpg",
+    "rgb": [
+      154,
+      109,
+      95
+    ]
+  },
+  {
+    "id": "9926",
+    "title": "Puma Unisex Originals Mono Flight Green Bags",
+    "gender": "Unisex",
+    "masterCategory": "Accessories",
+    "subCategory": "Bags",
+    "articleType": "Handbags",
+    "baseColour": "Green",
+    "usage": "Casual",
+    "season": "Fall",
+    "image_url": "./catalog/images/9926.jpg",
+    "rgb": [
+      77,
+      180,
+      138
+    ]
+  },
+  {
+    "id": "27940",
+    "title": "Jealous 21 Women Turquoise Blue Magic Colour Jeans",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Bottomwear",
+    "articleType": "Jeans",
+    "baseColour": "Turquoise Blue",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/27940.jpg",
+    "rgb": [
+      147,
+      178,
+      183
+    ]
+  },
+  {
+    "id": "23740",
+    "title": "Ray-Ban Women Cats Sunglasses",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Eyewear",
+    "articleType": "Sunglasses",
+    "baseColour": "Purple",
+    "usage": "Casual",
+    "season": "Winter",
+    "image_url": "./catalog/images/23740.jpg",
+    "rgb": [
+      156,
+      155,
+      163
+    ]
+  },
+  {
+    "id": "25453",
+    "title": "Nike Men Air Endurance White Casual Shoes",
+    "gender": "Men",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "articleType": "Casual Shoes",
+    "baseColour": "White",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/25453.jpg",
+    "rgb": [
+      192,
+      189,
+      189
+    ]
+  },
+  {
+    "id": "8222",
+    "title": "Fastrack Men Red Nylon Backpack",
+    "gender": "Men",
+    "masterCategory": "Accessories",
+    "subCategory": "Bags",
+    "articleType": "Backpacks",
+    "baseColour": "Red",
+    "usage": "Casual",
+    "season": "Winter",
+    "image_url": "./catalog/images/8222.jpg",
+    "rgb": [
+      173,
+      150,
+      154
+    ]
+  },
+  {
+    "id": "26303",
+    "title": "Proline Men Blue Striped Polo T-shirt",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Tshirts",
+    "baseColour": "Blue",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/26303.jpg",
+    "rgb": [
+      131,
+      137,
+      145
     ]
   },
   {
@@ -3904,9 +1626,196 @@
     "season": "Winter",
     "image_url": "./catalog/images/6141.jpg",
     "rgb": [
-      114,
+      112,
+      88,
+      89
+    ]
+  },
+  {
+    "id": "17169",
+    "title": "U.S. Polo Assn. Men Checks Maroon Shirt",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Shirts",
+    "baseColour": "Maroon",
+    "usage": "Casual",
+    "season": "Fall",
+    "image_url": "./catalog/images/17169.jpg",
+    "rgb": [
+      155,
+      117,
+      111
+    ]
+  },
+  {
+    "id": "39500",
+    "title": "Nike Men Green Dunk High Sports Shoes",
+    "gender": "Men",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "articleType": "Sports Shoes",
+    "baseColour": "Green",
+    "usage": "Sports",
+    "season": "Summer",
+    "image_url": "./catalog/images/39500.jpg",
+    "rgb": [
+      76,
       91,
-      92
+      83
+    ]
+  },
+  {
+    "id": "47651",
+    "title": "Femella Women Grey Lace Dress",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Dress",
+    "articleType": "Dresses",
+    "baseColour": "Grey",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/47651.jpg",
+    "rgb": [
+      116,
+      96,
+      85
+    ]
+  },
+  {
+    "id": "51636",
+    "title": "FOSSIL Women Grey Dial Watch AM4405",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Watches",
+    "articleType": "Watches",
+    "baseColour": "Grey",
+    "usage": "Casual",
+    "season": "Winter",
+    "image_url": "./catalog/images/51636.jpg",
+    "rgb": [
+      181,
+      180,
+      180
+    ]
+  },
+  {
+    "id": "1610",
+    "title": "Reebok Navy Jacket",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Jackets",
+    "baseColour": "Navy Blue",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/1610.jpg",
+    "rgb": [
+      84,
+      77,
+      78
+    ]
+  },
+  {
+    "id": "5852",
+    "title": "ADIDAS Women Shoulder Black HandBag",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Bags",
+    "articleType": "Handbags",
+    "baseColour": "Black",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/5852.jpg",
+    "rgb": [
+      150,
+      121,
+      106
+    ]
+  },
+  {
+    "id": "11320",
+    "title": "United Colors of Benetton Men Washed Grey Jeans",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Bottomwear",
+    "articleType": "Jeans",
+    "baseColour": "Grey",
+    "usage": "Casual",
+    "season": "Fall",
+    "image_url": "./catalog/images/11320.jpg",
+    "rgb": [
+      138,
+      134,
+      119
+    ]
+  },
+  {
+    "id": "28212",
+    "title": "Ray-Ban Men Carbon Fibre Copper Sunglasses",
+    "gender": "Men",
+    "masterCategory": "Accessories",
+    "subCategory": "Eyewear",
+    "articleType": "Sunglasses",
+    "baseColour": "Copper",
+    "usage": "Casual",
+    "season": "Winter",
+    "image_url": "./catalog/images/28212.jpg",
+    "rgb": [
+      154,
+      137,
+      119
+    ]
+  },
+  {
+    "id": "50423",
+    "title": "U.S. Polo Assn. Men Navy Blue Shoes",
+    "gender": "Men",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "articleType": "Casual Shoes",
+    "baseColour": "Navy Blue",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/50423.jpg",
+    "rgb": [
+      91,
+      77,
+      77
+    ]
+  },
+  {
+    "id": "19319",
+    "title": "Nike Unisex Casual Grey Backpack",
+    "gender": "Unisex",
+    "masterCategory": "Accessories",
+    "subCategory": "Bags",
+    "articleType": "Backpacks",
+    "baseColour": "Grey",
+    "usage": "Casual",
+    "season": "Fall",
+    "image_url": "./catalog/images/19319.jpg",
+    "rgb": [
+      98,
+      105,
+      114
+    ]
+  },
+  {
+    "id": "13100",
+    "title": "ADIDAS Men Cr_Ess 3s Sltee White T-Shirts",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Tshirts",
+    "baseColour": "White",
+    "usage": "Sports",
+    "season": "Fall",
+    "image_url": "./catalog/images/13100.jpg",
+    "rgb": [
+      178,
+      153,
+      137
     ]
   },
   {
@@ -3921,162 +1830,264 @@
     "season": "Summer",
     "image_url": "./catalog/images/4446.jpg",
     "rgb": [
-      94,
-      87,
-      85
+      92,
+      86,
+      84
     ]
   },
   {
-    "id": "5616",
-    "title": "ADIDAS Men Comanche Brown Floater",
+    "id": "20173",
+    "title": "Wrangler Men Dark Purple Shirt",
     "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Sandal",
-    "articleType": "Sandals",
-    "baseColour": "Brown",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Shirts",
+    "baseColour": "Purple",
     "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/5616.jpg",
+    "season": "Winter",
+    "image_url": "./catalog/images/20173.jpg",
     "rgb": [
+      137,
       128,
-      115,
-      103
+      142
     ]
   },
   {
-    "id": "43377",
-    "title": "Reebok Men Navy Blue Coalition Sandals",
+    "id": "10088",
+    "title": "Reebok Men Racehound Silver Sports Shoes",
     "gender": "Men",
     "masterCategory": "Footwear",
-    "subCategory": "Sandal",
-    "articleType": "Sandals",
-    "baseColour": "Navy Blue",
+    "subCategory": "Shoes",
+    "articleType": "Sports Shoes",
+    "baseColour": "Silver",
+    "usage": "Sports",
+    "season": "Fall",
+    "image_url": "./catalog/images/10088.jpg",
+    "rgb": [
+      156,
+      160,
+      156
+    ]
+  },
+  {
+    "id": "35990",
+    "title": "Flying Machine Women Cotton Pink Dress",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Dress",
+    "articleType": "Dresses",
+    "baseColour": "Pink",
     "usage": "Casual",
     "season": "Summer",
-    "image_url": "./catalog/images/43377.jpg",
+    "image_url": "./catalog/images/35990.jpg",
     "rgb": [
-      105,
-      89,
-      88
+      202,
+      81,
+      108
     ]
   },
   {
-    "id": "4647",
-    "title": "ADIDAS Men Neo Feather Lead Red Sandal",
+    "id": "21678",
+    "title": "Fossil Men Silver-Toned Dial Chronograph Watch CH2686",
     "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Sandal",
-    "articleType": "Sandals",
-    "baseColour": "Blue",
+    "masterCategory": "Accessories",
+    "subCategory": "Watches",
+    "articleType": "Watches",
+    "baseColour": "Silver",
+    "usage": "Casual",
+    "season": "Winter",
+    "image_url": "./catalog/images/21678.jpg",
+    "rgb": [
+      200,
+      186,
+      170
+    ]
+  },
+  {
+    "id": "25032",
+    "title": "Nike Men Black Puffer Jacket",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Jackets",
+    "baseColour": "Black",
+    "usage": "Sports",
+    "season": "Fall",
+    "image_url": "./catalog/images/25032.jpg",
+    "rgb": [
+      82,
+      90,
+      91
+    ]
+  },
+  {
+    "id": "9176",
+    "title": "Locomotive Men Barney Grey Jeans",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Bottomwear",
+    "articleType": "Jeans",
+    "baseColour": "Grey",
+    "usage": "Casual",
+    "season": "Fall",
+    "image_url": "./catalog/images/9176.jpg",
+    "rgb": [
+      115,
+      116,
+      116
+    ]
+  },
+  {
+    "id": "28573",
+    "title": "Nike Women Air Scoop Pink T-shirt",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Tshirts",
+    "baseColour": "Pink",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/28573.jpg",
+    "rgb": [
+      222,
+      61,
+      136
+    ]
+  },
+  {
+    "id": "19852",
+    "title": "U.S. Polo Assn. Men Solid Pink Shirt",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Shirts",
+    "baseColour": "Pink",
+    "usage": "Casual",
+    "season": "Fall",
+    "image_url": "./catalog/images/19852.jpg",
+    "rgb": [
+      185,
+      130,
+      142
+    ]
+  },
+  {
+    "id": "48482",
+    "title": "French Connection Women Red Dress",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Dress",
+    "articleType": "Dresses",
+    "baseColour": "Red",
+    "usage": "Casual",
+    "season": "Winter",
+    "image_url": "./catalog/images/48482.jpg",
+    "rgb": [
+      141,
+      68,
+      63
+    ]
+  },
+  {
+    "id": "31443",
+    "title": "Nike Women Football Red Jacket",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Jackets",
+    "baseColour": "Red",
     "usage": "Sports",
     "season": "Summer",
-    "image_url": "./catalog/images/4647.jpg",
+    "image_url": "./catalog/images/31443.jpg",
     "rgb": [
-      90,
-      84,
-      88
-    ]
-  },
-  {
-    "id": "34839",
-    "title": "ADIDAS Men Recovery Slide Navy Blue Sandals",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Sandal",
-    "articleType": "Sandals",
-    "baseColour": "Navy Blue",
-    "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/34839.jpg",
-    "rgb": [
-      111,
-      119,
+      218,
+      69,
       95
     ]
   },
   {
-    "id": "13925",
-    "title": "Nike Men Solarsoft Slide Red Slippers",
+    "id": "22326",
+    "title": "John Players Men Blue Striped Polo T-Shirt",
     "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Sandal",
-    "articleType": "Sandals",
-    "baseColour": "Red",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/13925.jpg",
-    "rgb": [
-      179,
-      111,
-      115
-    ]
-  },
-  {
-    "id": "15311",
-    "title": "ADIDAS Men Hispana M Beige Sandals",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Sandal",
-    "articleType": "Sandals",
-    "baseColour": "Beige",
-    "usage": "Casual",
-    "season": "Fall",
-    "image_url": "./catalog/images/15311.jpg",
-    "rgb": [
-      147,
-      138,
-      125
-    ]
-  },
-  {
-    "id": "3583",
-    "title": "ADIDAS Men's Blue White Flip Flop",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Sandal",
-    "articleType": "Sandals",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Tshirts",
     "baseColour": "Blue",
     "usage": "Casual",
-    "season": "Summer",
-    "image_url": "./catalog/images/3583.jpg",
+    "season": "Fall",
+    "image_url": "./catalog/images/22326.jpg",
     "rgb": [
-      123,
-      128,
-      140
+      129,
+      117,
+      128
     ]
   },
   {
-    "id": "15253",
-    "title": "ADIDAS Originals Men Adi Sun M White Slippers",
+    "id": "29288",
+    "title": "Wrangler Men Griffith Black Shirt",
     "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Sandal",
-    "articleType": "Sandals",
-    "baseColour": "White",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Shirts",
+    "baseColour": "Black",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/29288.jpg",
+    "rgb": [
+      99,
+      100,
+      101
+    ]
+  },
+  {
+    "id": "37912",
+    "title": "Mineral Women Floral Orange Dress",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Dress",
+    "articleType": "Dresses",
+    "baseColour": "Orange",
+    "usage": "Casual",
+    "season": "Summer",
+    "image_url": "./catalog/images/37912.jpg",
+    "rgb": [
+      190,
+      134,
+      119
+    ]
+  },
+  {
+    "id": "17629",
+    "title": "ADIDAS Men Solid Blue Jacket",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Jackets",
+    "baseColour": "Blue",
     "usage": "Casual",
     "season": "Fall",
-    "image_url": "./catalog/images/15253.jpg",
+    "image_url": "./catalog/images/17629.jpg",
     "rgb": [
-      216,
-      215,
-      211
+      135,
+      149,
+      165
     ]
   },
   {
-    "id": "6729",
-    "title": "Puma Men Pumpom Olive Black Floater",
-    "gender": "Men",
-    "masterCategory": "Footwear",
-    "subCategory": "Sandal",
-    "articleType": "Sandals",
-    "baseColour": "Green",
+    "id": "58576",
+    "title": "Puma Women Yellow T-shirt",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "articleType": "Tshirts",
+    "baseColour": "Yellow",
     "usage": "Casual",
-    "season": "Winter",
-    "image_url": "./catalog/images/6729.jpg",
+    "season": "Summer",
+    "image_url": "./catalog/images/58576.jpg",
     "rgb": [
-      72,
-      71,
-      68
+      159,
+      144,
+      90
     ]
   }
 ]

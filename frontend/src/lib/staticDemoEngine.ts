@@ -346,9 +346,10 @@ export async function runStaticSearch(params: {
     qVec = imgVec ?? txtVec;
   }
 
+  const hasQuery = Boolean(qVec);
   const scored = CATALOG_ITEMS.map((item, idx) => ({
     item,
-    score: qVec ? dot(qVec, CATALOG_VECS[idx]) : 1.0,
+    score: qVec ? dot(qVec, CATALOG_VECS[idx]) : undefined,
   }))
     .filter(({ item }) => {
       if (params.gender && item.gender.toLowerCase() !== params.gender.toLowerCase()) return false;
@@ -356,11 +357,11 @@ export async function runStaticSearch(params: {
       if (params.baseColour && item.baseColour.toLowerCase() !== params.baseColour.toLowerCase()) return false;
       return true;
     })
-    .sort((a, b) => b.score - a.score)
+    .sort((a, b) => (hasQuery ? (b.score ?? 0) - (a.score ?? 0) : 0))
     .slice(0, params.top_k ?? 12)
     .map(({ item, score }, i) => ({
       ...item,
-      score: Math.round(score * 1000000) / 1000000,
+      score: score !== undefined ? Math.round(score * 1000000) / 1000000 : undefined,
       rank: i + 1,
     }));
 

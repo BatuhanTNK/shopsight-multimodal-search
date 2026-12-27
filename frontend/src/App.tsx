@@ -55,8 +55,8 @@ export default function App() {
     colours: string[];
   }>({ genders: [], categories: [], colours: [] });
 
-  // Search state
-  const [queryText, setQueryText] = useState("lacivert erkek gömlek");
+  // Search state (start empty to display 12 diverse categories across the full catalog)
+  const [queryText, setQueryText] = useState("");
   const [searchMode, setSearchMode] = useState<SearchMode>("hybrid");
   const [alpha, setAlpha] = useState(0.6);
   const [attachment, setAttachment] = useState<AttachedMedia | null>(null);
@@ -113,7 +113,7 @@ export default function App() {
       }
     }
     bootstrap();
-    runSearch({ queryTextOverride: "lacivert erkek gömlek", modeOverride: "text" });
+    runSearch({ queryTextOverride: "", modeOverride: "hybrid", attachmentOverride: null });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -379,6 +379,28 @@ export default function App() {
 
                   {/* Preset query pills */}
                   <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setQueryText("");
+                        setAttachment(null);
+                        setSearchMode("hybrid");
+                        setFilterGender("");
+                        setFilterCategory("");
+                        setFilterColour("");
+                        runSearch({
+                          queryTextOverride: "",
+                          modeOverride: "hybrid",
+                          attachmentOverride: null,
+                          genderOverride: "",
+                          categoryOverride: "",
+                          colourOverride: "",
+                        });
+                      }}
+                      className="rounded-full border border-[#1d7347]/40 bg-[#eef7f2] px-3 py-1 text-[11px] font-semibold text-[#175c39] transition hover:bg-[#d6ede0] dark:border-[#2a9d63]/50 dark:bg-[#13261c] dark:text-[#6fe0a4]"
+                    >
+                      Tüm Vitrin (12 Kategori)
+                    </button>
                     {PRESET_QUERIES.map((q) => (
                       <button
                         key={q}

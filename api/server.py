@@ -442,10 +442,18 @@ def search_products(req: SearchRequest) -> dict[str, Any]:
         elif txt_vec is not None:
             results = STATE.engine.search(txt_vec, top_k=req.top_k, filters=filters or None)
         else:
-            results = STATE.engine.metadata.head(req.top_k).to_dict(orient="records")  # type: ignore[union-attr]
-            for i, r in enumerate(results, start=1):
-                r["score"] = 1.0
-                r["rank"] = i
+            df = STATE.engine.metadata
+            if df is None:
+                results = []
+            else:
+                if filters:
+                    mask = pd.Series(True, index=df.index)
+                    for col, expected in filters.items():
+                        mask &= df[col].astype(str).str.strip().str.lower() == str(expected).strip().lower()
+                    df = df.loc[mask]
+                results = df.head(req.top_k).to_dict(orient="records")
+                for i, r in enumerate(results, start=1):
+                    r["rank"] = i
 
     latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
     return {

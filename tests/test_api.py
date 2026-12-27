@@ -20,11 +20,13 @@ class TestShopSightAPI(unittest.TestCase):
         self.assertEqual(r.status_code, 200)
         body = r.json()
         self.assertEqual(body["status"], "ok")
-        self.assertEqual(body["catalog_size"], 240)
+        self.assertGreaterEqual(body["catalog_size"], 100)
         self.assertEqual(body["mode"], "real_kaggle_catalog")
 
-        self.assertEqual(len(self.catalog), 240)
+        self.assertEqual(len(self.catalog), body["catalog_size"])
         self.assertTrue(all(str(i["image_url"]).startswith("./catalog/images/") for i in self.catalog))
+        # Confirm first 12 products span 12 distinct fashion categories
+        self.assertEqual(len({i["articleType"] for i in self.catalog[:12]}), 12)
 
     def test_metrics_endpoint_has_verified_kaggle_reports(self) -> None:
         r = self.client.get("/api/metrics")

@@ -4,6 +4,8 @@ export interface ProductItem {
   id: string;
   title: string;
   productDisplayName?: string;
+  domain?: string;
+  source?: string;
   gender: string;
   masterCategory: string;
   subCategory: string;

@@ -8,7 +8,20 @@ interface ProductCardProps {
   onAuditMismatch: (item: ProductItem) => void;
 }
 
+const DOMAIN_LABELS: Record<string, string> = {
+  Electronics: "Elektronik",
+  Fashion: "Moda",
+  "Home & Kitchen": "Ev & Yaşam",
+  "Beauty & Care": "Kozmetik",
+};
+
 export function ProductCard({ item, onFindSimilar, onAuditMismatch }: ProductCardProps) {
+  const domainLabel = DOMAIN_LABELS[item.domain ?? "Fashion"] ?? item.domain ?? "Moda";
+  const subtitle =
+    item.gender && item.gender !== "Unisex"
+      ? `${item.articleType} · ${item.baseColour} · ${item.gender}`
+      : `${item.articleType} · ${item.baseColour}`;
+
   return (
     <div className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200/80 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-md hover:shadow-zinc-900/5 dark:border-zinc-800/90 dark:bg-[#141618] dark:hover:border-zinc-700">
       <div className="relative aspect-[4/5] overflow-hidden bg-white p-3">
@@ -25,6 +38,10 @@ export function ProductCard({ item, onFindSimilar, onAuditMismatch }: ProductCar
           </div>
         )}
 
+        <span className="absolute left-2.5 top-2.5 rounded-full border border-zinc-200/80 bg-white/90 px-2 py-0.5 text-[10px] font-semibold text-zinc-600 backdrop-blur-sm">
+          {domainLabel}
+        </span>
+
         {item.score !== undefined && (
           <span className="absolute right-2.5 top-2.5 rounded-full bg-zinc-900/85 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-white backdrop-blur-sm">
             {formatPct(Math.max(0, Math.min(1, item.score)), 0)}
@@ -37,7 +54,7 @@ export function ProductCard({ item, onFindSimilar, onAuditMismatch }: ProductCar
           {item.title}
         </h3>
         <p className="mt-0.5 truncate text-xs text-zinc-500 dark:text-zinc-400">
-          {item.articleType} · {item.baseColour} · {item.gender}
+          {subtitle}
         </p>
 
         <div className="mt-3 flex items-center gap-2">

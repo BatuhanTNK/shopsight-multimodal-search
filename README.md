@@ -1,12 +1,17 @@
 # ShopSight — Multimodal E-Ticaret Arama ve Uyumsuzluk Tespit Motoru
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages%20(123%20HD%20SKUs)-1d7347)](https://batuhantnk.github.io/shopsight-multimodal-search/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages%20(209%20HD%20SKUs)-1d7347)](https://batuhantnk.github.io/shopsight-multimodal-search/)
 ![CI](https://github.com/BatuhanTNK/shopsight-multimodal-search/actions/workflows/ci.yml/badge.svg)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
-**Canlı Demo (HD Gerçek Kaggle Fotoğrafları):** [batuhantnk.github.io/shopsight-multimodal-search](https://batuhantnk.github.io/shopsight-multimodal-search/) · Hugging Face Space: [huggingface.co/spaces/MaesTo41/shopsight](https://huggingface.co/spaces/MaesTo41/shopsight)
+**Canlı Demo (Multi-Domain HD Gerçek Kaggle Fotoğrafları):** [batuhantnk.github.io/shopsight-multimodal-search](https://batuhantnk.github.io/shopsight-multimodal-search/) · Hugging Face Space: [huggingface.co/spaces/MaesTo41/shopsight](https://huggingface.co/spaces/MaesTo41/shopsight)
 
-**ShopSight**, `paramaggarwal/fashion-product-images-small` (**44.419 gerçek e-ticaret ürünü**) üzerinde geliştirilen; **SigLIP (`google/siglip-base-patch16-224`)**, **Contrastive Fine-Tuning**, **FAISS** ve **21st.dev tasarım dilinde React + FastAPI web demosu** içeren uçtan uca portföy projesidir. Canlı web demosu 12 farklı kategoriden **123 adet crisp `420×560` HD ürün fotoğrafı** (`paramaggarwal/fashion-product-images-dataset` orijinal `1800×2400` stüdyo çekimlerinden optimize edildi) ve gerçek Kaggle GPU değerlendirme raporlarını içerir.
+**ShopSight**, uçtan uca portföy **Multi-Domain E-Ticaret Görsel Arama & İlan Uyumsuzluk Denetimi** projesidir. **SigLIP (`google/siglip-base-patch16-224`)**, **Contrastive Fine-Tuning**, **FAISS** ve sadeleştirilmiş **React + Vite + Tailwind CSS + FastAPI** web demosu içerir:
+- **Moda (`Fashion`):** 123 adet crisp `420×560` HD stüdyo fotoğrafı (`paramaggarwal/fashion-product-images-dataset`, `1800×2400` kaynağından optimize edildi; Kaggle GPU eğitim/benchmark seti: 44.419 ürün).
+- **Elektronik (`Electronics`):** 44 HD ürün — Kulaklık, Hoparlör, Kamera, Akıllı Cihazlar (`lokeshparab/amazon-products-dataset`).
+- **Ev & Yaşam (`Home & Kitchen`):** 22 HD ürün — Mutfak Aletleri, Ev Dekor & Mobilya.
+- **Kozmetik (`Beauty & Care`):** 20 HD ürün — Cilt Bakımı, Makyaj & Parfüm.
+- **Toplam Canlı Katalog:** 4 alan ve 20 ürün tipinden **209 adet doğrulanmış HD ürün fotoğrafı** (~5.2 MB).
 
 ## Doğrulanmış Kaggle GPU Sonuçları (`4.445` test örneği)
 
@@ -43,6 +48,7 @@
   - `01_gpu_and_data_check/` — Kaggle T4 x2 GPU donanım ve veri seti kontrolü.
   - `02_baseline_siglip_faiss/` — Zero-Shot `google/siglip-base-patch16-224` + FAISS baseline benchmark.
   - `03_finetune_siglip_contrastive/` — Hızlandırılmış seçici katmanlı Contrastive Fine-Tuning eğitimi (`num_workers=4`, ön-tokenize metin, hızlı PIL/NumPy ön işleme).
+  - `04_multidomain_siglip/` — Moda + Elektronik + Ev & Yaşam + Kozmetik birleşik **Multi-Domain** SigLIP eğitim ve alan bazlı değerlendirme kerneli (Kaggle `GPU T4 x2` için hazır).
 - `outputs/` — Doğrulanmış Kaggle JSON raporları (`02_baseline_siglip_faiss/` ve `03_finetune_siglip/`).
 
 ## Canlı Web Demosunu Başlatma
@@ -71,7 +77,7 @@ Canlı demo, sıfır maliyet ve anlık açılış için `VITE_STATIC_DEMO=true` 
 - Space sayfası: [https://huggingface.co/spaces/MaesTo41/shopsight](https://huggingface.co/spaces/MaesTo41/shopsight)
 - Doğrudan uygulama: [https://maesto41-shopsight.static.hf.space/](https://maesto41-shopsight.static.hf.space/)
 
-*(İstemci tarafı `staticDemoEngine.ts` aynı 24 ürünlük stüdyo kataloğunu, Türkçe/İngilizce arama motorunu, uyumsuzluk denetimini ve gerçek Kaggle GPU JSON raporlarını tarayıcıda çalıştırır. Tam FastAPI + FAISS Docker sunucusu da yukarıdaki `docker compose up --build` komutuyla ve GitHub Actions CI ile doğrulanmıştır.)*
+*(İstemci tarafı `staticDemoEngine.ts` aynı 209 ürünlük Multi-Domain HD kataloğunu, Türkçe/İngilizce arama motorunu, alanlar arası uyumsuzluk denetimini ve gerçek Kaggle GPU JSON raporlarını tarayıcıda çalıştırır. Tam FastAPI + FAISS Docker sunucusu da yukarıdaki `docker compose up --build` komutuyla ve GitHub Actions CI ile doğrulanmıştır.)*
 
 ## Yerel Testler
 ```powershell

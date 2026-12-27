@@ -36,7 +36,7 @@ export function LiquidMultimodalInput({
   onSubmit,
   onClear,
   loading = false,
-  placeholder = "Ne arıyorsun? Örn: kırmızı elbise, nike ayakkabı, saat...",
+  placeholder = "Ne arıyorsun? Örn: bluetooth kulaklık, kahve makinesi, kırmızı elbise, serum...",
 }: LiquidMultimodalInputProps) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [dragging, setDragging] = useState(false);

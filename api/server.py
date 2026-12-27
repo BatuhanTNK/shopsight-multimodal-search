@@ -1,8 +1,9 @@
-"""ShopSight FastAPI Backend: Multimodal Search, Mismatch Audit & Benchmark Lab API.
+"""ShopSight FastAPI Backend: Multi-Domain Multimodal Search, Mismatch Audit & Benchmark Lab API.
 
-Serves the curated 240-SKU real Kaggle fashion product catalog (real JPG photography,
-real metadata, real extracted foreground RGB pixels) backed by VectorSearchEngine
-(FAISS / NumPy cosine similarity), alongside verified Kaggle GPU benchmark reports.
+Serves the curated multi-domain real Kaggle product catalog (Fashion + Electronics +
+Home & Kitchen + Beauty & Care, crisp HD JPG photography, real metadata, extracted
+foreground RGB pixels) backed by VectorSearchEngine (FAISS / NumPy cosine similarity),
+alongside verified Kaggle GPU benchmark reports.
 """
 
 from __future__ import annotations
@@ -74,7 +75,7 @@ SYNONYMS: dict[str, list[str]] = {
     "yesil": ["green", "olive"],
     "haki": ["olive"],
     "bej": ["beige", "cream"],
-    "krem": ["cream", "beige"],
+    "krem": ["cream", "beige", "moisturizer", "lotion", "skincare"],
     "gri": ["grey", "silver"],
     "gümüş": ["silver", "grey"],
     "gumus": ["silver", "grey"],
@@ -126,6 +127,91 @@ SYNONYMS: dict[str, list[str]] = {
     "klasik": ["formal"],
     "ofis": ["formal"],
     "parti": ["party"],
+    # Multi-domain macro aliases
+    "moda": ["fashion", "apparel", "footwear"],
+    "giyim": ["fashion", "apparel"],
+    "kıyafet": ["fashion", "apparel"],
+    "kiyafet": ["fashion", "apparel"],
+    # Electronics
+    "elektronik": ["electronics", "tech"],
+    "teknoloji": ["electronics", "tech"],
+    "kulaklık": ["headphones", "headphone", "earphone", "earphones", "earbud", "earbuds", "headset", "neckband", "audio"],
+    "kulaklik": ["headphones", "headphone", "earphone", "earphones", "earbud", "earbuds", "headset", "neckband", "audio"],
+    "earbud": ["headphones", "earbuds"],
+    "earbuds": ["headphones", "earbud"],
+    "earphone": ["headphones", "earphones"],
+    "earphones": ["headphones", "earphone"],
+    "headset": ["headphones"],
+    "headphone": ["headphones"],
+    "hoparlör": ["speakers", "speaker", "soundbar", "audio"],
+    "hoparlor": ["speakers", "speaker", "soundbar", "audio"],
+    "speaker": ["speakers"],
+    "soundbar": ["speakers"],
+    "kamera": ["cameras", "camera", "dslr", "webcam", "photography"],
+    "camera": ["cameras"],
+    "fotoğraf": ["cameras", "photography"],
+    "fotograf": ["cameras", "photography"],
+    "klavye": ["keyboard", "smart devices"],
+    "keyboard": ["keyboard", "smart devices"],
+    "mouse": ["mouse", "smart devices"],
+    "fare": ["mouse", "smart devices"],
+    "akıllı": ["smart", "smartwatch", "smart devices"],
+    "akilli": ["smart", "smartwatch", "smart devices"],
+    "kablosuz": ["wireless", "bluetooth"],
+    "bluetooth": ["bluetooth", "wireless", "headphones", "speakers"],
+    "bilgisayar": ["laptop", "monitor", "keyboard", "mouse", "smart devices"],
+    "laptop": ["laptop", "smart devices"],
+    "tablet": ["tablet", "smart devices"],
+    "şarj": ["power bank", "smart devices"],
+    "sarj": ["power bank", "smart devices"],
+    "powerbank": ["power bank", "smart devices"],
+    "monitör": ["monitor", "smart devices"],
+    "monitor": ["monitor", "smart devices"],
+    # Home & Kitchen
+    "ev": ["home", "home & kitchen", "home decor"],
+    "yaşam": ["home", "home & kitchen"],
+    "yasam": ["home", "home & kitchen"],
+    "mutfak": ["kitchen", "kitchen appliances", "home & kitchen"],
+    "kitchen": ["kitchen", "kitchen appliances", "home & kitchen"],
+    "kahve": ["coffee", "espresso", "kettle", "kitchen appliances"],
+    "coffee": ["coffee", "espresso", "kitchen appliances"],
+    "kettle": ["kettle", "kitchen appliances"],
+    "su": ["kettle"],
+    "blender": ["blender", "mixer", "grinder", "kitchen appliances"],
+    "mikser": ["mixer", "blender", "grinder", "kitchen appliances"],
+    "tost": ["toaster", "sandwich", "kitchen appliances"],
+    "dekor": ["home decor", "decor", "lamp", "vase", "clock"],
+    "dekorasyon": ["home decor", "decor", "lamp", "vase", "clock"],
+    "lamba": ["lamp", "home decor"],
+    "aydınlatma": ["lamp", "home decor"],
+    "aydinlatma": ["lamp", "home decor"],
+    "mobilya": ["furniture", "chair", "desk", "table", "shelf", "home decor"],
+    "sandalye": ["chair", "stool", "home decor"],
+    "koltuk": ["chair", "stool", "home decor"],
+    "masa": ["desk", "table", "home decor"],
+    "fırın": ["air fryer", "kitchen appliances"],
+    "firin": ["air fryer", "kitchen appliances"],
+    "airfryer": ["air fryer", "kitchen appliances"],
+    "elektrikli": ["electric", "appliances", "kitchen appliances"],
+    # Beauty & Care
+    "kozmetik": ["beauty", "beauty & care", "skincare", "makeup", "fragrance"],
+    "güzellik": ["beauty", "beauty & care", "skincare", "makeup"],
+    "guzellik": ["beauty", "beauty & care", "skincare", "makeup"],
+    "bakım": ["beauty", "skincare", "cream", "serum"],
+    "bakim": ["beauty", "skincare", "cream", "serum"],
+    "cilt": ["skincare", "serum", "cream", "moisturizer", "cleanser", "face"],
+    "serum": ["serum", "skincare"],
+    "nemlendirici": ["moisturizer", "lotion", "cream", "skincare"],
+    "makyaj": ["makeup", "lipstick", "foundation", "mascara", "palette", "eyeshadow"],
+    "ruj": ["lipstick", "lip", "makeup"],
+    "fondöten": ["foundation", "makeup"],
+    "fondoten": ["foundation", "makeup"],
+    "parfüm": ["perfume", "fragrance", "eau", "parfum"],
+    "parfum": ["perfume", "fragrance", "eau", "parfum"],
+    "şampuan": ["shampoo", "conditioner", "skincare"],
+    "sampuan": ["shampoo", "conditioner", "skincare"],
+    "saç": ["shampoo", "conditioner", "oil", "hair"],
+    "sac": ["shampoo", "conditioner", "oil", "hair"],
 }
 
 
@@ -145,9 +231,10 @@ def _tokenize(text: str) -> set[str]:
 
 
 class SemanticSpace:
-    """Dynamic cosine embedding space built from the real 240-SKU Kaggle catalog + real RGB."""
+    """Dynamic cosine embedding space built from the real multi-domain Kaggle catalog + real RGB."""
 
     def __init__(self, items: list[dict[str, Any]]) -> None:
+        self.domains = sorted({str(x.get("domain") or "Fashion").lower() for x in items})
         self.master_cats = sorted({str(x.get("masterCategory", "")).lower() for x in items if x.get("masterCategory")})
         self.sub_cats = sorted({str(x.get("subCategory", "")).lower() for x in items if x.get("subCategory")})
         self.article_types = sorted({str(x.get("articleType", "")).lower() for x in items if x.get("articleType")})
@@ -164,7 +251,8 @@ class SemanticSpace:
         self.title_tokens = sorted(t for t, c in token_freq.items() if c >= 1 and len(t) >= 3)
 
         keys = (
-            [f"cat:{c}" for c in self.master_cats]
+            [f"dom:{d}" for d in self.domains]
+            + [f"cat:{c}" for c in self.master_cats]
             + [f"sub:{s}" for s in self.sub_cats]
             + [f"art:{a}" for a in self.article_types]
             + [f"col:{c}" for c in self.colours]
@@ -178,6 +266,7 @@ class SemanticSpace:
 
     def encode_product(self, item: dict[str, Any]) -> np.ndarray:
         vec = np.zeros(self.dim, dtype=np.float32)
+        dm = str(item.get("domain") or "Fashion").lower()
         mc = str(item.get("masterCategory", "")).lower()
         sc = str(item.get("subCategory", "")).lower()
         at = str(item.get("articleType", "")).lower()
@@ -185,6 +274,8 @@ class SemanticSpace:
         ge = str(item.get("gender", "")).lower()
         us = str(item.get("usage", "")).lower()
 
+        if f"dom:{dm}" in self.dim_index:
+            vec[self.dim_index[f"dom:{dm}"]] = 1.6
         if f"cat:{mc}" in self.dim_index:
             vec[self.dim_index[f"cat:{mc}"]] = 1.5
         if f"sub:{sc}" in self.dim_index:
@@ -214,15 +305,20 @@ class SemanticSpace:
         tokens = _tokenize(text)
         vec = np.zeros(self.dim, dtype=np.float32)
 
+        for dm in self.domains:
+            parts = [p for p in dm.replace("&", " ").split() if len(p) >= 3]
+            if dm in tokens or (parts and all(p in tokens for p in parts)) or any(p in tokens and len(p) >= 4 for p in parts):
+                vec[self.dim_index[f"dom:{dm}"]] = 1.8
         for mc in self.master_cats:
-            if mc in tokens:
+            parts = [p for p in mc.replace("&", " ").split() if len(p) >= 3]
+            if mc in tokens or (parts and any(p in tokens and len(p) >= 4 for p in parts)):
                 vec[self.dim_index[f"cat:{mc}"]] = 1.5
         for sc in self.sub_cats:
-            if sc in tokens or any(p in tokens for p in sc.split()):
+            if sc in tokens or any(p in tokens and len(p) >= 4 for p in sc.replace("&", " ").split()):
                 vec[self.dim_index[f"sub:{sc}"]] = 1.2
         for at in self.article_types:
-            parts = at.split()
-            if at in tokens or all(p in tokens for p in parts) or (len(parts) == 1 and parts[0].rstrip("s") in tokens):
+            parts = [p for p in at.replace("&", " ").split() if p]
+            if at in tokens or (parts and all(p in tokens for p in parts)) or (len(parts) == 1 and parts[0].rstrip("s") in tokens):
                 vec[self.dim_index[f"art:{at}"]] = 2.8
             elif any(p in tokens and len(p) >= 4 for p in parts):
                 vec[self.dim_index[f"art:{at}"]] = max(vec[self.dim_index[f"art:{at}"]], 1.8)
@@ -313,10 +409,10 @@ class ShopSightState:
         for item in items:
             row = dict(item)
             row["id"] = str(row["id"])
+            row["domain"] = str(row.get("domain") or "Fashion")
             row["productDisplayName"] = row["title"]
-            # Drop rgb list from CSV-friendly metadata serialization if desired; keep minimal clean dict
             rows.append(row)
-            vecs.append(self.space.encode_product(item))
+            vecs.append(self.space.encode_product(row))
 
         meta = pd.DataFrame(rows)
         embs = np.vstack(vecs).astype(np.float32)
@@ -343,6 +439,7 @@ class SearchRequest(BaseModel):
     mode: str = Field(default="hybrid", pattern="^(visual|text|hybrid)$")
     alpha: float = Field(default=0.6, ge=0.0, le=1.0)
     top_k: int = Field(default=12, ge=1, le=40)
+    domain: str | None = None
     gender: str | None = None
     masterCategory: str | None = None
     baseColour: str | None = None
@@ -379,6 +476,7 @@ def get_catalog() -> dict[str, Any]:
         "total": int(len(meta)),
         "items": meta.to_dict(orient="records"),
         "filters": {
+            "domains": sorted(meta["domain"].dropna().astype(str).unique().tolist()),
             "genders": sorted(meta["gender"].dropna().astype(str).unique().tolist()),
             "categories": sorted(meta["masterCategory"].dropna().astype(str).unique().tolist()),
             "colours": sorted(meta["baseColour"].dropna().astype(str).unique().tolist()),
@@ -419,6 +517,8 @@ def search_products(req: SearchRequest) -> dict[str, Any]:
     txt_vec = STATE.space.encode_text(req.query_text) if req.query_text.strip() else None
 
     filters: dict[str, str] = {}
+    if req.domain:
+        filters["domain"] = req.domain
     if req.gender:
         filters["gender"] = req.gender
     if req.masterCategory:
@@ -426,20 +526,26 @@ def search_products(req: SearchRequest) -> dict[str, Any]:
     if req.baseColour:
         filters["baseColour"] = req.baseColour
 
+    has_query = False
     if req.mode == "visual":
         if img_vec is None:
             raise HTTPException(status_code=400, detail="Visual search requires a sample product or uploaded image.")
+        has_query = True
         results = STATE.engine.search(img_vec, top_k=req.top_k, filters=filters or None)
     elif req.mode == "text":
         if txt_vec is None:
             raise HTTPException(status_code=400, detail="Text search requires query_text.")
+        has_query = True
         results = STATE.engine.search(txt_vec, top_k=req.top_k, filters=filters or None)
     else:
         if img_vec is not None and txt_vec is not None:
+            has_query = True
             results = STATE.engine.hybrid_search(img_vec, txt_vec, alpha=req.alpha, top_k=req.top_k, filters=filters or None)
         elif img_vec is not None:
+            has_query = True
             results = STATE.engine.search(img_vec, top_k=req.top_k, filters=filters or None)
         elif txt_vec is not None:
+            has_query = True
             results = STATE.engine.search(txt_vec, top_k=req.top_k, filters=filters or None)
         else:
             df = STATE.engine.metadata
@@ -454,6 +560,12 @@ def search_products(req: SearchRequest) -> dict[str, Any]:
                 results = df.head(req.top_k).to_dict(orient="records")
                 for i, r in enumerate(results, start=1):
                     r["rank"] = i
+
+    if has_query and results:
+        filtered = [r for r in results if float(r.get("score", 0.0)) > 0.05]
+        results = filtered if filtered else results[:1]
+        for i, r in enumerate(results, start=1):
+            r["rank"] = i
 
     latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
     return {
@@ -491,14 +603,15 @@ def audit_mismatch(req: MismatchRequest) -> dict[str, Any]:
     raw_cos = float(np.clip(np.dot(img_vec, txt_vec), 0.0, 1.0))
 
     seller_tokens = _tokenize(combined)
+    actual_domain = str(product_meta.get("domain") or "Fashion").lower()
     actual_colour = str(product_meta.get("baseColour", "")).lower()
     actual_cat = str(product_meta.get("masterCategory", "")).lower()
     actual_art = str(product_meta.get("articleType", "")).lower()
 
-    # Colour signal
+    # Colour signal (keep neutral 0.72 when seller omits colour word, e.g. Electronics/Beauty titles)
     mentioned_colours = {c for c in STATE.space.colours if c in seller_tokens or all(p in seller_tokens for p in c.split())}
     if not mentioned_colours:
-        colour_signal = 0.65
+        colour_signal = 0.72
         colour_note = "Başlıkta açık renk belirtilmemiş (nötr)."
     elif actual_colour in mentioned_colours or any(part in seller_tokens for part in actual_colour.split()):
         colour_signal = 0.96
@@ -507,23 +620,50 @@ def audit_mismatch(req: MismatchRequest) -> dict[str, Any]:
         colour_signal = 0.14
         colour_note = f"Renk uyuşmazlığı: görsel '{product_meta.get('baseColour')}', satıcı '{', '.join(sorted(mentioned_colours))}'."
 
-    # Category / articleType signal
+    # Domain + category / articleType signal
+    mentioned_domains = {
+        d for d in STATE.space.domains
+        if d in seller_tokens
+        or any(p in seller_tokens and len(p) >= 4 for p in d.replace("&", " ").split())
+    }
     mentioned_arts = {
         a for a in STATE.space.article_types
-        if a in seller_tokens or all(p in seller_tokens for p in a.split())
+        if a in seller_tokens or all(p in seller_tokens for p in a.replace("&", " ").split())
     }
-    if actual_art and (actual_art in mentioned_arts or all(p in seller_tokens for p in actual_art.split())):
+    conflicting_domains = {d for d in mentioned_domains if d != actual_domain}
+    conflicting_arts = {a for a in mentioned_arts if a != actual_art}
+
+    if actual_art and (actual_art in mentioned_arts or all(p in seller_tokens for p in actual_art.replace("&", " ").split())):
         category_signal = 0.95
-        category_note = f"Ürün tipi uyumlu: '{product_meta.get('articleType')}'."
-    elif actual_cat and actual_cat in seller_tokens:
+        category_note = f"Ürün tipi uyumlu: '{product_meta.get('articleType')}' ({product_meta.get('domain')})."
+    elif conflicting_domains and not (actual_domain in mentioned_domains):
+        category_signal = 0.10
+        category_note = (
+            f"Alan uyuşmazlığı: görsel '{product_meta.get('domain')} / {product_meta.get('articleType')}', "
+            f"satıcı '{', '.join(sorted(conflicting_domains))}'."
+        )
+    elif conflicting_arts:
+        category_signal = 0.10
+        category_note = (
+            f"Kategori uyuşmazlığı: görsel '{product_meta.get('articleType')}', "
+            f"satıcı '{', '.join(sorted(conflicting_arts))}'."
+        )
+    elif actual_cat and (actual_cat in seller_tokens or any(p in seller_tokens and len(p) >= 4 for p in actual_cat.replace("&", " ").split())):
         category_signal = 0.72
         category_note = f"Ana kategori uyumlu ({product_meta.get('masterCategory')}), alt tip farklı."
-    elif not mentioned_arts:
-        category_signal = 0.60
-        category_note = "Satıcı başlığında net ürün tipi saptanmadı."
+    elif actual_domain in mentioned_domains:
+        category_signal = 0.78
+        category_note = f"Alan uyumlu ({product_meta.get('domain')})."
     else:
-        category_signal = 0.12
-        category_note = f"Kategori uyuşmazlığı: görsel '{product_meta.get('articleType')}', satıcı '{', '.join(sorted(mentioned_arts))}'."
+        # Check whether the seller title shares meaningful descriptor tokens with the actual product title
+        actual_title_tokens = {t for t in _tokenize(str(product_meta.get("title", ""))) if len(t) >= 4}
+        overlap = seller_tokens & actual_title_tokens
+        if len(overlap) >= 2:
+            category_signal = 0.88
+            category_note = f"Başlık anahtar kelimeleri '{product_meta.get('articleType')}' ürünüyle örtüşüyor."
+        else:
+            category_signal = 0.55
+            category_note = "Satıcı başlığında net ürün tipi saptanmadı."
 
     score = float(np.clip(0.50 * raw_cos + 0.25 * category_signal + 0.25 * colour_signal, 0.0, 1.0))
     threshold = 0.55
@@ -552,6 +692,7 @@ def audit_mismatch(req: MismatchRequest) -> dict[str, Any]:
         "product": {
             "id": product_meta.get("id"),
             "title": product_meta.get("title"),
+            "domain": product_meta.get("domain") or "Fashion",
             "articleType": product_meta.get("articleType"),
             "baseColour": product_meta.get("baseColour"),
         },

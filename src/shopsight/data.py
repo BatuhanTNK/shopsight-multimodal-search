@@ -95,6 +95,82 @@ def load_fashion_catalog(styles_csv_path: str | Path, images_dir: str | Path) ->
     return df
 
 
+UNIFIED_CATALOG_COLUMNS = [
+    "id",
+    "domain",
+    "masterCategory",
+    "subCategory",
+    "articleType",
+    "baseColour",
+    "gender",
+    "usage",
+    "season",
+    "productDisplayName",
+    "image_path",
+    "rich_text",
+]
+
+
+def unify_catalog_frames(frames: list[pd.DataFrame]) -> pd.DataFrame:
+    """Normalize and merge heterogeneous e-commerce DataFrames into a unified multi-domain schema.
+
+    Preserves backward compatibility with Fashion catalogs (defaults missing `domain` to
+    `"Fashion"` and `gender` to `"Unisex"`), deduplicates by string `id`, synthesizes
+    `rich_text` when missing, and guarantees a consistent column set across domains
+    (Fashion, Electronics, Home & Kitchen, Beauty & Care).
+    """
+    normalized: list[pd.DataFrame] = []
+    for frame in frames:
+        if frame is None or frame.empty:
+            continue
+        df = frame.copy()
+        if "id" not in df.columns:
+            raise ValueError("Each catalog DataFrame must contain an 'id' column.")
+        df["id"] = df["id"].astype(str).str.strip()
+
+        if "productDisplayName" not in df.columns and "title" in df.columns:
+            df["productDisplayName"] = df["title"].map(_clean_str)
+        elif "productDisplayName" not in df.columns:
+            df["productDisplayName"] = ""
+        else:
+            df["productDisplayName"] = df["productDisplayName"].map(_clean_str)
+
+        defaults = {
+            "domain": "Fashion",
+            "masterCategory": "General",
+            "subCategory": "General",
+            "articleType": "Other",
+            "baseColour": "Unknown",
+            "gender": "Unisex",
+            "usage": "General",
+            "season": "All Season",
+            "image_path": "",
+        }
+        for col, default_val in defaults.items():
+            if col not in df.columns:
+                df[col] = default_val
+            else:
+                df[col] = df[col].map(_clean_str).replace("", default_val)
+
+        if "rich_text" not in df.columns:
+            df["rich_text"] = df.apply(build_rich_text, axis=1)
+        else:
+            missing_mask = df["rich_text"].map(_clean_str) == ""
+            df["rich_text"] = df["rich_text"].map(_clean_str)
+            if bool(missing_mask.any()):
+                df.loc[missing_mask, "rich_text"] = df.loc[missing_mask].apply(build_rich_text, axis=1)
+
+        df = df.loc[(df["id"] != "") & (df["rich_text"] != "")].copy()
+        normalized.append(df[UNIFIED_CATALOG_COLUMNS])
+
+    if not normalized:
+        return pd.DataFrame(columns=UNIFIED_CATALOG_COLUMNS)
+
+    merged = pd.concat(normalized, ignore_index=True)
+    merged = merged.drop_duplicates(subset=["id"]).reset_index(drop=True)
+    return merged
+
+
 def create_stratified_splits(
     df: pd.DataFrame,
     val_ratio: float = 0.10,

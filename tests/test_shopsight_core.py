@@ -14,6 +14,7 @@ from shopsight.data import (
     build_rich_text,
     create_stratified_splits,
     load_fashion_catalog,
+    unify_catalog_frames,
 )
 from shopsight.index import VectorSearchEngine
 from shopsight.metrics import (
@@ -109,6 +110,66 @@ class TestShopSightData(unittest.TestCase):
         self.assertEqual(int((pairs["is_match"] == 0).sum()), len(df))
         self.assertIn("hard_negative", set(pairs["pair_type"]))
         self.assertIn("easy_negative", set(pairs["pair_type"]))
+
+    def test_unify_catalog_frames_multidomain(self) -> None:
+        fashion_df = pd.DataFrame(
+            [
+                {
+                    "id": "101",
+                    "productDisplayName": "Navy Cotton Shirt",
+                    "masterCategory": "Apparel",
+                    "subCategory": "Topwear",
+                    "articleType": "Shirts",
+                    "baseColour": "Navy Blue",
+                    "gender": "Men",
+                    "usage": "Casual",
+                    "season": "Summer",
+                    "image_path": "101.jpg",
+                }
+            ]
+        )
+        amazon_df = pd.DataFrame(
+            [
+                {
+                    "id": "amz_1",
+                    "domain": "Electronics",
+                    "title": "Sony Wireless Headphones",
+                    "masterCategory": "Electronics",
+                    "subCategory": "Audio",
+                    "articleType": "Headphones",
+                    "baseColour": "Black",
+                    "image_path": "amz_1.jpg",
+                },
+                {
+                    "id": "amz_2",
+                    "domain": "Home & Kitchen",
+                    "title": "Electric Stainless Kettle",
+                    "masterCategory": "Home & Kitchen",
+                    "subCategory": "Kitchen Appliances",
+                    "articleType": "Kitchen Appliances",
+                    "baseColour": "Silver",
+                    "image_path": "amz_2.jpg",
+                },
+                {
+                    "id": "amz_3",
+                    "domain": "Beauty & Care",
+                    "title": "Vitamin C Face Serum",
+                    "masterCategory": "Beauty & Care",
+                    "subCategory": "Skincare",
+                    "articleType": "Skincare",
+                    "baseColour": "Orange",
+                    "image_path": "amz_3.jpg",
+                },
+            ]
+        )
+        merged = unify_catalog_frames([fashion_df, amazon_df])
+        self.assertEqual(len(merged), 4)
+        self.assertEqual(
+            set(merged["domain"]),
+            {"Fashion", "Electronics", "Home & Kitchen", "Beauty & Care"},
+        )
+        self.assertEqual(merged.loc[merged["id"] == "amz_1", "gender"].iloc[0], "Unisex")
+        self.assertTrue(all(merged["rich_text"].str.len() > 0))
 
 
 class TestShopSightMetrics(unittest.TestCase):

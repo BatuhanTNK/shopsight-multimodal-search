@@ -51,7 +51,7 @@ const SYNONYMS: Record<string, string[]> = {
   yesil: ["green", "olive"],
   haki: ["olive"],
   bej: ["beige", "cream"],
-  krem: ["cream", "beige"],
+  krem: ["cream", "beige", "moisturizer", "lotion", "skincare"],
   gri: ["grey", "silver"],
   gümüş: ["silver", "grey"],
   gumus: ["silver", "grey"],
@@ -103,6 +103,91 @@ const SYNONYMS: Record<string, string[]> = {
   klasik: ["formal"],
   ofis: ["formal"],
   parti: ["party"],
+  // Multi-domain macro aliases
+  moda: ["fashion", "apparel", "footwear"],
+  giyim: ["fashion", "apparel"],
+  kıyafet: ["fashion", "apparel"],
+  kiyafet: ["fashion", "apparel"],
+  // Electronics
+  elektronik: ["electronics", "tech"],
+  teknoloji: ["electronics", "tech"],
+  kulaklık: ["headphones", "headphone", "earphone", "earphones", "earbud", "earbuds", "headset", "neckband", "audio"],
+  kulaklik: ["headphones", "headphone", "earphone", "earphones", "earbud", "earbuds", "headset", "neckband", "audio"],
+  earbud: ["headphones", "earbuds"],
+  earbuds: ["headphones", "earbud"],
+  earphone: ["headphones", "earphones"],
+  earphones: ["headphones", "earphone"],
+  headset: ["headphones"],
+  headphone: ["headphones"],
+  hoparlör: ["speakers", "speaker", "soundbar", "audio"],
+  hoparlor: ["speakers", "speaker", "soundbar", "audio"],
+  speaker: ["speakers"],
+  soundbar: ["speakers"],
+  kamera: ["cameras", "camera", "dslr", "webcam", "photography"],
+  camera: ["cameras"],
+  fotoğraf: ["cameras", "photography"],
+  fotograf: ["cameras", "photography"],
+  klavye: ["keyboard", "smart devices"],
+  keyboard: ["keyboard", "smart devices"],
+  mouse: ["mouse", "smart devices"],
+  fare: ["mouse", "smart devices"],
+  akıllı: ["smart", "smartwatch", "smart devices"],
+  akilli: ["smart", "smartwatch", "smart devices"],
+  kablosuz: ["wireless", "bluetooth"],
+  bluetooth: ["bluetooth", "wireless", "headphones", "speakers"],
+  bilgisayar: ["laptop", "monitor", "keyboard", "mouse", "smart devices"],
+  laptop: ["laptop", "smart devices"],
+  tablet: ["tablet", "smart devices"],
+  şarj: ["power bank", "smart devices"],
+  sarj: ["power bank", "smart devices"],
+  powerbank: ["power bank", "smart devices"],
+  monitör: ["monitor", "smart devices"],
+  monitor: ["monitor", "smart devices"],
+  // Home & Kitchen
+  ev: ["home", "home & kitchen", "home decor"],
+  yaşam: ["home", "home & kitchen"],
+  yasam: ["home", "home & kitchen"],
+  mutfak: ["kitchen", "kitchen appliances", "home & kitchen"],
+  kitchen: ["kitchen", "kitchen appliances", "home & kitchen"],
+  kahve: ["coffee", "espresso", "kettle", "kitchen appliances"],
+  coffee: ["coffee", "espresso", "kitchen appliances"],
+  kettle: ["kettle", "kitchen appliances"],
+  su: ["kettle"],
+  blender: ["blender", "mixer", "grinder", "kitchen appliances"],
+  mikser: ["mixer", "blender", "grinder", "kitchen appliances"],
+  tost: ["toaster", "sandwich", "kitchen appliances"],
+  dekor: ["home decor", "decor", "lamp", "vase", "clock"],
+  dekorasyon: ["home decor", "decor", "lamp", "vase", "clock"],
+  lamba: ["lamp", "home decor"],
+  aydınlatma: ["lamp", "home decor"],
+  aydinlatma: ["lamp", "home decor"],
+  mobilya: ["furniture", "chair", "desk", "table", "shelf", "home decor"],
+  sandalye: ["chair", "stool", "home decor"],
+  koltuk: ["chair", "stool", "home decor"],
+  masa: ["desk", "table", "home decor"],
+  fırın: ["air fryer", "kitchen appliances"],
+  firin: ["air fryer", "kitchen appliances"],
+  airfryer: ["air fryer", "kitchen appliances"],
+  elektrikli: ["electric", "appliances", "kitchen appliances"],
+  // Beauty & Care
+  kozmetik: ["beauty", "beauty & care", "skincare", "makeup", "fragrance"],
+  güzellik: ["beauty", "beauty & care", "skincare", "makeup"],
+  guzellik: ["beauty", "beauty & care", "skincare", "makeup"],
+  bakım: ["beauty", "skincare", "cream", "serum"],
+  bakim: ["beauty", "skincare", "cream", "serum"],
+  cilt: ["skincare", "serum", "cream", "moisturizer", "cleanser", "face"],
+  serum: ["serum", "skincare"],
+  nemlendirici: ["moisturizer", "lotion", "cream", "skincare"],
+  makyaj: ["makeup", "lipstick", "foundation", "mascara", "palette", "eyeshadow"],
+  ruj: ["lipstick", "lip", "makeup"],
+  fondöten: ["foundation", "makeup"],
+  fondoten: ["foundation", "makeup"],
+  parfüm: ["perfume", "fragrance", "eau", "parfum"],
+  parfum: ["perfume", "fragrance", "eau", "parfum"],
+  şampuan: ["shampoo", "conditioner", "skincare"],
+  sampuan: ["shampoo", "conditioner", "skincare"],
+  saç: ["shampoo", "conditioner", "oil", "hair"],
+  sac: ["shampoo", "conditioner", "oil", "hair"],
 };
 
 function tokenize(text: string): Set<string> {
@@ -121,6 +206,7 @@ function tokenize(text: string): Set<string> {
   return out;
 }
 
+const DOMAINS = [...new Set(CATALOG_ITEMS.map((i) => (i.domain || "Fashion").toLowerCase()))].sort();
 const MASTER_CATS = [...new Set(CATALOG_ITEMS.map((i) => i.masterCategory.toLowerCase()).filter(Boolean))].sort();
 const SUB_CATS = [...new Set(CATALOG_ITEMS.map((i) => i.subCategory.toLowerCase()).filter(Boolean))].sort();
 const ARTICLE_TYPES = [...new Set(CATALOG_ITEMS.map((i) => i.articleType.toLowerCase()).filter(Boolean))].sort();
@@ -137,6 +223,7 @@ for (const item of CATALOG_ITEMS) {
 const TITLE_TOKENS = [...TITLE_TOKEN_SET].sort();
 
 const DIM_KEYS: string[] = [
+  ...DOMAINS.map((d) => `dom:${d}`),
   ...MASTER_CATS.map((c) => `cat:${c}`),
   ...SUB_CATS.map((s) => `sub:${s}`),
   ...ARTICLE_TYPES.map((a) => `art:${a}`),
@@ -168,6 +255,7 @@ function encodeProductVec(item: RealCatalogEntry): number[] {
     const idx = DIM_INDEX[k];
     if (idx !== undefined) vec[idx] = Math.max(vec[idx], val);
   };
+  set(`dom:${(item.domain || "Fashion").toLowerCase()}`, 1.6);
   set(`cat:${item.masterCategory.toLowerCase()}`, 1.5);
   set(`sub:${item.subCategory.toLowerCase()}`, 1.3);
   set(`art:${item.articleType.toLowerCase()}`, 2.6);
@@ -192,13 +280,22 @@ function encodeTextVec(text: string): number[] {
     const idx = DIM_INDEX[k];
     if (idx !== undefined) vec[idx] = Math.max(vec[idx], val);
   };
-  for (const mc of MASTER_CATS) if (tokens.has(mc)) set(`cat:${mc}`, 1.5);
+  for (const dm of DOMAINS) {
+    const parts = dm.replace(/&/g, " ").split(/\s+/).filter((p) => p.length >= 3);
+    if (tokens.has(dm) || (parts.length > 0 && parts.every((p) => tokens.has(p))) || parts.some((p) => p.length >= 4 && tokens.has(p))) {
+      set(`dom:${dm}`, 1.8);
+    }
+  }
+  for (const mc of MASTER_CATS) {
+    const parts = mc.replace(/&/g, " ").split(/\s+/).filter((p) => p.length >= 3);
+    if (tokens.has(mc) || parts.some((p) => p.length >= 4 && tokens.has(p))) set(`cat:${mc}`, 1.5);
+  }
   for (const sc of SUB_CATS) {
-    if (tokens.has(sc) || sc.split(" ").some((p) => tokens.has(p))) set(`sub:${sc}`, 1.2);
+    if (tokens.has(sc) || sc.replace(/&/g, " ").split(/\s+/).some((p) => p.length >= 4 && tokens.has(p))) set(`sub:${sc}`, 1.2);
   }
   for (const at of ARTICLE_TYPES) {
-    const parts = at.split(" ");
-    if (tokens.has(at) || parts.every((p) => tokens.has(p)) || (parts.length === 1 && tokens.has(parts[0].replace(/s$/, "")))) {
+    const parts = at.replace(/&/g, " ").split(/\s+/).filter(Boolean);
+    if (tokens.has(at) || (parts.length > 0 && parts.every((p) => tokens.has(p))) || (parts.length === 1 && tokens.has(parts[0].replace(/s$/, "")))) {
       set(`art:${at}`, 2.8);
     } else if (parts.some((p) => p.length >= 4 && tokens.has(p))) {
       set(`art:${at}`, 1.8);
@@ -294,6 +391,7 @@ export function getStaticCatalog() {
     total: CATALOG_ITEMS.length,
     items: CATALOG_ITEMS,
     filters: {
+      domains: [...new Set(CATALOG_ITEMS.map((i) => i.domain || "Fashion"))].sort(),
       genders: [...new Set(CATALOG_ITEMS.map((i) => i.gender))].sort(),
       categories: [...new Set(CATALOG_ITEMS.map((i) => i.masterCategory))].sort(),
       colours: [...new Set(CATALOG_ITEMS.map((i) => i.baseColour))].sort(),
@@ -318,6 +416,7 @@ export async function runStaticSearch(params: {
   mode: SearchMode;
   alpha: number;
   top_k?: number;
+  domain?: string | null;
   gender?: string | null;
   masterCategory?: string | null;
   baseColour?: string | null;
@@ -347,23 +446,28 @@ export async function runStaticSearch(params: {
   }
 
   const hasQuery = Boolean(qVec);
-  const scored = CATALOG_ITEMS.map((item, idx) => ({
+  const candidates = CATALOG_ITEMS.map((item, idx) => ({
     item,
     score: qVec ? dot(qVec, CATALOG_VECS[idx]) : undefined,
   }))
     .filter(({ item }) => {
+      if (params.domain && (item.domain || "Fashion").toLowerCase() !== params.domain.toLowerCase()) return false;
       if (params.gender && item.gender.toLowerCase() !== params.gender.toLowerCase()) return false;
       if (params.masterCategory && item.masterCategory.toLowerCase() !== params.masterCategory.toLowerCase()) return false;
       if (params.baseColour && item.baseColour.toLowerCase() !== params.baseColour.toLowerCase()) return false;
       return true;
     })
     .sort((a, b) => (hasQuery ? (b.score ?? 0) - (a.score ?? 0) : 0))
-    .slice(0, params.top_k ?? 12)
-    .map(({ item, score }, i) => ({
-      ...item,
-      score: score !== undefined ? Math.round(score * 1000000) / 1000000 : undefined,
-      rank: i + 1,
-    }));
+    .slice(0, params.top_k ?? 12);
+
+  const nonZero = hasQuery ? candidates.filter(({ score }) => (score ?? 0) > 0.05) : candidates;
+  const finalList = hasQuery && nonZero.length === 0 ? candidates.slice(0, 1) : nonZero;
+
+  const scored = finalList.map(({ item, score }, i) => ({
+    ...item,
+    score: score !== undefined ? Math.round(score * 1000000) / 1000000 : undefined,
+    rank: i + 1,
+  }));
 
   return {
     latency_ms: Math.round((performance.now() - t0) * 100) / 100,
@@ -393,6 +497,7 @@ export function runStaticMismatch(params: {
   const rawCos = Math.min(Math.max(dot(imgVec, txtVec), 0), 1);
 
   const tokens = tokenize(combined);
+  const actualDomain = (product.domain || "Fashion").toLowerCase();
   const actualColour = product.baseColour.toLowerCase();
   const actualCat = product.masterCategory.toLowerCase();
   const actualArt = product.articleType.toLowerCase();
@@ -400,7 +505,7 @@ export function runStaticMismatch(params: {
   const mentionedColours = COLOURS.filter(
     (c) => tokens.has(c) || c.split(" ").every((p) => tokens.has(p))
   );
-  let colourSignal = 0.65;
+  let colourSignal = 0.72;
   let colourNote = "Başlıkta açık renk belirtilmemiş (nötr).";
   if (mentionedColours.length > 0) {
     if (mentionedColours.includes(actualColour) || actualColour.split(" ").some((p) => tokens.has(p))) {
@@ -412,20 +517,39 @@ export function runStaticMismatch(params: {
     }
   }
 
-  const mentionedArts = ARTICLE_TYPES.filter(
-    (a) => tokens.has(a) || a.split(" ").every((p) => tokens.has(p))
+  const mentionedDomains = DOMAINS.filter(
+    (d) => tokens.has(d) || d.replace(/&/g, " ").split(/\s+/).some((p) => p.length >= 4 && tokens.has(p))
   );
-  let categorySignal = 0.6;
+  const mentionedArts = ARTICLE_TYPES.filter(
+    (a) => tokens.has(a) || a.replace(/&/g, " ").split(/\s+/).every((p) => tokens.has(p))
+  );
+  const conflictingDomains = mentionedDomains.filter((d) => d !== actualDomain);
+  const conflictingArts = mentionedArts.filter((a) => a !== actualArt);
+
+  let categorySignal = 0.55;
   let categoryNote = "Satıcı başlığında net ürün tipi saptanmadı.";
-  if (mentionedArts.includes(actualArt) || actualArt.split(" ").every((p) => tokens.has(p))) {
+  if (mentionedArts.includes(actualArt) || actualArt.replace(/&/g, " ").split(/\s+/).every((p) => tokens.has(p))) {
     categorySignal = 0.95;
-    categoryNote = `Ürün tipi uyumlu: '${product.articleType}'.`;
-  } else if (tokens.has(actualCat)) {
+    categoryNote = `Ürün tipi uyumlu: '${product.articleType}' (${product.domain || "Fashion"}).`;
+  } else if (conflictingDomains.length > 0 && !mentionedDomains.includes(actualDomain)) {
+    categorySignal = 0.10;
+    categoryNote = `Alan uyuşmazlığı: görsel '${product.domain || "Fashion"} / ${product.articleType}', satıcı '${conflictingDomains.sort().join(", ")}'.`;
+  } else if (conflictingArts.length > 0) {
+    categorySignal = 0.10;
+    categoryNote = `Kategori uyuşmazlığı: görsel '${product.articleType}', satıcı '${conflictingArts.sort().join(", ")}'.`;
+  } else if (tokens.has(actualCat) || actualCat.replace(/&/g, " ").split(/\s+/).some((p) => p.length >= 4 && tokens.has(p))) {
     categorySignal = 0.72;
     categoryNote = `Ana kategori uyumlu (${product.masterCategory}), alt tip farklı.`;
-  } else if (mentionedArts.length > 0) {
-    categorySignal = 0.12;
-    categoryNote = `Kategori uyuşmazlığı: görsel '${product.articleType}', satıcı '${mentionedArts.sort().join(", ")}'.`;
+  } else if (mentionedDomains.includes(actualDomain)) {
+    categorySignal = 0.78;
+    categoryNote = `Alan uyumlu (${product.domain || "Fashion"}).`;
+  } else {
+    const actualTitleTokens = [...tokenize(product.title)].filter((t) => t.length >= 4);
+    const overlap = actualTitleTokens.filter((t) => tokens.has(t));
+    if (overlap.length >= 2) {
+      categorySignal = 0.88;
+      categoryNote = `Başlık anahtar kelimeleri '${product.articleType}' ürünüyle örtüşüyor.`;
+    }
   }
 
   const score = Math.min(Math.max(0.5 * rawCos + 0.25 * categorySignal + 0.25 * colourSignal, 0), 1);

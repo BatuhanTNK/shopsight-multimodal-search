@@ -25,17 +25,24 @@ const IS_STATIC_DEMO = import.meta.env.VITE_STATIC_DEMO === "true";
 
 type TabId = "search" | "mismatch" | "benchmark";
 
-const CATEGORY_CHIPS: { label: string; query: string }[] = [
-  { label: "Tümü", query: "" },
+const DOMAIN_LABELS: Record<string, string> = {
+  Electronics: "Elektronik",
+  "Home & Kitchen": "Ev & Yaşam",
+  "Beauty & Care": "Kozmetik",
+  Fashion: "Moda",
+};
+
+const CATEGORY_CHIPS: { label: string; query?: string; domain?: string }[] = [
+  { label: "Tümü", query: "", domain: "" },
+  { label: "Elektronik", domain: "Electronics" },
+  { label: "Ev & Yaşam", domain: "Home & Kitchen" },
+  { label: "Kozmetik", domain: "Beauty & Care" },
+  { label: "Moda", domain: "Fashion" },
+  { label: "Kulaklık", query: "kulaklık" },
   { label: "Ayakkabı", query: "ayakkabı" },
-  { label: "Gömlek", query: "gömlek" },
-  { label: "Tişört", query: "tişört" },
-  { label: "Elbise", query: "elbise" },
-  { label: "Ceket", query: "ceket" },
-  { label: "Kot", query: "kot" },
+  { label: "Mutfak", query: "mutfak" },
   { label: "Saat", query: "saat" },
   { label: "Çanta", query: "çanta" },
-  { label: "Gözlük", query: "gözlük" },
 ];
 
 export default function App() {
@@ -45,14 +52,16 @@ export default function App() {
   const [health, setHealth] = useState<HealthPayload | null>(null);
   const [catalog, setCatalog] = useState<ProductItem[]>([]);
   const [filtersMeta, setFiltersMeta] = useState<{
+    domains: string[];
     genders: string[];
     categories: string[];
     colours: string[];
-  }>({ genders: [], categories: [], colours: [] });
+  }>({ domains: [], genders: [], categories: [], colours: [] });
 
   // Search state
   const [queryText, setQueryText] = useState("");
   const [activeChip, setActiveChip] = useState("Tümü");
+  const [activeDomain, setActiveDomain] = useState("");
   const [searchMode, setSearchMode] = useState<SearchMode>("hybrid");
   const [alpha, setAlpha] = useState(0.6);
   const [attachment, setAttachment] = useState<AttachedMedia | null>(null);
@@ -123,6 +132,7 @@ export default function App() {
     queryTextOverride?: string;
     modeOverride?: SearchMode;
     attachmentOverride?: AttachedMedia | null;
+    domainOverride?: string;
     genderOverride?: string;
     colourOverride?: string;
   }) {
@@ -130,6 +140,7 @@ export default function App() {
     setSearchError(null);
     const q = overrides?.queryTextOverride ?? queryText;
     const att = overrides?.attachmentOverride !== undefined ? overrides.attachmentOverride : attachment;
+    const dom = overrides?.domainOverride ?? activeDomain;
     const g = overrides?.genderOverride ?? filterGender;
     const col = overrides?.colourOverride ?? filterColour;
 
@@ -148,6 +159,7 @@ export default function App() {
           mode: effectiveMode,
           alpha,
           top_k: 12,
+          domain: dom || null,
           gender: g || null,
           baseColour: col || null,
         });
@@ -171,6 +183,7 @@ export default function App() {
           mode: effectiveMode,
           alpha,
           top_k: 12,
+          domain: dom || null,
           gender: g || null,
           baseColour: col || null,
         }),
@@ -228,6 +241,7 @@ export default function App() {
   const handleClearAll = () => {
     setQueryText("");
     setActiveChip("Tümü");
+    setActiveDomain("");
     setAttachment(null);
     setFilterGender("");
     setFilterColour("");
@@ -236,6 +250,7 @@ export default function App() {
       queryTextOverride: "",
       modeOverride: "hybrid",
       attachmentOverride: null,
+      domainOverride: "",
       genderOverride: "",
       colourOverride: "",
     });
@@ -250,9 +265,15 @@ export default function App() {
     setAttachment(newAtt);
     setQueryText("");
     setActiveChip("Tümü");
+    setActiveDomain("");
     setSearchMode("visual");
     setActiveTab("search");
-    runSearch({ queryTextOverride: "", modeOverride: "visual", attachmentOverride: newAtt });
+    runSearch({
+      queryTextOverride: "",
+      modeOverride: "visual",
+      attachmentOverride: newAtt,
+      domainOverride: "",
+    });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -280,7 +301,7 @@ export default function App() {
     { id: "benchmark", label: "Model Performansı", icon: <BarChart3 className="h-4 w-4" /> },
   ];
 
-  const activeFilterCount = (filterGender ? 1 : 0) + (filterColour ? 1 : 0);
+  const activeFilterCount = (activeDomain ? 1 : 0) + (filterGender ? 1 : 0) + (filterColour ? 1 : 0);
 
   return (
     <div className="min-h-screen bg-[#f7f8f8] text-zinc-900 transition-colors dark:bg-[#0c0d0e] dark:text-zinc-100">
@@ -410,13 +431,27 @@ export default function App() {
                       type="button"
                       onClick={() => {
                         setActiveChip(chip.label);
-                        setQueryText(chip.query);
                         setAttachment(null);
-                        runSearch({
-                          queryTextOverride: chip.query,
-                          modeOverride: chip.query ? "text" : "hybrid",
-                          attachmentOverride: null,
-                        });
+                        if (chip.domain !== undefined) {
+                          setActiveDomain(chip.domain);
+                          setQueryText("");
+                          runSearch({
+                            queryTextOverride: "",
+                            modeOverride: "hybrid",
+                            attachmentOverride: null,
+                            domainOverride: chip.domain,
+                          });
+                        } else {
+                          const q = chip.query ?? "";
+                          setActiveDomain("");
+                          setQueryText(q);
+                          runSearch({
+                            queryTextOverride: q,
+                            modeOverride: q ? "text" : "hybrid",
+                            attachmentOverride: null,
+                            domainOverride: "",
+                          });
+                        }
                       }}
                       className={cn(
                         "rounded-full px-3.5 py-1.5 text-xs font-semibold transition",
@@ -449,6 +484,24 @@ export default function App() {
             {/* Collapsible secondary filters (hidden by default for calm UI) */}
             {showFilters && (
               <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-zinc-200/80 bg-white p-3.5 dark:border-zinc-800 dark:bg-[#141618]">
+                <select
+                  aria-label="Kategori alanı filtresi"
+                  value={activeDomain}
+                  onChange={(e) => {
+                    const dom = e.target.value;
+                    setActiveDomain(dom);
+                    setActiveChip(dom ? DOMAIN_LABELS[dom] ?? "" : "Tümü");
+                    runSearch({ domainOverride: dom });
+                  }}
+                  className="rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-zinc-700 outline-none focus:border-[#1d7347] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
+                >
+                  <option value="">Tüm Alanlar</option>
+                  {filtersMeta.domains.map((d) => (
+                    <option key={d} value={d}>
+                      {DOMAIN_LABELS[d] ?? d}
+                    </option>
+                  ))}
+                </select>
                 <select
                   aria-label="Cinsiyet filtresi"
                   value={filterGender}
@@ -485,9 +538,11 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => {
+                      setActiveDomain("");
+                      setActiveChip("Tümü");
                       setFilterGender("");
                       setFilterColour("");
-                      runSearch({ genderOverride: "", colourOverride: "" });
+                      runSearch({ domainOverride: "", genderOverride: "", colourOverride: "" });
                     }}
                     className="text-xs font-semibold text-[#1d7347] hover:underline dark:text-[#6fe0a4]"
                   >
@@ -646,9 +701,15 @@ export default function App() {
                         catalog.find(
                           (p) =>
                             selectedProduct &&
-                            p.masterCategory !== selectedProduct.masterCategory &&
+                            (p.domain || "Fashion") !== (selectedProduct.domain || "Fashion") &&
                             p.baseColour.toLowerCase() !== selectedProduct.baseColour.toLowerCase()
-                        ) ?? catalog[catalog.length - 1];
+                        ) ??
+                        catalog.find(
+                          (p) =>
+                            selectedProduct &&
+                            (p.domain || "Fashion") !== (selectedProduct.domain || "Fashion")
+                        ) ??
+                        catalog[catalog.length - 1];
                       if (!mismatch) return;
                       setSellerTitle(mismatch.title);
                       setSellerCategory("");

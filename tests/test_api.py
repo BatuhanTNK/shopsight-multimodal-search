@@ -57,6 +57,10 @@ class TestShopSightAPI(unittest.TestCase):
         self.assertFalse(data["is_preview"])
         self.assertIsNotNone(data["baseline"])
         self.assertIsNotNone(data["finetuned"])
+        self.assertIsNotNone(data["multidomain"])
+        md = data["multidomain"]
+        self.assertEqual(set(md["finetuned"]["per_domain"].keys()), EXPECTED_DOMAINS)
+        self.assertGreater(md["finetuned"]["text_to_image"]["recall@1"], md["zero_shot"]["text_to_image"]["recall@1"])
 
     def test_multidomain_search_filters_and_no_zero_padding(self) -> None:
         # Turkish text search across all 4 domains
@@ -111,14 +115,17 @@ class TestShopSightAPI(unittest.TestCase):
         self.assertGreaterEqual(len(watch_results), 1)
         self.assertTrue(all(float(x["score"]) > 0.05 for x in watch_results))
 
-        # Visual search using a real Electronics item
+        # Visual search using a real Electronics item powered by Fine-Tuned SigLIP-768 neighbors
         hp = next(x for x in self.catalog if x["articleType"] == "Headphones")
         r_vis = self.client.post(
             "/api/search",
             json={"sample_product_id": hp["id"], "mode": "visual", "top_k": 4},
         )
         self.assertEqual(r_vis.status_code, 200)
-        self.assertEqual(r_vis.json()["results"][0]["id"], hp["id"])
+        vis_body = r_vis.json()
+        self.assertEqual(vis_body["visual_engine"], "siglip-768-multidomain")
+        self.assertEqual(vis_body["results"][0]["id"], hp["id"])
+        self.assertGreaterEqual(float(vis_body["results"][1]["score"]), 0.4)
 
     def test_cross_domain_mismatch_detection(self) -> None:
         hp = next(x for x in self.catalog if x["domain"] == "Electronics" and x["articleType"] == "Headphones")

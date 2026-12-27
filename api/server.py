@@ -36,6 +36,7 @@ from shopsight.metrics import l2_normalize  # noqa: E402
 OUTPUTS_DIR = PROJECT_ROOT / "outputs"
 BASELINE_DIR = OUTPUTS_DIR / "02_baseline_siglip_faiss"
 FINETUNED_DIR = OUTPUTS_DIR / "03_finetune_siglip"
+MULTIDOMAIN_DIR = OUTPUTS_DIR / "04_multidomain_siglip"
 FRONTEND_DIST = PROJECT_ROOT / "frontend" / "dist"
 PUBLIC_CATALOG_DIR = PROJECT_ROOT / "frontend" / "public" / "catalog"
 DIST_CATALOG_DIR = FRONTEND_DIST / "catalog"
@@ -380,6 +381,13 @@ def _resolve_catalog_json() -> Path:
     raise FileNotFoundError("Could not find catalog.json in frontend/public/catalog or frontend/dist/catalog")
 
 
+def _resolve_siglip_neighbors_json() -> Path | None:
+    for candidate in (PUBLIC_CATALOG_DIR / "siglip_neighbors.json", DIST_CATALOG_DIR / "siglip_neighbors.json"):
+        if candidate.exists():
+            return candidate
+    return None
+
+
 class ShopSightState:
     def __init__(self) -> None:
         self.engine = VectorSearchEngine()
@@ -388,6 +396,8 @@ class ShopSightState:
         self.baseline_metrics: dict[str, Any] | None = None
         self.finetuned_metrics: dict[str, Any] | None = None
         self.training_history: list[dict[str, Any]] | None = None
+        self.multidomain_metrics: dict[str, Any] | None = None
+        self.siglip_neighbors: dict[str, list[list[Any]]] = {}
         self.id_to_idx: dict[str, int] = {}
         self.space: SemanticSpace | None = None
         self._load()
@@ -399,6 +409,13 @@ class ShopSightState:
             self.finetuned_metrics = json.loads((FINETUNED_DIR / "finetuned_metrics.json").read_text(encoding="utf-8"))
         if (FINETUNED_DIR / "training_history.json").exists():
             self.training_history = json.loads((FINETUNED_DIR / "training_history.json").read_text(encoding="utf-8"))
+        if (MULTIDOMAIN_DIR / "multidomain_metrics.json").exists():
+            self.multidomain_metrics = json.loads(
+                (MULTIDOMAIN_DIR / "multidomain_metrics.json").read_text(encoding="utf-8")
+            )
+        neighbors_path = _resolve_siglip_neighbors_json()
+        if neighbors_path is not None:
+            self.siglip_neighbors = json.loads(neighbors_path.read_text(encoding="utf-8"))
 
         catalog_path = _resolve_catalog_json()
         items: list[dict[str, Any]] = json.loads(catalog_path.read_text(encoding="utf-8"))
@@ -486,13 +503,18 @@ def get_catalog() -> dict[str, Any]:
 
 @app.get("/api/metrics")
 def get_metrics() -> dict[str, Any]:
-    has_real = STATE.baseline_metrics is not None or STATE.finetuned_metrics is not None
+    has_real = (
+        STATE.baseline_metrics is not None
+        or STATE.finetuned_metrics is not None
+        or STATE.multidomain_metrics is not None
+    )
     return {
         "is_preview": not has_real,
         "mode": STATE.mode,
         "baseline": STATE.baseline_metrics,
         "finetuned": STATE.finetuned_metrics,
         "training_history": STATE.training_history,
+        "multidomain": STATE.multidomain_metrics,
     }
 
 
@@ -527,11 +549,32 @@ def search_products(req: SearchRequest) -> dict[str, Any]:
         filters["baseColour"] = req.baseColour
 
     has_query = False
+    visual_engine = "semantic-vector"
     if req.mode == "visual":
         if img_vec is None:
             raise HTTPException(status_code=400, detail="Visual search requires a sample product or uploaded image.")
         has_query = True
-        results = STATE.engine.search(img_vec, top_k=req.top_k, filters=filters or None)
+        if req.sample_product_id and req.sample_product_id in STATE.siglip_neighbors and STATE.engine.metadata is not None:
+            visual_engine = "siglip-768-multidomain"
+            meta_df = STATE.engine.metadata
+            results = []
+            for nid, score in STATE.siglip_neighbors[req.sample_product_id]:
+                idx = STATE.id_to_idx.get(str(nid))
+                if idx is None:
+                    continue
+                row = meta_df.iloc[idx].to_dict()
+                if filters and any(
+                    str(row.get(col, "")).strip().lower() != str(expected).strip().lower()
+                    for col, expected in filters.items()
+                ):
+                    continue
+                row["score"] = round(float(score), 6)
+                row["rank"] = len(results) + 1
+                results.append(row)
+                if len(results) >= req.top_k:
+                    break
+        else:
+            results = STATE.engine.search(img_vec, top_k=req.top_k, filters=filters or None)
     elif req.mode == "text":
         if txt_vec is None:
             raise HTTPException(status_code=400, detail="Text search requires query_text.")
@@ -571,6 +614,7 @@ def search_products(req: SearchRequest) -> dict[str, Any]:
     return {
         "latency_ms": latency_ms,
         "backend": STATE.engine.backend,
+        "visual_engine": visual_engine,
         "mode": req.mode,
         "catalog_mode": STATE.mode,
         "detected_colour": detected_colour,

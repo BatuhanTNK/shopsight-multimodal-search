@@ -13,7 +13,25 @@
 - **Kozmetik (`Beauty & Care`):** 20 HD ürün — Cilt Bakımı, Makyaj & Parfüm.
 - **Toplam Canlı Katalog:** 4 alan ve 20 ürün tipinden **209 adet doğrulanmış HD ürün fotoğrafı** (~5.2 MB).
 
-## Doğrulanmış Kaggle GPU Sonuçları (`4.445` test örneği)
+## Doğrulanmış Kaggle GPU Sonuçları — Aşama 4 Multi-Domain (`9.886` ürün · 4 Alan · `983` test)
+
+Canlı sitedeki **"Benzerlerini Bul"** görsel araması doğrudan bu eğitimden çıkarılan **gerçek 768-boyutlu Fine-Tuned Multi-Domain SigLIP** vektör komşuluklarını (`frontend/public/catalog/siglip_neighbors.json`) kullanır.
+
+| Metrik / Alan | Zero-Shot Baseline | Fine-Tuned SigLIP | Değişim |
+| :--- | :---: | :---: | :---: |
+| **Genel Text → Image `Recall@1`** | `%74.67` | **`%80.26`** | **`+5.59 puan`** |
+| **Genel Text → Image `Recall@5`** | `%95.73` | **`%98.07`** | **`+2.34 puan`** |
+| **Genel Text → Image `Recall@10`** | `%98.47` | **`%99.69`** | **`+1.22 puan`** |
+| **Genel Text → Image `MRR@10`** | `0.8360` | **`0.8785`** | **`+0.0425`** |
+| **Moda (`Fashion`, 345 test) `Recall@1`** | `%58.55` | **`%70.72`** | **`+12.17 puan`** |
+| **Elektronik (`Electronics`, 213 test) `Recall@1`** | `%76.53` | **`%78.87`** | **`+2.34 puan`** |
+| **Ev & Yaşam (`Home & Kitchen`, 219 test) `Recall@1`** | `%85.84` | **`%88.58`** | **`+2.74 puan`** |
+| **Kozmetik (`Beauty & Care`, 206 test) `Recall@1`** | `%89.32` | **`%89.81`** | **`+0.49 puan`** |
+| **Uyumsuzluk `ROC-AUC` (Genel / Alanlar Arası)** | `0.9990` / `1.0000` | **`0.9994` / `1.0000`** | **`Best F1: 0.9919`** |
+
+*Eğitim özeti: 3 epoch, efektif batch 128, `lr=1.5e-5`, üst 3 vision & text katmanı (`50.2M / 203.2M` parametre), `0` NaN batch, toplam süre `282.6s` (`~4.7 dk`, Kaggle `2 × Tesla T4`).*
+
+## Doğrulanmış Kaggle GPU Sonuçları — Aşama 2–3 Moda (`44.419` ürün · `4.445` test)
 
 | Görev / Metrik | Zero-Shot Baseline (Aşama 2) | Fine-Tuned SigLIP (Aşama 3) | Değişim |
 | :--- | :---: | :---: | :---: |

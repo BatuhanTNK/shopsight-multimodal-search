@@ -1,0 +1,185 @@
+{
+  "model_name": "google/siglip-base-patch16-224",
+  "experiment": "multidomain_siglip_contrastive",
+  "catalog_size": 9886,
+  "train_size": 7920,
+  "val_size": 983,
+  "test_size": 983,
+  "domain_counts": {
+    "Fashion": 3500,
+    "Home & Kitchen": 2189,
+    "Electronics": 2138,
+    "Beauty & Care": 2059
+  },
+  "training_config": {
+    "epochs": 3,
+    "effective_batch_size": 128,
+    "learning_rate": 1.5e-05,
+    "unfreeze_top_layers": 3,
+    "trainable_params": 50208002,
+    "total_params": 203155970,
+    "skipped_nan_batches": 0
+  },
+  "elapsed_seconds": 282.6,
+  "zero_shot": {
+    "text_to_image": {
+      "recall@1": 0.7467,
+      "recall@5": 0.9573,
+      "recall@10": 0.9847,
+      "mrr@10": 0.836
+    },
+    "image_to_text": {
+      "recall@1": 0.7609,
+      "recall@5": 0.9532,
+      "recall@10": 0.9847,
+      "mrr@10": 0.8413
+    },
+    "visual_search_articleType": {
+      "hit@1": 0.7274,
+      "precision@5": 0.6226
+    },
+    "per_domain": {
+      "Beauty & Care": {
+        "recall@1": 0.8932,
+        "recall@5": 0.9709,
+        "recall@10": 0.9757,
+        "mrr@10": 0.922,
+        "count": 206
+      },
+      "Electronics": {
+        "recall@1": 0.7653,
+        "recall@5": 0.9531,
+        "recall@10": 0.9859,
+        "mrr@10": 0.8466,
+        "count": 213
+      },
+      "Fashion": {
+        "recall@1": 0.5855,
+        "recall@5": 0.9362,
+        "recall@10": 0.9797,
+        "mrr@10": 0.7349,
+        "count": 345
+      },
+      "Home & Kitchen": {
+        "recall@1": 0.8584,
+        "recall@5": 0.9954,
+        "recall@10": 1.0,
+        "mrr@10": 0.9166,
+        "count": 219
+      }
+    },
+    "mismatch_detection": {
+      "overall": {
+        "roc_auc": 0.999,
+        "pr_auc": 0.999,
+        "best_f1": 0.9859,
+        "best_threshold": 0.0421
+      },
+      "hard_negative_roc_auc": 0.9984,
+      "cross_domain_roc_auc": 1.0,
+      "mean_cosine_by_type": {
+        "positive": 0.1229,
+        "hard_negative": -0.0423,
+        "easy_negative": -0.0781
+      }
+    }
+  },
+  "finetuned": {
+    "text_to_image": {
+      "recall@1": 0.8026,
+      "recall@5": 0.9807,
+      "recall@10": 0.9969,
+      "mrr@10": 0.8785
+    },
+    "image_to_text": {
+      "recall@1": 0.8149,
+      "recall@5": 0.9776,
+      "recall@10": 0.9949,
+      "mrr@10": 0.8817
+    },
+    "visual_search_articleType": {
+      "hit@1": 0.7233,
+      "precision@5": 0.6187
+    },
+    "per_domain": {
+      "Beauty & Care": {
+        "recall@1": 0.8981,
+        "recall@5": 0.9951,
+        "recall@10": 1.0,
+        "mrr@10": 0.9369,
+        "count": 206
+      },
+      "Electronics": {
+        "recall@1": 0.7887,
+        "recall@5": 0.9624,
+        "recall@10": 0.9859,
+        "mrr@10": 0.863,
+        "count": 213
+      },
+      "Fashion": {
+        "recall@1": 0.7072,
+        "recall@5": 0.9768,
+        "recall@10": 1.0,
+        "mrr@10": 0.8232,
+        "count": 345
+      },
+      "Home & Kitchen": {
+        "recall@1": 0.8858,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.9334,
+        "count": 219
+      }
+    },
+    "mismatch_detection": {
+      "overall": {
+        "roc_auc": 0.9994,
+        "pr_auc": 0.9993,
+        "best_f1": 0.9919,
+        "best_threshold": 0.0777
+      },
+      "hard_negative_roc_auc": 0.9993,
+      "cross_domain_roc_auc": 1.0,
+      "mean_cosine_by_type": {
+        "positive": 0.1448,
+        "hard_negative": -0.0333,
+        "easy_negative": -0.065
+      }
+    }
+  },
+  "training_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5482,
+      "val_text_to_image": {
+        "recall@1": 0.8138,
+        "recall@5": 0.9705,
+        "recall@10": 0.9898,
+        "mrr@10": 0.8837
+      },
+      "elapsed_seconds": 69.8
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.3131,
+      "val_text_to_image": {
+        "recall@1": 0.8189,
+        "recall@5": 0.9715,
+        "recall@10": 0.9919,
+        "mrr@10": 0.8867
+      },
+      "elapsed_seconds": 59.8
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.2446,
+      "val_text_to_image": {
+        "recall@1": 0.821,
+        "recall@5": 0.9736,
+        "recall@10": 0.9908,
+        "mrr@10": 0.8876
+      },
+      "elapsed_seconds": 58.9
+    }
+  ]
+}

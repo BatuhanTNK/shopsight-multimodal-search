@@ -1,7 +1,9 @@
 import baselineMetrics from "../../../outputs/02_baseline_siglip_faiss/baseline_metrics.json";
 import finetunedMetrics from "../../../outputs/03_finetune_siglip/finetuned_metrics.json";
 import trainingHistory from "../../../outputs/03_finetune_siglip/training_history.json";
+import multidomainMetrics from "../../../outputs/04_multidomain_siglip/multidomain_metrics.json";
 import rawCatalog from "../../public/catalog/catalog.json";
+import rawSiglipNeighbors from "../../public/catalog/siglip_neighbors.json";
 import type {
   HealthPayload,
   MetricsPayload,
@@ -16,6 +18,7 @@ interface RealCatalogEntry extends ProductItem {
 }
 
 const CATALOG_ITEMS = rawCatalog as RealCatalogEntry[];
+const SIGLIP_NEIGHBORS = rawSiglipNeighbors as unknown as Record<string, [string, number][]>;
 
 const COLOUR_RGB_REF: Record<string, [number, number, number]> = {
   "navy blue": [29, 45, 80],
@@ -406,6 +409,7 @@ export function getStaticMetrics(): MetricsPayload {
     baseline: baselineMetrics as MetricsPayload["baseline"],
     finetuned: finetunedMetrics as MetricsPayload["finetuned"],
     training_history: trainingHistory as MetricsPayload["training_history"],
+    multidomain: multidomainMetrics as MetricsPayload["multidomain"],
   };
 }
 
@@ -422,6 +426,40 @@ export async function runStaticSearch(params: {
   baseColour?: string | null;
 }): Promise<SearchResponse> {
   const t0 = performance.now();
+  // Use genuine 768-dim Fine-Tuned Multi-Domain SigLIP neighbors for catalog visual search
+  if (
+    params.mode === "visual" &&
+    params.sample_product_id &&
+    SIGLIP_NEIGHBORS[params.sample_product_id]
+  ) {
+    const scored: ProductItem[] = [];
+    for (const [nid, score] of SIGLIP_NEIGHBORS[params.sample_product_id]) {
+      const idx = ID_TO_IDX[nid];
+      if (idx === undefined) continue;
+      const item = CATALOG_ITEMS[idx];
+      if (params.domain && (item.domain || "Fashion").toLowerCase() !== params.domain.toLowerCase()) continue;
+      if (params.gender && item.gender.toLowerCase() !== params.gender.toLowerCase()) continue;
+      if (params.masterCategory && item.masterCategory.toLowerCase() !== params.masterCategory.toLowerCase()) continue;
+      if (params.baseColour && item.baseColour.toLowerCase() !== params.baseColour.toLowerCase()) continue;
+      scored.push({
+        ...item,
+        score: Math.round(score * 1000000) / 1000000,
+        rank: scored.length + 1,
+      });
+      if (scored.length >= (params.top_k ?? 12)) break;
+    }
+    return {
+      latency_ms: Math.round((performance.now() - t0) * 100) / 100,
+      backend: "vector-js",
+      visual_engine: "siglip-768-multidomain",
+      mode: params.mode,
+      catalog_mode: "real_kaggle_catalog",
+      detected_colour: null,
+      count: scored.length,
+      results: scored,
+    };
+  }
+
   let imgVec: number[] | null = null;
   let detectedColour: string | null = null;
 
@@ -472,6 +510,7 @@ export async function runStaticSearch(params: {
   return {
     latency_ms: Math.round((performance.now() - t0) * 100) / 100,
     backend: "vector-js",
+    visual_engine: "semantic-vector",
     mode: params.mode,
     catalog_mode: "real_kaggle_catalog",
     detected_colour: detectedColour,

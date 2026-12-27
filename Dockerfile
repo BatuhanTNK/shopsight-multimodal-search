@@ -1,9 +1,10 @@
 # Stage 1: Build React + Vite + Tailwind frontend
 FROM node:20-alpine AS frontend-builder
-WORKDIR /frontend
+WORKDIR /app/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
 COPY frontend/ ./
+COPY outputs/ /app/outputs/
 RUN npm run build
 
 # Stage 2: Lightweight Python serving image (HF Spaces Docker SDK compatible: UID 1000, port 7860)
@@ -22,7 +23,7 @@ RUN pip install --no-cache-dir -r requirements-deploy.txt
 COPY src/ ./src/
 COPY api/ ./api/
 COPY outputs/ ./outputs/
-COPY --from=frontend-builder /frontend/dist ./frontend/dist
+COPY --from=frontend-builder /app/frontend/dist ./frontend/dist
 
 RUN chown -R user:user /app
 USER user

@@ -18,12 +18,13 @@ export function ProductCard({ item, onFindSimilar, onAuditMismatch }: ProductCar
       transition={{ duration: 0.28 }}
       className="group flex flex-col overflow-hidden rounded-3xl border border-zinc-200/90 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-lg hover:shadow-zinc-900/5 dark:border-zinc-800 dark:bg-[#141618] dark:hover:border-zinc-700"
     >
-      <div className="relative aspect-square overflow-hidden bg-[#f4f4f2] dark:bg-zinc-900">
+      <div className="relative aspect-[4/5] overflow-hidden bg-white p-3 dark:bg-white/95">
         {item.image_url ? (
           <img
             src={item.image_url}
             alt={item.title}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            loading="lazy"
+            className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.04]"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center text-xs font-medium text-zinc-400">

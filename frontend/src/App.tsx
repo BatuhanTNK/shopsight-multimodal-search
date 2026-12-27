@@ -36,10 +36,11 @@ type TabId = "search" | "mismatch" | "benchmark";
 
 const PRESET_QUERIES = [
   "lacivert erkek gömlek",
-  "siyah koşu ayakkabısı",
+  "nike siyah spor ayakkabı",
   "kırmızı kadın elbise",
   "gümüş analog saat",
-  "deri kahverengi çanta",
+  "kahverengi deri çanta",
+  "güneş gözlüğü",
 ];
 
 export default function App() {
@@ -66,8 +67,8 @@ export default function App() {
   const [searchLoading, setSearchLoading] = useState(false);
   const [searchError, setSearchError] = useState<string | null>(null);
 
-  // Mismatch state
-  const [selectedProductId, setSelectedProductId] = useState<string>("SS-101");
+  // Mismatch state (initialized dynamically from real Kaggle catalog once loaded)
+  const [selectedProductId, setSelectedProductId] = useState<string>("");
   const [sellerTitle, setSellerTitle] = useState("Red Leather Women Running Shoes");
   const [sellerCategory, setSellerCategory] = useState("Sports Shoes");
   const [sellerColour, setSellerColour] = useState("Red");
@@ -88,6 +89,7 @@ export default function App() {
         const catData = getStaticCatalog();
         setCatalog(catData.items);
         setFiltersMeta(catData.filters);
+        if (catData.items.length > 0) setSelectedProductId(catData.items[0].id);
         setMetrics(getStaticMetrics());
         return;
       }
@@ -100,7 +102,9 @@ export default function App() {
         if (hRes.ok) setHealth(await hRes.json());
         if (cRes.ok) {
           const catData = await cRes.json();
-          setCatalog(catData.items ?? []);
+          const items = catData.items ?? [];
+          setCatalog(items);
+          if (items.length > 0) setSelectedProductId(items[0].id);
           if (catData.filters) setFiltersMeta(catData.filters);
         }
         if (mRes.ok) setMetrics(await mRes.json());
@@ -141,7 +145,7 @@ export default function App() {
           image_base64: att?.imageBase64 ?? null,
           mode: effectiveMode,
           alpha,
-          top_k: 8,
+          top_k: 12,
           gender: g || null,
           masterCategory: cat || null,
           baseColour: col || null,
@@ -165,7 +169,7 @@ export default function App() {
           image_base64: att?.imageBase64 ?? null,
           mode: effectiveMode,
           alpha,
-          top_k: 8,
+          top_k: 12,
           gender: g || null,
           masterCategory: cat || null,
           baseColour: col || null,
@@ -282,7 +286,7 @@ export default function App() {
             <span
               className={cn(
                 "hidden items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold sm:inline-flex",
-                health?.mode === "live_kaggle"
+                health?.mode === "real_kaggle_catalog" || health?.mode === "live_kaggle"
                   ? "border-[#cce5d7] bg-[#eef7f2] text-[#175c39] dark:border-[#1f4732] dark:bg-[#13261c] dark:text-[#6fe0a4]"
                   : "border-zinc-200 bg-white text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
               )}
@@ -290,12 +294,12 @@ export default function App() {
               <span
                 className={cn(
                   "h-1.5 w-1.5 rounded-full",
-                  health?.mode === "live_kaggle" ? "bg-[#1d7347]" : "bg-amber-500"
+                  health?.mode === "real_kaggle_catalog" || health?.mode === "live_kaggle"
+                    ? "bg-[#1d7347]"
+                    : "bg-amber-500"
                 )}
               />
-              {health?.mode === "live_kaggle"
-                ? "Kaggle Canlı İndeks"
-                : `Stüdyo Showcase (${health?.catalog_size ?? 24} SKU)`}
+              {health?.catalog_size ? `${health.catalog_size} Gerçek Kaggle Ürünü` : "Yükleniyor..."}
             </span>
 
             <button
@@ -604,14 +608,22 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => {
-                            setSellerTitle("Red Leather Women Running Shoes");
-                            setSellerCategory("Sports Shoes");
-                            setSellerColour("Red");
+                            const mismatch =
+                              catalog.find(
+                                (p) =>
+                                  selectedProduct &&
+                                  p.masterCategory !== selectedProduct.masterCategory &&
+                                  p.baseColour.toLowerCase() !== selectedProduct.baseColour.toLowerCase()
+                              ) ?? catalog[catalog.length - 1];
+                            if (!mismatch) return;
+                            setSellerTitle(mismatch.title);
+                            setSellerCategory(mismatch.articleType);
+                            setSellerColour(mismatch.baseColour);
                             runMismatch({
-                              productId: selectedProductId,
-                              title: "Red Leather Women Running Shoes",
-                              category: "Sports Shoes",
-                              colour: "Red",
+                              productId: selectedProduct?.id ?? selectedProductId,
+                              title: mismatch.title,
+                              category: mismatch.articleType,
+                              colour: mismatch.baseColour,
                             });
                           }}
                           className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-100 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300"

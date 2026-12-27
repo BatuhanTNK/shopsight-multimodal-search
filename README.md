@@ -1,12 +1,12 @@
 # ShopSight — Multimodal E-Ticaret Arama ve Uyumsuzluk Tespit Motoru
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Hugging%20Face%20Spaces-1d7347)](https://huggingface.co/spaces/MaesTo41/shopsight)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages%20(240%20Real%20SKUs)-1d7347)](https://batuhantnk.github.io/shopsight-multimodal-search/)
 ![CI](https://github.com/BatuhanTNK/shopsight-multimodal-search/actions/workflows/ci.yml/badge.svg)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
-**Canlı Demo:** [huggingface.co/spaces/MaesTo41/shopsight](https://huggingface.co/spaces/MaesTo41/shopsight) · Doğrudan uygulama: [maesto41-shopsight.static.hf.space](https://maesto41-shopsight.static.hf.space/)
+**Canlı Demo (Gerçek Kaggle Fotoğrafları):** [batuhantnk.github.io/shopsight-multimodal-search](https://batuhantnk.github.io/shopsight-multimodal-search/) · Hugging Face Space: [huggingface.co/spaces/MaesTo41/shopsight](https://huggingface.co/spaces/MaesTo41/shopsight)
 
-**ShopSight**, `paramaggarwal/fashion-product-images-small` (**44.419 gerçek e-ticaret ürünü**) üzerinde geliştirilen; **SigLIP (`google/siglip-base-patch16-224`)**, **Contrastive Fine-Tuning**, **FAISS** ve **21st.dev tasarım dilinde React + FastAPI web demosu** içeren uçtan uca portföy projesidir. Tüm model eğitimi ve değerlendirme Kaggle bulut **Tesla T4** GPU üzerinde gerçekleştirilmiştir.
+**ShopSight**, `paramaggarwal/fashion-product-images-small` (**44.419 gerçek e-ticaret ürünü**) üzerinde geliştirilen; **SigLIP (`google/siglip-base-patch16-224`)**, **Contrastive Fine-Tuning**, **FAISS** ve **21st.dev tasarım dilinde React + FastAPI web demosu** içeren uçtan uca portföy projesidir. Canlı web demosu 12 kategoriden **240 gerçek ürün fotoğrafı** (Nike, Adidas, U.S. Polo Assn., Wrangler, French Connection, Vero Moda vb.) ve gerçek Kaggle GPU değerlendirme raporlarını içerir.
 
 ## Doğrulanmış Kaggle GPU Sonuçları (`4.445` test örneği)
 

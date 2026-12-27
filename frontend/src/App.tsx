@@ -1,14 +1,5 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import {
-  BarChart3,
-  Moon,
-  Search,
-  ShieldCheck,
-  Sparkles,
-  Sun,
-  Zap,
-} from "lucide-react";
+import { BarChart3, Moon, Search, ShieldCheck, SlidersHorizontal, Sparkles, Sun } from "lucide-react";
 import { LiquidMultimodalInput, type AttachedMedia } from "./components/ui/LiquidMultimodalInput";
 import { MismatchGauge } from "./components/ui/MismatchGauge";
 import { BenchmarkBento } from "./components/ui/BenchmarkBento";
@@ -34,13 +25,17 @@ const IS_STATIC_DEMO = import.meta.env.VITE_STATIC_DEMO === "true";
 
 type TabId = "search" | "mismatch" | "benchmark";
 
-const PRESET_QUERIES = [
-  "lacivert erkek gömlek",
-  "nike siyah spor ayakkabı",
-  "kırmızı kadın elbise",
-  "gümüş analog saat",
-  "kahverengi deri çanta",
-  "güneş gözlüğü",
+const CATEGORY_CHIPS: { label: string; query: string }[] = [
+  { label: "Tümü", query: "" },
+  { label: "Ayakkabı", query: "ayakkabı" },
+  { label: "Gömlek", query: "gömlek" },
+  { label: "Tişört", query: "tişört" },
+  { label: "Elbise", query: "elbise" },
+  { label: "Ceket", query: "ceket" },
+  { label: "Kot", query: "kot" },
+  { label: "Saat", query: "saat" },
+  { label: "Çanta", query: "çanta" },
+  { label: "Gözlük", query: "gözlük" },
 ];
 
 export default function App() {
@@ -55,23 +50,24 @@ export default function App() {
     colours: string[];
   }>({ genders: [], categories: [], colours: [] });
 
-  // Search state (start empty to display 12 diverse categories across the full catalog)
+  // Search state
   const [queryText, setQueryText] = useState("");
+  const [activeChip, setActiveChip] = useState("Tümü");
   const [searchMode, setSearchMode] = useState<SearchMode>("hybrid");
   const [alpha, setAlpha] = useState(0.6);
   const [attachment, setAttachment] = useState<AttachedMedia | null>(null);
+  const [showFilters, setShowFilters] = useState(false);
   const [filterGender, setFilterGender] = useState("");
-  const [filterCategory, setFilterCategory] = useState("");
   const [filterColour, setFilterColour] = useState("");
   const [searchResult, setSearchResult] = useState<SearchResponse | null>(null);
   const [searchLoading, setSearchLoading] = useState(false);
   const [searchError, setSearchError] = useState<string | null>(null);
 
-  // Mismatch state (initialized dynamically from real Kaggle catalog once loaded)
+  // Mismatch state
   const [selectedProductId, setSelectedProductId] = useState<string>("");
-  const [sellerTitle, setSellerTitle] = useState("Red Leather Women Running Shoes");
-  const [sellerCategory, setSellerCategory] = useState("Sports Shoes");
-  const [sellerColour, setSellerColour] = useState("Red");
+  const [sellerTitle, setSellerTitle] = useState("");
+  const [sellerCategory, setSellerCategory] = useState("");
+  const [sellerColour, setSellerColour] = useState("");
   const [mismatchResult, setMismatchResult] = useState<MismatchResponse | null>(null);
   const [mismatchLoading, setMismatchLoading] = useState(false);
 
@@ -89,7 +85,10 @@ export default function App() {
         const catData = getStaticCatalog();
         setCatalog(catData.items);
         setFiltersMeta(catData.filters);
-        if (catData.items.length > 0) setSelectedProductId(catData.items[0].id);
+        if (catData.items.length > 0) {
+          setSelectedProductId(catData.items[0].id);
+          setSellerTitle(catData.items[0].title);
+        }
         setMetrics(getStaticMetrics());
         return;
       }
@@ -102,9 +101,12 @@ export default function App() {
         if (hRes.ok) setHealth(await hRes.json());
         if (cRes.ok) {
           const catData = await cRes.json();
-          const items = catData.items ?? [];
+          const items: ProductItem[] = catData.items ?? [];
           setCatalog(items);
-          if (items.length > 0) setSelectedProductId(items[0].id);
+          if (items.length > 0) {
+            setSelectedProductId(items[0].id);
+            setSellerTitle(items[0].title);
+          }
           if (catData.filters) setFiltersMeta(catData.filters);
         }
         if (mRes.ok) setMetrics(await mRes.json());
@@ -122,20 +124,20 @@ export default function App() {
     modeOverride?: SearchMode;
     attachmentOverride?: AttachedMedia | null;
     genderOverride?: string;
-    categoryOverride?: string;
     colourOverride?: string;
   }) {
     setSearchLoading(true);
     setSearchError(null);
     const q = overrides?.queryTextOverride ?? queryText;
-    const m = overrides?.modeOverride ?? searchMode;
     const att = overrides?.attachmentOverride !== undefined ? overrides.attachmentOverride : attachment;
     const g = overrides?.genderOverride ?? filterGender;
-    const cat = overrides?.categoryOverride ?? filterCategory;
     const col = overrides?.colourOverride ?? filterColour;
 
-    const effectiveMode: SearchMode =
-      m === "visual" && !att ? "text" : m === "text" && !q.trim() && att ? "visual" : m;
+    let effectiveMode: SearchMode = overrides?.modeOverride ?? searchMode;
+    if (att && q.trim()) effectiveMode = "hybrid";
+    else if (att) effectiveMode = "visual";
+    else if (q.trim()) effectiveMode = "text";
+    else effectiveMode = "hybrid";
 
     if (IS_STATIC_DEMO) {
       try {
@@ -147,7 +149,6 @@ export default function App() {
           alpha,
           top_k: 12,
           gender: g || null,
-          masterCategory: cat || null,
           baseColour: col || null,
         });
         setSearchResult(data);
@@ -171,7 +172,6 @@ export default function App() {
           alpha,
           top_k: 12,
           gender: g || null,
-          masterCategory: cat || null,
           baseColour: col || null,
         }),
       });
@@ -193,11 +193,13 @@ export default function App() {
     category?: string;
     colour?: string;
   }) {
+    const pid = overrides?.productId ?? selectedProductId;
+    if (!pid) return;
     setMismatchLoading(true);
     if (IS_STATIC_DEMO) {
       setMismatchResult(
         runStaticMismatch({
-          sample_product_id: overrides?.productId ?? selectedProductId,
+          sample_product_id: pid,
           seller_title: overrides?.title ?? sellerTitle,
           seller_category: overrides?.category ?? sellerCategory,
           seller_colour: overrides?.colour ?? sellerColour,
@@ -211,7 +213,7 @@ export default function App() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          sample_product_id: overrides?.productId ?? selectedProductId,
+          sample_product_id: pid,
           seller_title: overrides?.title ?? sellerTitle,
           seller_category: overrides?.category ?? sellerCategory,
           seller_colour: overrides?.colour ?? sellerColour,
@@ -223,6 +225,22 @@ export default function App() {
     }
   }
 
+  const handleClearAll = () => {
+    setQueryText("");
+    setActiveChip("Tümü");
+    setAttachment(null);
+    setFilterGender("");
+    setFilterColour("");
+    setSearchMode("hybrid");
+    runSearch({
+      queryTextOverride: "",
+      modeOverride: "hybrid",
+      attachmentOverride: null,
+      genderOverride: "",
+      colourOverride: "",
+    });
+  };
+
   const handleFindSimilar = (item: ProductItem) => {
     const newAtt: AttachedMedia = {
       label: item.title,
@@ -230,10 +248,12 @@ export default function App() {
       sampleProductId: item.id,
     };
     setAttachment(newAtt);
-    setSearchMode("visual");
     setQueryText("");
+    setActiveChip("Tümü");
+    setSearchMode("visual");
     setActiveTab("search");
     runSearch({ queryTextOverride: "", modeOverride: "visual", attachmentOverride: newAtt });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleSendToAudit = (item: ProductItem) => {
@@ -248,445 +268,429 @@ export default function App() {
       category: item.articleType,
       colour: item.baseColour,
     });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const selectedProduct = catalog.find((p) => p.id === selectedProductId) ?? catalog[0];
+  const quickPickProducts = catalog.slice(0, 6);
 
   const tabs: { id: TabId; label: string; icon: React.ReactNode }[] = [
-    { id: "search", label: "Multimodal Arama", icon: <Search className="h-4 w-4" /> },
-    { id: "mismatch", label: "Uyumsuzluk Denetimi", icon: <ShieldCheck className="h-4 w-4" /> },
-    { id: "benchmark", label: "Benchmark Lab", icon: <BarChart3 className="h-4 w-4" /> },
+    { id: "search", label: "Keşfet & Ara", icon: <Search className="h-4 w-4" /> },
+    { id: "mismatch", label: "İlan Kontrolü", icon: <ShieldCheck className="h-4 w-4" /> },
+    { id: "benchmark", label: "Model Performansı", icon: <BarChart3 className="h-4 w-4" /> },
   ];
+
+  const activeFilterCount = (filterGender ? 1 : 0) + (filterColour ? 1 : 0);
 
   return (
     <div className="min-h-screen bg-[#f7f8f8] text-zinc-900 transition-colors dark:bg-[#0c0d0e] dark:text-zinc-100">
-      {/* Crisp Editorial Top Header */}
-      <header className="sticky top-0 z-30 border-b border-zinc-200/80 bg-[#f7f8f8]/85 backdrop-blur-lg dark:border-zinc-800/80 dark:bg-[#0c0d0e]/85">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[#1d7347] text-white shadow-sm shadow-[#1d7347]/25">
+      {/* Single Calm Top Navbar */}
+      <header className="sticky top-0 z-30 border-b border-zinc-200/70 bg-white/90 backdrop-blur-md dark:border-zinc-800/80 dark:bg-[#0c0d0e]/90">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+          {/* Brand */}
+          <button
+            type="button"
+            onClick={() => setActiveTab("search")}
+            className="flex shrink-0 items-center gap-2.5"
+          >
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#1d7347] text-white">
               <Sparkles className="h-4 w-4" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-display text-base font-extrabold tracking-tight">
-                  ShopSight
-                </span>
-                <span className="rounded-full border border-zinc-200 bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400">
-                  SigLIP · FAISS
-                </span>
-              </div>
-              <p className="hidden text-[11px] text-zinc-500 dark:text-zinc-400 sm:block">
-                Multimodal E-Ticaret Arama &amp; Uyumsuzluk Denetimi
-              </p>
-            </div>
-          </div>
+            <span className="font-display text-base font-bold tracking-tight">ShopSight</span>
+          </button>
 
-          <div className="flex items-center gap-2.5">
-            <span
-              className={cn(
-                "hidden items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold sm:inline-flex",
-                health?.mode === "real_kaggle_catalog" || health?.mode === "live_kaggle"
-                  ? "border-[#cce5d7] bg-[#eef7f2] text-[#175c39] dark:border-[#1f4732] dark:bg-[#13261c] dark:text-[#6fe0a4]"
-                  : "border-zinc-200 bg-white text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
-              )}
-            >
-              <span
-                className={cn(
-                  "h-1.5 w-1.5 rounded-full",
-                  health?.mode === "real_kaggle_catalog" || health?.mode === "live_kaggle"
-                    ? "bg-[#1d7347]"
-                    : "bg-amber-500"
-                )}
-              />
-              {health?.catalog_size ? `${health.catalog_size} Gerçek Kaggle Ürünü` : "Yükleniyor..."}
-            </span>
-
-            <button
-              type="button"
-              onClick={() => setDarkMode((d) => !d)}
-              aria-label="Tema değiştir"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
-            >
-              {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-6xl px-4 pb-16 pt-8 sm:px-6">
-        {/* Editorial Hero */}
-        <section className="text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d7347] dark:text-[#5ad494]">
-            Portfolio Lab · Visual Search &amp; Quality Audit
-          </p>
-          <h1 className="mx-auto mt-2.5 max-w-2xl font-display text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-4xl">
-            Fotoğrafla veya doğal dille ara, uyumsuz ilanları yakala.
-          </h1>
-          <p className="mx-auto mt-2.5 max-w-xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-            Kaggle T4 x2 GPU üzerinde SigLIP + Contrastive Fine-Tuning ve FAISS vektör indeksi ile
-            uçtan uca e-ticaret arama motoru.
-          </p>
-
-          {/* Segmented top navigation */}
-          <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-1 rounded-full border border-zinc-200/90 bg-white p-1 shadow-sm dark:border-zinc-800 dark:bg-[#141618]">
+          {/* Clean 3-tab navigation */}
+          <nav className="hidden items-center gap-1 rounded-full bg-zinc-100 p-1 dark:bg-zinc-900 md:flex">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
                 type="button"
                 onClick={() => {
                   setActiveTab(tab.id);
-                  if (tab.id === "mismatch" && !mismatchResult) runMismatch();
+                  if (tab.id === "mismatch" && !mismatchResult && selectedProduct) {
+                    runMismatch({
+                      productId: selectedProduct.id,
+                      title: sellerTitle || selectedProduct.title,
+                    });
+                  }
                 }}
                 className={cn(
-                  "inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all",
+                  "inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition",
                   activeTab === tab.id
-                    ? "bg-zinc-900 text-white shadow-sm dark:bg-white dark:text-zinc-900"
-                    : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                    ? "bg-white text-zinc-900 shadow-sm dark:bg-zinc-800 dark:text-white"
+                    : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
                 )}
               >
                 {tab.icon}
                 <span>{tab.label}</span>
               </button>
             ))}
-          </div>
-        </section>
+          </nav>
 
-        {/* Active Panel */}
-        <div className="mt-8">
-          {activeTab === "search" && (
-            <motion.div
-              key="search"
-              initial={{ opacity: 0.92, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.16, ease: "easeOut" }}
-              className="space-y-6"
+          {/* Right actions */}
+          <div className="flex shrink-0 items-center gap-2">
+            {health?.catalog_size ? (
+              <span className="hidden rounded-full bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-600 dark:bg-zinc-900 dark:text-zinc-300 lg:inline-flex">
+                {health.catalog_size} HD Ürün
+              </span>
+            ) : null}
+            <button
+              type="button"
+              onClick={() => setDarkMode((d) => !d)}
+              aria-label="Tema değiştir"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 text-zinc-600 transition hover:bg-zinc-100 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-800"
             >
-                {/* 21st.dev Liquid Multimodal Composer */}
-                <div className="mx-auto max-w-3xl">
-                  <LiquidMultimodalInput
-                    queryText={queryText}
-                    onQueryTextChange={setQueryText}
-                    mode={searchMode}
-                    onModeChange={setSearchMode}
-                    alpha={alpha}
-                    onAlphaChange={setAlpha}
-                    attachment={attachment}
-                    onAttachmentChange={setAttachment}
-                    onSubmit={() => runSearch()}
-                    loading={searchLoading}
-                  />
+              {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
+          </div>
+        </div>
 
-                  {/* Preset query pills */}
-                  <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+        {/* Mobile tab strip */}
+        <div className="flex items-center justify-center gap-1 border-t border-zinc-100 px-3 py-2 dark:border-zinc-800/80 md:hidden">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => {
+                setActiveTab(tab.id);
+                if (tab.id === "mismatch" && !mismatchResult && selectedProduct) {
+                  runMismatch({
+                    productId: selectedProduct.id,
+                    title: sellerTitle || selectedProduct.title,
+                  });
+                }
+              }}
+              className={cn(
+                "flex-1 rounded-full px-2 py-1.5 text-center text-xs font-semibold transition",
+                activeTab === tab.id
+                  ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900"
+                  : "text-zinc-500 dark:text-zinc-400"
+              )}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-6xl px-4 pb-16 pt-6 sm:px-6">
+        {activeTab === "search" && (
+          <div className="space-y-5">
+            {/* Streamlined search bar */}
+            <div className="mx-auto max-w-3xl">
+              <LiquidMultimodalInput
+                queryText={queryText}
+                onQueryTextChange={(val) => {
+                  setQueryText(val);
+                  if (!val.trim()) setActiveChip("Tümü");
+                }}
+                mode={searchMode}
+                onModeChange={setSearchMode}
+                alpha={alpha}
+                onAlphaChange={setAlpha}
+                attachment={attachment}
+                onAttachmentChange={setAttachment}
+                onSubmit={() => {
+                  setActiveChip(queryText.trim() ? "" : "Tümü");
+                  runSearch();
+                }}
+                onClear={handleClearAll}
+                loading={searchLoading}
+              />
+            </div>
+
+            {/* Clean horizontal category chips + optional filter toggle */}
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-1.5">
+                {CATEGORY_CHIPS.map((chip) => {
+                  const isActive = activeChip === chip.label;
+                  return (
                     <button
+                      key={chip.label}
                       type="button"
                       onClick={() => {
-                        setQueryText("");
+                        setActiveChip(chip.label);
+                        setQueryText(chip.query);
                         setAttachment(null);
-                        setSearchMode("hybrid");
-                        setFilterGender("");
-                        setFilterCategory("");
-                        setFilterColour("");
                         runSearch({
-                          queryTextOverride: "",
-                          modeOverride: "hybrid",
+                          queryTextOverride: chip.query,
+                          modeOverride: chip.query ? "text" : "hybrid",
                           attachmentOverride: null,
-                          genderOverride: "",
-                          categoryOverride: "",
-                          colourOverride: "",
                         });
                       }}
-                      className="rounded-full border border-[#1d7347]/40 bg-[#eef7f2] px-3 py-1 text-[11px] font-semibold text-[#175c39] transition hover:bg-[#d6ede0] dark:border-[#2a9d63]/50 dark:bg-[#13261c] dark:text-[#6fe0a4]"
+                      className={cn(
+                        "rounded-full px-3.5 py-1.5 text-xs font-semibold transition",
+                        isActive
+                          ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900"
+                          : "border border-zinc-200/80 bg-white text-zinc-600 hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-[#141618] dark:text-zinc-300 dark:hover:text-white"
+                      )}
                     >
-                      Tüm Vitrin (12 Kategori)
+                      {chip.label}
                     </button>
-                    {PRESET_QUERIES.map((q) => (
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowFilters((s) => !s)}
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition",
+                  showFilters || activeFilterCount > 0
+                    ? "border-[#1d7347] bg-[#eef7f2] text-[#175c39] dark:border-[#2a9d63] dark:bg-[#13261c] dark:text-[#6fe0a4]"
+                    : "border-zinc-200/80 bg-white text-zinc-600 hover:border-zinc-300 dark:border-zinc-800 dark:bg-[#141618] dark:text-zinc-300"
+                )}
+              >
+                <SlidersHorizontal className="h-3.5 w-3.5" />
+                <span>Filtre{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}</span>
+              </button>
+            </div>
+
+            {/* Collapsible secondary filters (hidden by default for calm UI) */}
+            {showFilters && (
+              <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-zinc-200/80 bg-white p-3.5 dark:border-zinc-800 dark:bg-[#141618]">
+                <select
+                  aria-label="Cinsiyet filtresi"
+                  value={filterGender}
+                  onChange={(e) => {
+                    setFilterGender(e.target.value);
+                    runSearch({ genderOverride: e.target.value });
+                  }}
+                  className="rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-zinc-700 outline-none focus:border-[#1d7347] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
+                >
+                  <option value="">Tüm Cinsiyetler</option>
+                  {filtersMeta.genders.map((g) => (
+                    <option key={g} value={g}>
+                      {g}
+                    </option>
+                  ))}
+                </select>
+                <select
+                  aria-label="Renk filtresi"
+                  value={filterColour}
+                  onChange={(e) => {
+                    setFilterColour(e.target.value);
+                    runSearch({ colourOverride: e.target.value });
+                  }}
+                  className="rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-zinc-700 outline-none focus:border-[#1d7347] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
+                >
+                  <option value="">Tüm Renkler</option>
+                  {filtersMeta.colours.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+                {activeFilterCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFilterGender("");
+                      setFilterColour("");
+                      runSearch({ genderOverride: "", colourOverride: "" });
+                    }}
+                    className="text-xs font-semibold text-[#1d7347] hover:underline dark:text-[#6fe0a4]"
+                  >
+                    Filtreleri temizle
+                  </button>
+                )}
+              </div>
+            )}
+
+            {searchError && (
+              <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-200">
+                {searchError}
+              </div>
+            )}
+
+            {/* Clean 4-column HD Product Grid immediately above the fold */}
+            <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+              {(searchResult?.results ?? []).map((item) => (
+                <ProductCard
+                  key={item.id}
+                  item={item}
+                  onFindSimilar={handleFindSimilar}
+                  onAuditMismatch={handleSendToAudit}
+                />
+              ))}
+            </div>
+
+            {searchResult && searchResult.results.length === 0 && (
+              <div className="rounded-2xl border border-dashed border-zinc-300 bg-white py-12 text-center dark:border-zinc-800 dark:bg-[#141618]">
+                <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+                  Bu filtrelerle ürün bulunamadı.
+                </p>
+                <button
+                  type="button"
+                  onClick={handleClearAll}
+                  className="mt-3 rounded-full bg-zinc-900 px-4 py-1.5 text-xs font-semibold text-white dark:bg-white dark:text-zinc-900"
+                >
+                  Tüm ürünleri göster
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+
+        {activeTab === "mismatch" && (
+          <div className="mx-auto max-w-5xl space-y-5">
+            <div>
+              <h2 className="font-display text-xl font-bold text-zinc-900 dark:text-white">
+                İlan Doğruluk Kontrolü
+              </h2>
+              <p className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400">
+                Bir ürün görseli seç ve satıcının yazdığı başlıkla uyuşup uyuşmadığını anında gör.
+              </p>
+            </div>
+
+            <div className="grid gap-5 lg:grid-cols-12">
+              <div className="space-y-5 rounded-3xl border border-zinc-200/80 bg-white p-6 dark:border-zinc-800 dark:bg-[#141618] lg:col-span-5">
+                {/* Visual thumbnail quick picker */}
+                <div>
+                  <label className="text-xs font-semibold text-zinc-600 dark:text-zinc-400">
+                    1. Görsel seç
+                  </label>
+                  <div className="mt-2 grid grid-cols-6 gap-2">
+                    {quickPickProducts.map((p) => (
                       <button
-                        key={q}
+                        key={p.id}
                         type="button"
                         onClick={() => {
-                          setQueryText(q);
-                          setAttachment(null);
-                          setSearchMode("text");
-                          runSearch({
-                            queryTextOverride: q,
-                            modeOverride: "text",
-                            attachmentOverride: null,
-                          });
+                          setSelectedProductId(p.id);
+                          setSellerTitle(p.title);
+                          setSellerCategory("");
+                          setSellerColour("");
+                          runMismatch({ productId: p.id, title: p.title, category: "", colour: "" });
                         }}
-                        className="rounded-full border border-zinc-200/80 bg-white px-3 py-1 text-[11px] font-medium text-zinc-600 transition hover:border-[#1d7347]/50 hover:text-[#1d7347] dark:border-zinc-800 dark:bg-[#141618] dark:text-zinc-300 dark:hover:border-[#5ad494]/50 dark:hover:text-[#5ad494]"
+                        title={p.title}
+                        className={cn(
+                          "aspect-square overflow-hidden rounded-xl border-2 bg-white p-1 transition",
+                          selectedProductId === p.id
+                            ? "border-[#1d7347] ring-2 ring-[#1d7347]/20"
+                            : "border-zinc-200 hover:border-zinc-400"
+                        )}
                       >
-                        {q}
+                        <img
+                          src={p.image_url}
+                          alt={p.title}
+                          className="h-full w-full object-contain"
+                        />
                       </button>
                     ))}
                   </div>
                 </div>
 
-                {/* Filter & latency toolbar */}
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-200/80 bg-white px-4 py-3 dark:border-zinc-800 dark:bg-[#141618]">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <select
-                      aria-label="Cinsiyet filtresi"
-                      value={filterGender}
-                      onChange={(e) => {
-                        setFilterGender(e.target.value);
-                        runSearch({ genderOverride: e.target.value });
-                      }}
-                      className="rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-zinc-700 outline-none focus:border-[#1d7347] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
-                    >
-                      <option value="">Tüm Cinsiyetler</option>
-                      {filtersMeta.genders.map((g) => (
-                        <option key={g} value={g}>
-                          {g}
-                        </option>
-                      ))}
-                    </select>
-                    <select
-                      aria-label="Kategori filtresi"
-                      value={filterCategory}
-                      onChange={(e) => {
-                        setFilterCategory(e.target.value);
-                        runSearch({ categoryOverride: e.target.value });
-                      }}
-                      className="rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-zinc-700 outline-none focus:border-[#1d7347] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
-                    >
-                      <option value="">Tüm Kategoriler</option>
-                      {filtersMeta.categories.map((c) => (
-                        <option key={c} value={c}>
-                          {c}
-                        </option>
-                      ))}
-                    </select>
-                    <select
-                      aria-label="Renk filtresi"
-                      value={filterColour}
-                      onChange={(e) => {
-                        setFilterColour(e.target.value);
-                        runSearch({ colourOverride: e.target.value });
-                      }}
-                      className="rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-zinc-700 outline-none focus:border-[#1d7347] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
-                    >
-                      <option value="">Tüm Renkler</option>
-                      {filtersMeta.colours.map((c) => (
-                        <option key={c} value={c}>
-                          {c}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div className="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
-                    <Zap className="h-3.5 w-3.5 text-[#1d7347]" />
-                    <span className="tabular-nums">
-                      {searchResult ? `${searchResult.latency_ms} ms` : "—"} ·{" "}
-                      {searchResult?.backend?.toUpperCase() ?? "VECTOR"} ·{" "}
-                      {searchResult?.count ?? 0} sonuç
-                    </span>
-                  </div>
-                </div>
-
-                {searchError && (
-                  <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-200">
-                    {searchError}
-                  </div>
-                )}
-
-                {/* Results grid */}
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                  {(searchResult?.results ?? []).map((item) => (
-                    <ProductCard
-                      key={item.id}
-                      item={item}
-                      onFindSimilar={handleFindSimilar}
-                      onAuditMismatch={handleSendToAudit}
+                {selectedProduct && (
+                  <div className="flex items-center gap-3 rounded-2xl bg-[#f7f8f8] p-3 dark:bg-zinc-900">
+                    <img
+                      src={selectedProduct.image_url}
+                      alt={selectedProduct.title}
+                      className="h-16 w-16 rounded-xl bg-white object-contain p-1"
                     />
-                  ))}
-                </div>
-              </motion.div>
-            )}
-
-            {activeTab === "mismatch" && (
-              <motion.div
-                key="mismatch"
-                initial={{ opacity: 0.92, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.16, ease: "easeOut" }}
-                className="space-y-5"
-              >
-                <div className="grid gap-5 lg:grid-cols-12">
-                  {/* Left: Product photo picker + seller metadata form */}
-                  <div className="rounded-3xl border border-zinc-200/90 bg-white p-6 dark:border-zinc-800 dark:bg-[#141618] lg:col-span-5">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
-                      İlan Kalite Kontrolü
-                    </p>
-                    <h2 className="mt-1 font-display text-lg font-bold text-zinc-900 dark:text-white">
-                      Görsel – Başlık Çelişki Testi
-                    </h2>
-
-                    {selectedProduct && (
-                      <div className="mt-4 flex items-center gap-3.5 rounded-2xl border border-zinc-200/80 bg-[#f7f8f8] p-3 dark:border-zinc-800 dark:bg-zinc-900/70">
-                        <img
-                          src={selectedProduct.image_url}
-                          alt={selectedProduct.title}
-                          className="h-20 w-20 rounded-xl object-cover"
-                        />
-                        <div className="min-w-0 flex-1">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-                            Seçili Görsel ({selectedProduct.id})
-                          </span>
-                          <p className="truncate text-sm font-semibold text-zinc-900 dark:text-white">
-                            {selectedProduct.title}
-                          </p>
-                          <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                            {selectedProduct.articleType} · {selectedProduct.baseColour}
-                          </p>
-                        </div>
-                      </div>
-                    )}
-
-                    <div className="mt-4 space-y-3">
-                      <div>
-                        <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
-                          Ürün Görseli Seç
-                        </label>
-                        <select
-                          value={selectedProductId}
-                          onChange={(e) => setSelectedProductId(e.target.value)}
-                          className="mt-1 w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs font-medium text-zinc-800 outline-none focus:border-[#1d7347] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
-                        >
-                          {catalog.map((p) => (
-                            <option key={p.id} value={p.id}>
-                              {p.id} — {p.title}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-
-                      <div>
-                        <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
-                          Satıcının Girdiği Başlık
-                        </label>
-                        <input
-                          type="text"
-                          value={sellerTitle}
-                          onChange={(e) => setSellerTitle(e.target.value)}
-                          className="mt-1 w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm text-zinc-900 outline-none focus:border-[#1d7347] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
-                        />
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-3">
-                        <div>
-                          <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
-                            Satıcı Kategorisi
-                          </label>
-                          <input
-                            type="text"
-                            value={sellerCategory}
-                            onChange={(e) => setSellerCategory(e.target.value)}
-                            className="mt-1 w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs text-zinc-900 outline-none focus:border-[#1d7347] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
-                          />
-                        </div>
-                        <div>
-                          <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
-                            Satıcı Rengi
-                          </label>
-                          <input
-                            type="text"
-                            value={sellerColour}
-                            onChange={(e) => setSellerColour(e.target.value)}
-                            className="mt-1 w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs text-zinc-900 outline-none focus:border-[#1d7347] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
-                          />
-                        </div>
-                      </div>
-
-                      <div className="flex flex-wrap gap-2 pt-1">
-                        <button
-                          type="button"
-                          onClick={() => runMismatch()}
-                          disabled={mismatchLoading}
-                          className="flex-1 rounded-xl bg-zinc-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#1d7347] dark:bg-white dark:text-zinc-900 dark:hover:bg-[#5ad494]"
-                        >
-                          {mismatchLoading ? "Analiz ediliyor..." : "Uyumluluğu Denetle"}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            if (!selectedProduct) return;
-                            setSellerTitle(selectedProduct.title);
-                            setSellerCategory(selectedProduct.articleType);
-                            setSellerColour(selectedProduct.baseColour);
-                            runMismatch({
-                              productId: selectedProduct.id,
-                              title: selectedProduct.title,
-                              category: selectedProduct.articleType,
-                              colour: selectedProduct.baseColour,
-                            });
-                          }}
-                          className="rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 text-xs font-semibold text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
-                        >
-                          Uyumlu Örnek
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            const mismatch =
-                              catalog.find(
-                                (p) =>
-                                  selectedProduct &&
-                                  p.masterCategory !== selectedProduct.masterCategory &&
-                                  p.baseColour.toLowerCase() !== selectedProduct.baseColour.toLowerCase()
-                              ) ?? catalog[catalog.length - 1];
-                            if (!mismatch) return;
-                            setSellerTitle(mismatch.title);
-                            setSellerCategory(mismatch.articleType);
-                            setSellerColour(mismatch.baseColour);
-                            runMismatch({
-                              productId: selectedProduct?.id ?? selectedProductId,
-                              title: mismatch.title,
-                              category: mismatch.articleType,
-                              colour: mismatch.baseColour,
-                            });
-                          }}
-                          className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-100 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300"
-                        >
-                          Uyumsuz Örnek
-                        </button>
-                      </div>
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-semibold text-zinc-900 dark:text-white">
+                        {selectedProduct.title}
+                      </p>
+                      <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                        {selectedProduct.articleType} · {selectedProduct.baseColour}
+                      </p>
                     </div>
                   </div>
+                )}
 
-                  {/* Right: Radial alignment gauge & signals */}
-                  <div className="lg:col-span-7">
-                    {mismatchResult ? (
-                      <MismatchGauge result={mismatchResult} />
-                    ) : (
-                      <div className="flex h-full min-h-[300px] items-center justify-center rounded-3xl border border-dashed border-zinc-300 text-sm text-zinc-500 dark:border-zinc-700">
-                        Denetim sonucu burada görüntülenecek.
-                      </div>
-                    )}
-                  </div>
+                {/* Single clean title input */}
+                <div>
+                  <label className="text-xs font-semibold text-zinc-600 dark:text-zinc-400">
+                    2. Satıcı başlığını yaz
+                  </label>
+                  <input
+                    type="text"
+                    value={sellerTitle}
+                    onChange={(e) => setSellerTitle(e.target.value)}
+                    placeholder="Örn: Nike Black Running Shoes"
+                    className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-sm text-zinc-900 outline-none focus:border-[#1d7347] focus:ring-2 focus:ring-[#1d7347]/15 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+                  />
                 </div>
-              </motion.div>
-            )}
 
-            {activeTab === "benchmark" && (
-              <motion.div
-                key="benchmark"
-                initial={{ opacity: 0.92, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.16, ease: "easeOut" }}
-              >
-                {metrics ? (
-                  <BenchmarkBento data={metrics} />
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => runMismatch({ category: "", colour: "" })}
+                    disabled={mismatchLoading}
+                    className="flex-1 rounded-xl bg-[#1d7347] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#175c39]"
+                  >
+                    {mismatchLoading ? "Kontrol ediliyor..." : "Kontrol Et"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!selectedProduct) return;
+                      setSellerTitle(selectedProduct.title);
+                      setSellerCategory("");
+                      setSellerColour("");
+                      runMismatch({
+                        productId: selectedProduct.id,
+                        title: selectedProduct.title,
+                        category: "",
+                        colour: "",
+                      });
+                    }}
+                    className="rounded-xl border border-zinc-200 px-3 py-2.5 text-xs font-semibold text-zinc-700 transition hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                  >
+                    Doğru İlan
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const mismatch =
+                        catalog.find(
+                          (p) =>
+                            selectedProduct &&
+                            p.masterCategory !== selectedProduct.masterCategory &&
+                            p.baseColour.toLowerCase() !== selectedProduct.baseColour.toLowerCase()
+                        ) ?? catalog[catalog.length - 1];
+                      if (!mismatch) return;
+                      setSellerTitle(mismatch.title);
+                      setSellerCategory("");
+                      setSellerColour("");
+                      runMismatch({
+                        productId: selectedProduct?.id ?? selectedProductId,
+                        title: mismatch.title,
+                        category: "",
+                        colour: "",
+                      });
+                    }}
+                    className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-100 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300"
+                  >
+                    Hatalı İlan
+                  </button>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7">
+                {mismatchResult ? (
+                  <MismatchGauge result={mismatchResult} />
                 ) : (
-                  <div className="rounded-3xl border border-dashed border-zinc-300 p-12 text-center text-sm text-zinc-500 dark:border-zinc-700">
-                    Metrikler yükleniyor...
+                  <div className="flex h-full min-h-[280px] items-center justify-center rounded-3xl border border-dashed border-zinc-300 bg-white text-sm text-zinc-500 dark:border-zinc-800 dark:bg-[#141618]">
+                    Sonuç burada görünecek.
                   </div>
                 )}
-              </motion.div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activeTab === "benchmark" && (
+          <div className="mx-auto max-w-5xl">
+            {metrics ? (
+              <BenchmarkBento data={metrics} />
+            ) : (
+              <div className="rounded-3xl border border-dashed border-zinc-300 p-12 text-center text-sm text-zinc-500 dark:border-zinc-700">
+                Yükleniyor...
+              </div>
             )}
-        </div>
+          </div>
+        )}
       </main>
     </div>
   );
